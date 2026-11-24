@@ -14,6 +14,7 @@ import 'package:faseeh_kids/features/lessons/screens/sequence_widgets/long_vowel
 import 'package:faseeh_kids/features/lessons/screens/sequence_widgets/words_sequence_widget.dart';
 import 'package:faseeh_kids/features/lessons/screens/universal/stations/unified_kiwii_writing_station.dart';
 import 'package:faseeh_kids/features/lessons/screens/games_activity_screen.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 
 class LessonSequenceScreen extends ConsumerStatefulWidget {
   const LessonSequenceScreen({super.key});
@@ -244,65 +245,49 @@ class _LessonSequenceScreenState extends ConsumerState<LessonSequenceScreen> {
       children: [
         Scaffold(
           backgroundColor: AppColors.backgroundDay,
-          appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            leading: IconButton(
-              icon: const Icon(Icons.close, color: AppColors.textPrimaryDay),
-              onPressed: () => Navigator.of(context).pop(),
-            ),
-            title: Row(
-              mainAxisSize: MainAxisSize.min,
+          body: SafeArea(
+            child: Column(
               children: [
-                Text(
-                  'الدرس المتسلسل: حرف $letterChar',
-                  style: const TextStyle(
-                    color: AppColors.textPrimaryDay,
-                    fontFamily: 'NotoNaskhArabic',
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: AppColors.primaryDay.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    '${_currentPageIndex + 1} / 6',
-                    style: const TextStyle(
-                      fontFamily: 'NotoNaskhArabic',
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primaryDay,
+                FaseehTopNavBar(
+                  titleAr: 'الدَّرْسُ الْمُتَسَلْسِلُ: حَرْفُ ($letterChar)',
+                  emoji: '📚',
+                  accentColor: AppColors.oasisGreen,
+                  onColoredBackground: false,
+                  trailingWidget: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryDay.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      '${_currentPageIndex + 1} / 6',
+                      style: const TextStyle(
+                        fontFamily: 'NotoNaskhArabic',
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primaryDay,
+                      ),
                     ),
                   ),
                 ),
-              ],
-            ),
-            centerTitle: true,
-            bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(6),
-              child: ClipRRect(
-                child: LinearProgressIndicator(
-                  value: (_currentPageIndex + 1) / 6.0,
-                  backgroundColor: Colors.grey.shade200,
-                  valueColor: const AlwaysStoppedAnimation<Color>(AppColors.oasisGreen),
-                  minHeight: 6,
+                ClipRRect(
+                  child: LinearProgressIndicator(
+                    value: (_currentPageIndex + 1) / 6.0,
+                    backgroundColor: Colors.grey.shade200,
+                    valueColor: const AlwaysStoppedAnimation<Color>(AppColors.oasisGreen),
+                    minHeight: 6,
+                  ),
                 ),
-              ),
-            ),
-          ),
-          body: PageView(
-            controller: _pageController,
-            physics: const NeverScrollableScrollPhysics(), // التنقل عبر الأزرار
-            onPageChanged: (index) {
-              setState(() {
-                _currentPageIndex = index;
-              });
-            },
-            children: [
+                Expanded(
+                  child: PageView(
+                    controller: _pageController,
+                    physics: const NeverScrollableScrollPhysics(), // التنقل عبر الأزرار
+                    onPageChanged: (index) {
+                      setState(() {
+                        _currentPageIndex = index;
+                      });
+                    },
+                    children: [
               StorySequenceWidget(onNext: _nextPage, letterChar: letterChar),
               ShortVowelsSequenceWidget(
                 onNext: _nextPage,
@@ -362,6 +347,10 @@ class _LessonSequenceScreenState extends ConsumerState<LessonSequenceScreen> {
                 ],
               ),
             ],
+          ),
+                ),
+              ],
+            ),
           ),
         ),
 

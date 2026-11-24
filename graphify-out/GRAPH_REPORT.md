@@ -1,23 +1,23 @@
-# Graph Report - faseeh_kids  (2026-11-17)
+# Graph Report - faseeh_kids  (2026-11-21)
 
 ## Corpus Check
-- 375 files · ~722,281 words
+- 385 files · ~742,314 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 63 file(s) not represented in the graph (top: (none) 14, .xml 11, .swf 11)
+- Unclassified: 138 file(s) not represented in the graph (top: (none) 81, .xml 11, .swf 11)
 
 ## Summary
-- 7029 nodes · 9476 edges · 306 communities (263 shown, 43 thin omitted)
+- 7284 nodes · 9822 edges · 319 communities (273 shown, 46 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 14 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1beba40e`
+- Built from commit: `c6c5d111`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - letter_unit_manifest.dart
-- alif_objectives_station.dart
+- baa_objectives_station.dart
 - app_colors.dart
 - all_letter_manifests.dart
 - taa_coloring_game.dart
@@ -86,7 +86,7 @@
 - seen_beehive_game.dart
 - zaay_beehive_game.dart
 - taa_circus_game.dart
-- State
+- universal_writing_station.dart
 - extract_swf_assets.dart
 - ملخص الأقسام A-I (المُفصّلة في الملفات المصاحبة)
 - baa_circus_game.dart
@@ -120,7 +120,7 @@
 - name_input_screen.dart
 - audio_manager.dart
 - dart:typed_data
-- lesson_sequence_screen.dart
+- unified_kiwii_writing_station.dart
 - revenue_cat_service.dart
 - deep_sound_analysis.dart
 - short_vowels_sequence_widget.dart
@@ -145,10 +145,10 @@
 - parent_provider.dart
 - story_reader_screen.dart
 - lesson_progress.dart
-- package:faseeh_kids/services/audio_service.dart
+- letter_tracing_words_catalog.dart
 - المرحلة السادسة: محرك الدروس (Lesson Engine)
-- package:flutter/material.dart
-- AnimationController
+- all_28_letters_games_audit_test.dart
+- package:faseeh_kids/services/audio_service.dart
 - alif_story_station.dart
 - explore_activity_screen.dart
 - avatar_selection_screen.dart
@@ -156,11 +156,11 @@
 - child_profile.dart
 - المرحلة الثالثة: نظام الصوت (Audio System)
 - المرحلة الثانية عشرة: الامتثال والنشر (Compliance & Publishing Prep)
-- alif_sounds_station.dart
+- VoidCallback?
 - story_sequence_widget.dart
-- listen_activity_screen.dart
+- app_typography.dart
 - sync_queue_item.dart
-- test_cws_carver.dart
+- laam_manifest.dart
 - Color
 - FlutterWindow
 - audio_recognition_game.dart
@@ -182,7 +182,7 @@
 - image
 - Phase 2: نماذج البيانات (Data Models)
 - المرحلة الخامسة: خريطة الواحة الرئيسية (Home Oasis Map)
-- name_input_screen.dart
+- StatelessWidget
 - lesson_provider.dart
 - .application
 - Phase 1: البنية التحتية الأساسية (Core Infrastructure)
@@ -203,14 +203,14 @@
 - scripts/generate_audio.py
 - badge_card.dart
 - splash_screen.dart
-- oasis_map_screen.dart
-- static const List
-- ConfettiController
+- home_provider.dart
+- universal_madd_station.dart
+- State
 - وثيقة المعمارية والحالة الشاملة لتطبيق فصيح كيدز (Faseeh Kids Master Status)
 - fix_ui.dart
 - generic_words_match_game.dart
 - 2. فهرس المقاطع الصوتية المفرغة حسب الوحدة
-- faseeh_card.dart
+- package:flutter/material.dart
 - ═══════════════════════════════════════════════════════════════════
 - generic_word_fishing_game.dart
 - organize_audio.dart
@@ -218,30 +218,31 @@
 - generated_plugin_registrant.cc
 - waaw_manifest.dart
 - dart:convert
-- Win32Window
+- age_selection_screen.dart
 - stories_data.dart
-- arabic_letters_data.dart
+- oasis_map_screen.dart
 - generic_circus_game.dart
-- story_provider.dart
-- seen_manifest.dart
+- progress_ring.dart
+- universal_game_bottom_bar.dart
 - 3. التدقيق التفصيلي لمحطات حرف الجيم (Station by Station Status)
-- app_typography.dart
-- thaa_manifest.dart
+- responsive.dart
+- word_builder_game.dart
 - DalColoringGame
+- core/widgets/mascot_widget.dart
 - dart:typed_data
-- extract_letter_exe.dart
-- Size
+- kiwii_tracing_all_28_letters_test.dart
+- 🎼 Maestro + Flash — بروتوكول التدقيق الشامل لفصيح الصغار
 - alif_story_text_rest.md
 - extract_swfs.js
 - القسم ١٠ — بوابات الجودة (QUALITY GATES)
 - القسم ٤ — المحطات الست (STATIONS)
 - universal_games_station.dart
-- .MessageHandler
+- lesson_sequence_screen.dart
 - universal_sounds_station.dart
-- List
+- test_stream.dart
 - check_pe.js
 - analysis_options.yaml
-- splash_screen.dart
+- package:go_router/go_router.dart
 - parse_saf.js
 - extract_swfs2.js
 - alif_madd_station.dart
@@ -250,8 +251,8 @@
 - CleanWordImages
 - تفريغ قصة حرف الألف
 - القسم ١ — البنية المعمارية القائمة (ممنوع تغييرها)
-- ha_manifest.dart
-- purchase_provider.dart
+- alif_objectives_station.dart
+- noon_manifest.dart
 - README.md
 - ref_fs
 - extract_taa_swfs.js
@@ -286,31 +287,43 @@
 - rewards_provider.dart
 - trace_activity_screen.dart
 - ghayn_manifest.dart
-- dhaal_manifest.dart
-- StatelessWidget
+- package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart
+- extract_swf_exact.dart
 - haa_manifest.dart
 - kaaf_manifest.dart
-- laam_manifest.dart
-- meem_manifest.dart
-- qaaf_manifest.dart
+- listen_activity_screen.dart
 - saad_manifest.dart
+- .MessageHandler
+- qaaf_manifest.dart
+- meem_manifest.dart
 - sheen_manifest.dart
 - taa_t_manifest.dart
-- package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart
+- extract_letter_exe.dart
 - yaa_manifest.dart
-- oasis_node.dart
-- test_stream.dart
-- hive_init.dart
-- dart:io
-- static const List
-- shared/widgets/mascot_widget.dart
+- jeem_manifest.dart
+- inspect_exe_footer.dart
+- taa_manifest.dart
+- package:flutter/foundation.dart
+- package:faseeh_kids/core/theme/app_colors.dart
+- inspect_bytes.dart
+- inspect_cws_hex.dart
+- analyze_exe_strings.dart
+- connectivity_service.dart
+- test_decompress_slice.dart
+- inspect_exe_format.dart
+- VoidCallback
 - Point
+- Size
+- Win32Window
+- thaa_lesson_screen.dart
+- _openLessonAt
+- _TactileActionButton
 
 ## God Nodes (most connected - your core abstractions)
-1. `currentLessonProvider` - 61 edges
+1. `currentLessonProvider` - 60 edges
 2. `Phase 0: تأسيس المشروع (Project Foundation)` - 52 edges
 3. `LetterUnitManifest` - 34 edges
-4. `dependencies` - 25 edges
+4. `dependencies` - 24 edges
 5. `Win32Window` - 21 edges
 6. `المرحلة السابعة: محتوى المنهج - النسخة الأولية (Curriculum Content - MVP)` - 20 edges
 7. `المرحلة السادسة: محرك الدروس (Lesson Engine)` - 19 edges
@@ -319,29 +332,29 @@
 10. `المرحلة الثانية عشرة: الامتثال والنشر (Compliance & Publishing Prep)` - 18 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `LessonProgress` --configures--> `freezed`  [EXTRACTED]
-  lib/shared/models/lesson_progress.dart → pubspec.yaml
 - `wWinMain()` --calls--> `CreateAndAttachConsole()`  [INFERRED]
   windows/runner/main.cpp → windows/runner/utils.cpp
 - `initState` --references--> `currentLessonProvider`  [EXTRACTED]
   lib/features/lessons/screens/universal_letter_hub_screen.dart → lib/features/lessons/logic/lesson_provider.dart
-- `_playLetterName` --references--> `currentLessonProvider`  [EXTRACTED]
+- `_playVariant` --references--> `currentLessonProvider`  [EXTRACTED]
   lib/features/lessons/screens/universal_letter_hub_screen.dart → lib/features/lessons/logic/lesson_provider.dart
-- `_playLetterSound` --references--> `currentLessonProvider`  [EXTRACTED]
-  lib/features/lessons/screens/universal_letter_hub_screen.dart → lib/features/lessons/logic/lesson_provider.dart
+- `_showCompletionDialog` --references--> `currentLessonProvider`  [EXTRACTED]
+  lib/features/lessons/screens/baa/baa_lesson_screen.dart → lib/features/lessons/logic/lesson_provider.dart
+- `_handleImageTap` --references--> `currentLessonProvider`  [EXTRACTED]
+  lib/features/lessons/screens/explore_activity_screen.dart → lib/features/lessons/logic/lesson_provider.dart
 
 ## Import Cycles
 - None detected.
 
-## Communities (306 total, 43 thin omitted)
+## Communities (319 total, 46 thin omitted)
 
 ### Community 0 - "letter_unit_manifest.dart"
 Cohesion: 0.01
-Nodes (137): accentColor, audioIntroPath, audioPath, beehive, beehivePromptAudio, BeehiveRound, beehiveWrongAudio, bgImagePath (+129 more)
+Nodes (140): accentColor, audioIntroPath, audioPath, beehive, beehivePromptAudio, BeehiveRound, beehiveWrongAudio, bgImagePath (+132 more)
 
-### Community 1 - "alif_objectives_station.dart"
+### Community 1 - "baa_objectives_station.dart"
 Cohesion: 0.15
-Nodes (12): AlifObjectivesStation, _AlifObjectivesStationState, build, createState, dispose, initState, _isPlaying, _lionBobAnimation (+4 more)
+Nodes (12): BaaObjectivesStation, _BaaObjectivesStationState, build, createState, dispose, _duckBobAnimation, _duckBobController, initState (+4 more)
 
 ### Community 2 - "app_colors.dart"
 Cohesion: 0.03
@@ -349,7 +362,7 @@ Nodes (72): accent, accentDay, accentNight, AppColors, baaCardBg, baaCardBorder,
 
 ### Community 3 - "all_letter_manifests.dart"
 Cohesion: 0.05
-Nodes (16): allCurriculumManifests, findManifestForLetter, manifestByLetter, build, DhaalLessonScreen, initialStationIndex, build, initialStationIndex (+8 more)
+Nodes (18): allCurriculumManifests, findManifestForLetter, manifestByLetter, build, DhaalLessonScreen, initialStationIndex, build, initialStationIndex (+10 more)
 
 ### Community 4 - "taa_coloring_game.dart"
 Cohesion: 0.03
@@ -400,8 +413,8 @@ Cohesion: 0.03
 Nodes (65): _advance, _alive, bgImagePath, build, _buildBottomNavBar, _buildColorPaletteBar, _buildGameOver, _buildGameScene (+57 more)
 
 ### Community 16 - "currentLessonProvider"
-Cohesion: 0.06
-Nodes (44): _answer, build, _confetti, createState, dispose, _generateRound, initState, _isComplete (+36 more)
+Cohesion: 0.08
+Nodes (39): AudioRecognitionGame, _AudioRecognitionGameState, CatchLetterGame, _CatchLetterGameState, currentUnitProvider, unlockedUnitsProvider, build, LuxuryOasisShowcaseScreen (+31 more)
 
 ### Community 17 - "Phase 0: تأسيس المشروع (Project Foundation)"
 Cohesion: 0.04
@@ -409,7 +422,7 @@ Nodes (52): P0-T001: Create Flutter Project, P0-T002: Set minSdkVersion, P0-T003
 
 ### Community 18 - "alif_games_station.dart"
 Cohesion: 0.04
-Nodes (43): AlifGamesStation, _AlifGamesStationState, build, _buildGame, _buildGameScreen, _buildGameTile, createState, dispose (+35 more)
+Nodes (47): AlifGamesStation, _AlifGamesStationState, build, _buildGame, _buildGameScreen, _buildGameTile, createState, dispose (+39 more)
 
 ### Community 19 - "app_router.dart"
 Cohesion: 0.04
@@ -417,7 +430,7 @@ Nodes (31): ageGroup, ageSelection, AppRouter, avatarIndex, avatarSelection, bad
 
 ### Community 20 - "arabic_letter_tracing_canvas.dart"
 Cohesion: 0.03
-Nodes (67): ArabicLetterTracingData, build, _completeCurrentStroke, _completedStrokePaths, _coveredGuideIndices, createState, _currentDrawingPoints, _currentStrokeIndex (+59 more)
+Nodes (80): ArabicLetterTracingCanvas, _ArabicLetterTracingCanvasState, ArabicLetterTracingData, build, _buildSmoothPath, compactChrome, _completeCurrentStroke, _completedStrokePaths (+72 more)
 
 ### Community 21 - "taa_words_match_game.dart"
 Cohesion: 0.04
@@ -468,12 +481,12 @@ Cohesion: 0.04
 Nodes (45): _advance, build, _buildBottomNavBar, _buildCardWidget, _buildDropTarget, _buildGameScene, cardPx, cardPyList (+37 more)
 
 ### Community 33 - "letter_lesson_shell_screen.dart"
-Cohesion: 0.05
-Nodes (35): activeStationIndex, build, _buildStation, _confettiController, createState, _currentStationIndex, dispose, emoji (+27 more)
+Cohesion: 0.06
+Nodes (29): activeStationIndex, build, _buildStation, _confettiController, createState, _currentStationIndex, dispose, emoji (+21 more)
 
 ### Community 34 - "hive_adapters.dart"
-Cohesion: 0.08
-Nodes (26): ActivityResultAdapter, ChildProfileAdapter, LessonProgressAdapter, MasteryRecordAdapter, ParentSettingsAdapter, read, StoryProgressAdapter, StreakDataAdapter (+18 more)
+Cohesion: 0.07
+Nodes (28): ActivityResultAdapter, ChildProfileAdapter, LessonProgressAdapter, MasteryRecordAdapter, ParentSettingsAdapter, read, StoryProgressAdapter, StreakDataAdapter (+20 more)
 
 ### Community 35 - "dal_word_fishing_game.dart"
 Cohesion: 0.05
@@ -524,16 +537,16 @@ Cohesion: 0.05
 Nodes (43): _advanceRound, BaaWordFishingGame, _BaaWordFishingGameState, build, _buildBottomNavBar, _buildGameOver, _buildGameScene, _chip (+35 more)
 
 ### Community 47 - "alif_lesson_screen.dart"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (15): AlifLessonScreen, _AlifLessonScreenState, build, _confettiController, createState, _currentStationIndex, dispose, _goToStation (+7 more)
 
 ### Community 48 - "Color"
-Cohesion: 0.05
-Nodes (33): build, currentIndex, onTap, CurriculumRepository, curriculumRepositoryProvider, getCurriculumForLetter, build, color (+25 more)
+Cohesion: 0.08
+Nodes (24): build, color, displayChar, isTablet, label, build, _buildHighlightedText, build (+16 more)
 
 ### Community 49 - "luxury_oasis_showcase_screen.dart"
-Cohesion: 0.05
-Nodes (42): _buildGlassCard, _buildRailIcon, createState, dispose, _drawDune, index, initState, isCurrent (+34 more)
+Cohesion: 0.07
+Nodes (26): _buildGlassCard, _buildRailIcon, createState, dispose, _drawDune, index, initState, isCurrent (+18 more)
 
 ### Community 50 - "letter_curriculum_model.dart"
 Cohesion: 0.06
@@ -552,8 +565,8 @@ Cohesion: 0.05
 Nodes (38): _advanceRound, build, _buildBottomNavBar, _buildGameOver, _buildGameScene, _confetti, createState, dispose (+30 more)
 
 ### Community 54 - "all_letters_screens_render_test.dart"
-Cohesion: 0.07
-Nodes (16): app, binding, cycles, failures, main, rssMb, timings, visit (+8 more)
+Cohesion: 0.06
+Nodes (20): app, binding, cycles, failures, main, rssMb, timings, visit (+12 more)
 
 ### Community 55 - "taa_beehive_game.dart"
 Cohesion: 0.05
@@ -565,7 +578,7 @@ Nodes (37): _advance, afterImagePath, afterImgH, build, _buildBottomNavBar, _bui
 
 ### Community 57 - "dependencies"
 Cohesion: 0.04
-Nodes (44): dependencies, audioplayers, cloud_firestore, confetti, cupertino_icons, firebase_analytics, firebase_auth, firebase_core (+36 more)
+Nodes (48): dependencies, audioplayers, cloud_firestore, confetti, cupertino_icons, firebase_analytics, firebase_auth, firebase_core (+40 more)
 
 ### Community 58 - "parse_alif_swfs.dart"
 Cohesion: 0.05
@@ -615,13 +628,13 @@ Nodes (35): _advance, build, _buildBottomNavBar, _buildGameScene, cells, _CellZo
 Cohesion: 0.06
 Nodes (34): _advance, build, _buildBottomNavBar, _buildGameScene, _chip, _confetti, createState, dispose (+26 more)
 
-### Community 70 - "State"
-Cohesion: 0.13
-Nodes (19): GenericColoringGame, _GenericColoringGameState, GenericWordFishingGame, _GenericWordFishingGameState, GenericWordsMatchGame, _GenericWordsMatchGameState, UniversalGamesStation, _UniversalGamesStationState (+11 more)
+### Community 70 - "universal_writing_station.dart"
+Cohesion: 0.15
+Nodes (10): TracingSpec, AlifWritingStation, build, onNext, onPrevious, build, onNext, onPrevious (+2 more)
 
 ### Community 71 - "extract_swf_assets.dart"
-Cohesion: 0.05
-Nodes (36): ProgressNotifier, ParentSettingsNotifier, allAudioFiles, audioFiles, audioOutDir, blockAlign, buildWavHeader, byteRate (+28 more)
+Cohesion: 0.06
+Nodes (34): allAudioFiles, audioFiles, audioOutDir, blockAlign, buildWavHeader, byteRate, bytes, create (+26 more)
 
 ### Community 72 - "ملخص الأقسام A-I (المُفصّلة في الملفات المصاحبة)"
 Cohesion: 0.06
@@ -669,7 +682,7 @@ Nodes (30): _advance, BeehiveGame, _BeehiveGameState, build, _buildBottomNavBar,
 
 ### Community 83 - "catch_letter_game.dart"
 Cohesion: 0.06
-Nodes (33): build, CatchLetterGame, _CatchLetterGameState, char, color, _confetti, createState, dispose (+25 more)
+Nodes (31): build, char, color, _confetti, createState, dispose, _endGame, _FallingLetter (+23 more)
 
 ### Community 84 - "circus_game.dart"
 Cohesion: 0.06
@@ -725,7 +738,7 @@ Nodes (24): BaaGamesStation, _BaaGamesStationState, build, _buildGame, _buildGam
 
 ### Community 97 - "tts_service.dart"
 Cohesion: 0.07
-Nodes (20): _audioPlayer, _currentAgeGroup, dispose, init, _instance, _isInitialized, letterIds, playBySubpath (+12 more)
+Nodes (21): _audioPlayer, _currentAgeGroup, dispose, init, _instance, _isInitialized, letterIds, playBySubpath (+13 more)
 
 ### Community 98 - "constants.dart"
 Cohesion: 0.07
@@ -733,35 +746,35 @@ Nodes (27): activityResultBox, animationFast, animationNormal, animationSlow, Ap
 
 ### Community 99 - "parent_gate_screen.dart"
 Cohesion: 0.07
-Nodes (27): answer, build, _checkPersistentLockout, countdown, _countdownTimer, createState, dispose, failedAttempts (+19 more)
+Nodes (25): answer, build, _checkPersistentLockout, countdown, _countdownTimer, createState, dispose, failedAttempts (+17 more)
 
 ### Community 100 - "audio_service.dart"
-Cohesion: 0.06
+Cohesion: 0.07
 Nodes (27): AudioChannel, _bgmOpId, _channelQueues, dispose, _enqueue, getAssetDuration, getChannelState, _getOpId (+19 more)
 
 ### Community 101 - "name_input_screen.dart"
-Cohesion: 0.12
-Nodes (14): ageGroup, _avatarEmojis, avatarIndex, _controller, createState, dispose, _focusNode, _formKey (+6 more)
+Cohesion: 0.10
+Nodes (15): AgeGroup, fromAge, independent9to10, ageGroup, _avatarEmojis, avatarIndex, _controller, createState (+7 more)
 
 ### Community 102 - "audio_manager.dart"
 Cohesion: 0.07
-Nodes (23): _assetExists, AudioManager, audioManagerProvider, _audioService, dispose, _existingAssets, init, _instance (+15 more)
+Nodes (22): _assetExists, AudioManager, audioManagerProvider, _audioService, dispose, _existingAssets, init, _instance (+14 more)
 
 ### Community 103 - "dart:typed_data"
 Cohesion: 0.12
 Nodes (14): bytes, extractedCount, file, main, offsets, outDir, bytes, dec (+6 more)
 
-### Community 104 - "lesson_sequence_screen.dart"
-Cohesion: 0.13
-Nodes (12): build, _confettiController, createState, _currentPageIndex, dispose, initState, LessonSequenceScreen, _LessonSequenceScreenState (+4 more)
+### Community 104 - "unified_kiwii_writing_station.dart"
+Cohesion: 0.04
+Nodes (41): _activeExampleWord, _activePositionCode, _activeWordIndex, _audioToken, build, _buildBottomBar, _buildCompactWorksheetBody, _buildDualVariantSwitcher (+33 more)
 
 ### Community 105 - "revenue_cat_service.dart"
 Cohesion: 0.08
 Nodes (20): _appleApiKey, _customerInfo, freeLetterCount, getOfferings, _googleApiKey, identifyUser, init, _instance (+12 more)
 
 ### Community 106 - "deep_sound_analysis.dart"
-Cohesion: 0.08
-Nodes (25): analyzeSoundContexts, bitOffset, characterId, currentFrame, decompressCws, definedSounds, durationSec, format (+17 more)
+Cohesion: 0.06
+Nodes (27): ProgressNotifier, ParentSettingsNotifier, analyzeSoundContexts, bitOffset, characterId, currentFrame, decompressCws, definedSounds (+19 more)
 
 ### Community 107 - "short_vowels_sequence_widget.dart"
 Cohesion: 0.08
@@ -772,8 +785,8 @@ Cohesion: 0.09
 Nodes (23): WordsSpec, build, _buildBar, _buildStage, _closeWord, createState, dispose, _imgW (+15 more)
 
 ### Community 109 - "universal_letter_hub_screen.dart"
-Cohesion: 0.09
-Nodes (13): lessonProgressProvider, build, createState, dispose, initState, _isPlayingSound, letterChar, _orbitController (+5 more)
+Cohesion: 0.04
+Nodes (38): _activeAudioTag, _audioToken, backgroundColor, _buildActionButtons, _buildHeroCard, _buildLessonDestination, _buildStationsSection, _buildTopBar (+30 more)
 
 ### Community 110 - "words_sequence_widget.dart"
 Cohesion: 0.09
@@ -784,7 +797,7 @@ Cohesion: 0.08
 Nodes (20): allKeysForLetter, audioMap, AudioRegistry, _charToKey, exampleWords, extendedVariants, _generateExtendedLetterEntries, _generateLetterEntries (+12 more)
 
 ### Community 112 - "mastery_record.dart"
-Cohesion: 0.16
+Cohesion: 0.17
 Nodes (16): _, consecutiveCorrect, easeFactor, hashCode, intervalDays, lastPracticed, level, nextReview (+8 more)
 
 ### Community 113 - "utils.cpp"
@@ -792,7 +805,7 @@ Cohesion: 0.13
 Nodes (4): wWinMain(), CreateAndAttachConsole(), GetCommandLineArguments(), Utf8FromUtf16()
 
 ### Community 114 - "baa_lesson_screen.dart"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (15): BaaLessonScreen, _BaaLessonScreenState, build, _confettiController, createState, _currentStationIndex, dispose, _goToStation (+7 more)
 
 ### Community 115 - "long_vowels_sequence_widget.dart"
@@ -812,8 +825,8 @@ Cohesion: 0.09
 Nodes (21): name, runs-on, steps, jobs, analyze-and-test, name, on, pull_request (+13 more)
 
 ### Community 119 - "paywall_screen.dart"
-Cohesion: 0.10
-Nodes (20): offeringsProvider, purchaseProvider, build, _buildCtaButton, _buildFallbackPricing, _buildFeaturesList, _buildFooter, _buildHeroSection (+12 more)
+Cohesion: 0.07
+Nodes (28): build, isPremium, isPremiumProvider, offeringsProvider, purchase, PurchaseNotifier, purchaseProvider, refresh (+20 more)
 
 ### Community 120 - "baa_story_station.dart"
 Cohesion: 0.10
@@ -840,44 +853,44 @@ Cohesion: 0.10
 Nodes (19): ageGroup, _answer, _answers, avatarIndex, build, _buildResultScreen, childName, correctIndex (+11 more)
 
 ### Community 126 - "parent_provider.dart"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (21): age, avatar, base, build, ChildProfile, copyWith, dailyTimeLimit, id (+13 more)
 
 ### Community 127 - "story_reader_screen.dart"
-Cohesion: 0.10
-Nodes (18): storyProgressProvider, build, createState, _currentPage, dispose, _getPageImagePath, initState, _isFinished (+10 more)
+Cohesion: 0.08
+Nodes (21): storiesData, storiesProvider, storyProgressProvider, updateProgress, build, createState, _currentPage, dispose (+13 more)
 
 ### Community 128 - "lesson_progress.dart"
-Cohesion: 0.15
-Nodes (18): _, attempts, bestScore, completedAt, hashCode, lessonId, operator, _privateConstructorUsedError (+10 more)
+Cohesion: 0.17
+Nodes (16): _, attempts, bestScore, completedAt, hashCode, lessonId, operator, _privateConstructorUsedError (+8 more)
 
-### Community 129 - "package:faseeh_kids/services/audio_service.dart"
-Cohesion: 0.08
-Nodes (21): TracingSpec, AlifWritingStation, build, onNext, onPrevious, BaaWritingStation, build, onNext (+13 more)
+### Community 129 - "letter_tracing_words_catalog.dart"
+Cohesion: 0.05
+Nodes (36): accentColor, _alifWords, altDisplayForm, altExampleWord, altPosition, altVariantLabel, audioPath, _baaWords (+28 more)
 
 ### Community 130 - "المرحلة السادسة: محرك الدروس (Lesson Engine)"
 Cohesion: 0.10
 Nodes (19): P6-T001: إنشاء أنواع الأنشطة (ActivityType Enum), P6-T002: إنشاء إعدادات الدرس (LessonConfig Model), P6-T003: إنشاء إعدادات النشاط (ActivityConfig Model), P6-T004: إنشاء شاشة مشغل الدرس (LessonRunner Screen), P6-T005: إنشاء قالب النشاط الأساسي (Activity Shell Widget), P6-T006: إنشاء نشاط الاختيار من متعدد (Multiple Choice Activity), P6-T007: إنشاء نشاط السحب والإفلات (Drag and Drop Activity), P6-T008: إنشاء نشاط تتبع الإصبع (Finger Tracing Activity) (+11 more)
 
-### Community 131 - "package:flutter/material.dart"
-Cohesion: 0.10
-Nodes (13): AppTheme, _audio, _dir, _gamesAudio, _gamesDir, taaManifest, _vowelsAudio, build (+5 more)
+### Community 131 - "all_28_letters_games_audit_test.dart"
+Cohesion: 0.11
+Nodes (17): _assetFile, base, bytes, chunk, data, _extractCellDiacritic, _extractTargetDiacritic, fathaOnLeftPolarity (+9 more)
 
-### Community 132 - "AnimationController"
-Cohesion: 0.15
-Nodes (12): BaaObjectivesStation, _BaaObjectivesStationState, build, createState, dispose, _duckBobAnimation, _duckBobController, initState (+4 more)
+### Community 132 - "package:faseeh_kids/services/audio_service.dart"
+Cohesion: 0.12
+Nodes (16): build, createState, _currentStep, dispose, _getStepsForLetter, initState, letterChar, _nextStep (+8 more)
 
 ### Community 133 - "alif_story_station.dart"
-Cohesion: 0.11
-Nodes (19): AlifStoryStation, _AlifStoryStationState, build, _confettiController, createState, _currentSceneIndex, dispose, _foundRabbit (+11 more)
+Cohesion: 0.07
+Nodes (27): build, _confettiController, createState, _currentSceneIndex, dispose, _foundRabbit, _goToScene, initState (+19 more)
 
 ### Community 134 - "explore_activity_screen.dart"
-Cohesion: 0.08
-Nodes (25): build, _buildHeader, _buildPlayAudioButton, _buildProgressIndicator, _buildStoryImagesRow, _confettiController, createState, _currentRoundIndex (+17 more)
+Cohesion: 0.09
+Nodes (21): build, _buildHeader, _buildPlayAudioButton, _buildProgressIndicator, _buildStoryImagesRow, _confettiController, createState, _currentRoundIndex (+13 more)
 
 ### Community 135 - "avatar_selection_screen.dart"
 Cohesion: 0.11
-Nodes (18): ageGroup, auraColor, _AvatarOption, _avatars, AvatarSelectionScreen, _AvatarSelectionScreenState, createState, fallbackEmoji (+10 more)
+Nodes (16): ageGroup, auraColor, _AvatarOption, _avatars, createState, fallbackEmoji, gradient, icon (+8 more)
 
 ### Community 136 - "batch_extract_all_curriculum.dart"
 Cohesion: 0.10
@@ -895,7 +908,7 @@ Nodes (18): P3-T001: إنشاء سجل الصوتيات (AudioRegistry), P3-T002
 Cohesion: 0.11
 Nodes (18): P12-T001: إنشاء سياسة الخصوصية (Privacy Policy HTML), P12-T002: نشر سياسة الخصوصية (Deploy Privacy Policy), P12-T003: إنشاء شروط الخدمة (Terms of Service), P12-T004: التحقق من عدم جمع المعرفات الإعلانية (No AAID/IDFA), P12-T005: التحقق من أذونات الموقع (No Location Permissions), P12-T006: التحقق من منع المشتريات بالبوابة (Block IAP with Gate), P12-T007: تجهيز بيانات المتجر (Play Store Listing), P12-T008: التقاط صور الهاتف (Phone Screenshots) (+10 more)
 
-### Community 140 - "alif_sounds_station.dart"
+### Community 140 - "VoidCallback?"
 Cohesion: 0.15
 Nodes (10): AlifSoundsStation, build, isActive, onNext, onPrevious, BaaSoundsStation, build, isActive (+2 more)
 
@@ -903,21 +916,21 @@ Nodes (10): AlifSoundsStation, build, isActive, onNext, onPrevious, BaaSoundsSta
 Cohesion: 0.11
 Nodes (18): build, _confettiController, createState, _currentFrameIndex, dispose, _foundRabbit, _getStoryFramesForLetter, _goToFrame (+10 more)
 
-### Community 142 - "listen_activity_screen.dart"
-Cohesion: 0.18
-Nodes (10): build, _buildHarakaPage, createState, _currentIndex, dispose, _harakat, ListenActivityScreen, _ListenActivityScreenState (+2 more)
+### Community 142 - "app_typography.dart"
+Cohesion: 0.10
+Nodes (18): AppTypography, arabicLetterDisplay, arabicWordDisplay, body, _bodyPreschool, _bodyStandard, button, _buttonPreschool (+10 more)
 
 ### Community 143 - "sync_queue_item.dart"
 Cohesion: 0.19
 Nodes (14): _, collection, data, documentId, hashCode, id, operator, _privateConstructorUsedError (+6 more)
 
-### Community 144 - "test_cws_carver.dart"
-Cohesion: 0.29
-Nodes (6): bytes, extractedCount, file, main, offsets, outDir
+### Community 144 - "laam_manifest.dart"
+Cohesion: 0.20
+Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, laamManifest, _maddAudio, _soundsAudio (+1 more)
 
 ### Community 145 - "Color"
-Cohesion: 0.10
-Nodes (19): _buildPage, color, createState, _currentPage, dispose, icon, _OnboardingPage, OnboardingScreen (+11 more)
+Cohesion: 0.12
+Nodes (17): build, build, _buildPage, color, createState, _currentPage, dispose, icon (+9 more)
 
 ### Community 146 - "FlutterWindow"
 Cohesion: 0.11
@@ -925,7 +938,7 @@ Nodes (4): FlutterWindow, flutter_controller_, FlutterWindow::FlutterWindow(), p
 
 ### Community 147 - "audio_recognition_game.dart"
 Cohesion: 0.11
-Nodes (19): AudioRecognitionGame, _AudioRecognitionGameState, build, color, _confetti, _correctLetter, createState, dispose (+11 more)
+Nodes (18): build, color, _confetti, _correctLetter, createState, dispose, _generateRound, _InfoChip (+10 more)
 
 ### Community 148 - "coloring_game.dart"
 Cohesion: 0.11
@@ -936,8 +949,8 @@ Cohesion: 0.18
 Nodes (9): 1. بيانات التطبيق التقنية, 2. مواقع الأصول الرسومية المعتمدة, 3. حزم البناء الصادرة, 4. نصوص مقترحة لصفحة المتجر (Google Play Listing Copy), 5. سجل التحقق النهائي, دليل نشر وأصول متجر Google Play — تطبيق فصيح الصغار (`Faseeh Kids`), 1. الملفات الرسومية واللقطات (`7` ملفات PNG), 2. مخرجات البناء والنشر (+1 more)
 
 ### Community 150 - "package:flutter_riverpod/flutter_riverpod.dart"
-Cohesion: 0.18
-Nodes (4): init, initializeApp, main, setPreferredOrientations
+Cohesion: 0.12
+Nodes (7): CurriculumRepository, curriculumRepositoryProvider, getCurriculumForLetter, init, initializeApp, main, setPreferredOrientations
 
 ### Community 151 - "story_progress.dart"
 Cohesion: 0.19
@@ -952,8 +965,8 @@ Cohesion: 0.20
 Nodes (13): _, currentStreak, hashCode, lastActiveDate, longestStreak, operator, _privateConstructorUsedError, todayCompleted (+5 more)
 
 ### Community 154 - "carve_and_extract_all_26.dart"
-Cohesion: 0.09
-Nodes (17): baseSourceDir, create, dstLettersDir, letterSourceMap, main, stopwatch, totalExtractedSoundsAcrossAllLetters, audioDir (+9 more)
+Cohesion: 0.12
+Nodes (13): baseSourceDir, create, dstLettersDir, letterSourceMap, main, stopwatch, totalExtractedSoundsAcrossAllLetters, create (+5 more)
 
 ### Community 155 - "المرحلة الرابعة: تدفق التأهيل (Onboarding Flow)"
 Cohesion: 0.12
@@ -981,7 +994,7 @@ Nodes (3): AnalyzeBoard, CompositeBorg, PatchBackgrounds
 
 ### Community 161 - "generic_coloring_game.dart"
 Cohesion: 0.05
-Nodes (37): _advance, _alive, build, _buildBottomBar, _buildGameOver, _buildHollowWord, _buildScene, _colorSlice (+29 more)
+Nodes (39): _advance, _alive, build, _buildBottomBar, _buildGameOver, _buildHollowWord, _buildScene, _colorSlice (+31 more)
 
 ### Community 162 - "القسم أ: المنهج التعليمي وعلم أصول التدريس (Curriculum & Pedagogy)"
 Cohesion: 0.12
@@ -999,13 +1012,13 @@ Nodes (15): P2-T001: Create ChildProfile model, P2-T002: Create LessonProgress m
 Cohesion: 0.13
 Nodes (14): P5-T001: إنشاء شاشة الخريطة الرئيسية (Home Screen), P5-T002: إنشاء رسام خلفية الصحراء (Desert Background Painter), P5-T003: إنشاء أداة النخلة (Palm Tree Widget), P5-T004: إنشاء أداة عقدة الواحة (Oasis Node Widget), P5-T005: إنشاء مسار الصحراء (Desert Path Painter), P5-T006: إنشاء أداة شخصية الصقر (Falcon Mascot Widget), P5-T007: إنشاء عداد نقاط الخبرة (XP Counter Widget), P5-T008: إنشاء مؤشر الحماس (Streak Indicator Widget) (+6 more)
 
-### Community 166 - "name_input_screen.dart"
-Cohesion: 0.13
-Nodes (11): AgeGroup, fromAge, independent9to10, AgeSelectionScreen, _AgeSelectionScreenState, _buildAgeCard, createState, _proceed (+3 more)
+### Community 166 - "StatelessWidget"
+Cohesion: 0.05
+Nodes (29): _HudItem, _LuxuryOasisNode, build, isPremiumLocked, letter, NodeStatus, OasisNode, onTap (+21 more)
 
 ### Community 167 - "lesson_provider.dart"
-Cohesion: 0.14
-Nodes (14): activityResultProvider, completeCurrentActivity, completedActivities, completeLesson, copyWith, currentActivity, LessonActivity, LessonNotifier (+6 more)
+Cohesion: 0.08
+Nodes (24): ArabicLetter, arabicLetters, exampleWords, letter, name, nameEn, sound, unitIndex (+16 more)
 
 ### Community 168 - ".application"
 Cohesion: 0.15
@@ -1036,15 +1049,15 @@ Cohesion: 0.14
 Nodes (14): القسم ٥ — مواصفات الرسوم المتحركة (13 رسماً), ٥.١ بندول بطاقة الحرف, ٥.١٠ اهتزاز الإجابة الخاطئة, ٥.١١ انتقال الصفحات, ٥.١٢ تفاعل الضغط على عربة القطار, ٥.١٣ تنفّس البطة (idle), ٥.٢ حركة طائرة (فتحة/ضمة/كسرة تطير إلى الحرف), ٥.٣ انبثاق الصورة في الشجرة المجوفة (+6 more)
 
 ### Community 175 - "faseeh_button.dart"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (13): build, createState, FaseehButton, _FaseehButtonState, _handleTapCancel, _handleTapDown, _handleTapUp, icon (+5 more)
 
 ### Community 177 - "arabic_text.dart"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (10): ArabicText, ArabicTextVariant, build, color, _getFontSize, _getFontWeight, isFormal, text (+2 more)
 
 ### Community 178 - "generic_beehive_game.dart"
-Cohesion: 0.07
+Cohesion: 0.06
 Nodes (30): _advance, build, _buildBottomBar, _buildGameOver, _buildScene, _confetti, createState, _detectCorrectCellIndex (+22 more)
 
 ### Community 179 - "دستور تنفيذ مشروع فصيح الصغار (Faseeh Kids Execution Constitution)"
@@ -1064,7 +1077,7 @@ Cohesion: 0.17
 Nodes (12): ═══════════════════════════════════════════════════════════════════, القسم ٠ — هوية المشروع (لا تُنشئ مشروعاً جديداً أبداً), القسم ١١ — قالب التكرار (لكل حرف جديد), القسم ٢ — نموذج البيانات المُهيكل (TYPE-SAFE), القسم ٣ — الألوان (مستخرجة بالقطّارة من الأسطوانة), القسم ٦ — قواعد الصوت, القسم ٧ — قواعد النص والخط, القسم ٨ — معالجة الأصول (Asset Fallback) (+4 more)
 
 ### Community 183 - "win32_window.cpp"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (8): EnableNonClientDpiScaling, Scale(), Win32Window::Win32Window(), WindowClassRegistrar, class_registered_, WindowClassRegistrar::GetWindowClass(), instance_, WindowClassRegistrar::UnregisterWindowClass()
 
 ### Community 184 - "scripts/generate_audio.py"
@@ -1076,20 +1089,20 @@ Cohesion: 0.18
 Nodes (9): BadgeCard, build, _buildIconWidget, dateEarned, description, icon, isEarned, name (+1 more)
 
 ### Community 186 - "splash_screen.dart"
+Cohesion: 0.10
+Nodes (14): activityResult, childProfile, HiveBoxes, lessonProgress, masteryRecord, parentSettings, storyProgress, streakData (+6 more)
+
+### Community 187 - "home_provider.dart"
 Cohesion: 0.18
-Nodes (9): activityResult, childProfile, HiveBoxes, lessonProgress, masteryRecord, parentSettings, storyProgress, streakData (+1 more)
+Nodes (9): currentChildProvider, _hiveKey, _persist, _persistAll, reset, unlockAll, unlocked, unlockNext (+1 more)
 
-### Community 187 - "oasis_map_screen.dart"
-Cohesion: 0.07
-Nodes (24): letterAccessProvider, currentChildProvider, currentUnitProvider, _hiveKey, homeNavIndexProvider, _persist, reset, unlockAll (+16 more)
+### Community 188 - "universal_madd_station.dart"
+Cohesion: 0.03
+Nodes (58): MaddSpec, build, _buildBottomBar, _buildHeroDetails, _buildHeroIllustration, _buildIntroExampleTile, _buildIntroView, _buildItemShowcase (+50 more)
 
-### Community 188 - "static const List"
-Cohesion: 0.08
-Nodes (24): MaddSpec, build, _buildIntroView, _buildItemView, createState, dispose, _followUpTimer, initState (+16 more)
-
-### Community 189 - "ConfettiController"
-Cohesion: 0.13
-Nodes (13): badgeIcon, build, _buildStars, CelebrationScreen, _CelebrationScreenState, _confettiController, createState, dispose (+5 more)
+### Community 189 - "State"
+Cohesion: 0.09
+Nodes (27): AlifStoryStation, _AlifStoryStationState, _CroppedWhiteIllustration, _CroppedWhiteIllustrationState, UnifiedKiwiiWritingStation, _UnifiedKiwiiWritingStationState, UniversalGamesStation, _UniversalGamesStationState (+19 more)
 
 ### Community 190 - "وثيقة المعمارية والحالة الشاملة لتطبيق فصيح كيدز (Faseeh Kids Master Status)"
 Cohesion: 0.20
@@ -1100,16 +1113,16 @@ Cohesion: 0.18
 Nodes (10): ageFile, avatarFile, content, main, nameFile, newAvatars, oldAvatars, onboardingFile (+2 more)
 
 ### Community 192 - "generic_words_match_game.dart"
-Cohesion: 0.07
-Nodes (29): _advance, build, _buildBottomBar, _buildGameOver, _buildScene, _confetti, createState, dispose (+21 more)
+Cohesion: 0.06
+Nodes (31): _advance, build, _buildBottomBar, _buildGameOver, _buildScene, _confetti, createState, dispose (+23 more)
 
 ### Community 193 - "2. فهرس المقاطع الصوتية المفرغة حسب الوحدة"
 Cohesion: 0.20
 Nodes (9): 1. أمثلة الحركات المستخرجة والموثقة بصرياً وصوتياً, 2. فهرس المقاطع الصوتية المفرغة حسب الوحدة, الفهرس الشامل الموثق لأصول حرف الألف — Faseeh Kids, وحدة: games_quizzes (66 ملف), وحدة: main_navigation (4 ملف), وحدة: story (24 ملف), وحدة: vocabulary_words (23 ملف), وحدة: vowels_and_mudud (44 ملف) (+1 more)
 
-### Community 194 - "faseeh_card.dart"
-Cohesion: 0.22
-Nodes (6): build, child, FaseehCard, hasGradientBorder, onTap, padding
+### Community 194 - "package:flutter/material.dart"
+Cohesion: 0.08
+Nodes (17): AppTheme, build, currentIndex, OasisBottomNavBar, onTap, build, DalLessonScreen, initialStationIndex (+9 more)
 
 ### Community 195 - "═══════════════════════════════════════════════════════════════════"
 Cohesion: 0.22
@@ -1117,7 +1130,7 @@ Nodes (9): ═══════════════════════
 
 ### Community 196 - "generic_word_fishing_game.dart"
 Cohesion: 0.07
-Nodes (28): _advanceRound, build, _buildBottomBar, _buildGameOver, _buildScene, _confetti, createState, dispose (+20 more)
+Nodes (30): _advanceRound, build, _buildBottomBar, _buildGameOver, _buildScene, _confetti, createState, dispose (+22 more)
 
 ### Community 197 - "organize_audio.dart"
 Cohesion: 0.22
@@ -1128,56 +1141,60 @@ Cohesion: 0.20
 Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, _maddAudio, _soundsAudio, _vowelsAudio (+1 more)
 
 ### Community 201 - "dart:convert"
-Cohesion: 0.12
-Nodes (12): inDir, main, swfFiles, dir, main, baseDir, buffer, files (+4 more)
+Cohesion: 0.08
+Nodes (19): audioDir, files, groups, main, inDir, main, swfFiles, inDir (+11 more)
 
-### Community 202 - "Win32Window"
-Cohesion: 0.21
-Nodes (4): Win32Window, child_content_, quit_on_close_, window_handle_
+### Community 202 - "age_selection_screen.dart"
+Cohesion: 0.12
+Nodes (13): build, build, _buildAgeCard, createState, _proceed, _selectAgeGroup, _selected, build (+5 more)
 
 ### Community 203 - "stories_data.dart"
 Cohesion: 0.20
 Nodes (9): difficultyLevel, id, letterTag, pageAudios, pageImages, pages, storiesData, Story (+1 more)
 
-### Community 204 - "arabic_letters_data.dart"
-Cohesion: 0.22
-Nodes (8): ArabicLetter, arabicLetters, exampleWords, letter, name, nameEn, sound, unitIndex
+### Community 204 - "oasis_map_screen.dart"
+Cohesion: 0.10
+Nodes (14): letterAccessProvider, homeNavIndexProvider, build, createState, dispose, initState, letters, OasisMapScreen (+6 more)
 
 ### Community 205 - "generic_circus_game.dart"
 Cohesion: 0.07
 Nodes (29): _advance, build, _buildBottomBar, _buildGameOver, _buildScene, _confetti, createState, dispose (+21 more)
 
-### Community 206 - "story_provider.dart"
-Cohesion: 0.25
-Nodes (4): storiesData, storiesProvider, StoryProgressNotifier, updateProgress
+### Community 206 - "progress_ring.dart"
+Cohesion: 0.11
+Nodes (16): _animation, backgroundColor, build, color, _controller, createState, didUpdateWidget, dispose (+8 more)
 
-### Community 207 - "seen_manifest.dart"
-Cohesion: 0.29
-Nodes (6): _audio, _dir, _gamesAudio, _gamesDir, seenManifest, _vowelsAudio
+### Community 207 - "universal_game_bottom_bar.dart"
+Cohesion: 0.07
+Nodes (26): accentColor, backgroundColor, build, compact, disabledBackgroundColor, disabledBorderColor, disabledForegroundColor, enabled (+18 more)
 
 ### Community 208 - "3. التدقيق التفصيلي لمحطات حرف الجيم (Station by Station Status)"
 Cohesion: 0.15
 Nodes (12): 1. إيقاف استهلاك التوكنز وضبط خوادم الـ MCP (Token Optimization), 1) محطة الأهداف (Objectives Station) — مكتملة 100%, 2. الدستور الصارم لبناء محطات الحروف (Letter Construction Rules), 2) محطة القصة (Story Station) — مكتملة ومحققة 100%, 3. التدقيق التفصيلي لمحطات حرف الجيم (Station by Station Status), 3) محطة الأصوات والحركات القصيرة (Short Vowels) — مكتملة 100%, 4. بروتوكول استئناف العمل في محادثة جديدة (New Chat Instructions), 4) محطة المدود (Madd Station) — مكتملة 100% (+4 more)
 
-### Community 209 - "app_typography.dart"
+### Community 209 - "responsive.dart"
 Cohesion: 0.10
-Nodes (18): AppTypography, arabicLetterDisplay, arabicWordDisplay, body, _bodyPreschool, _bodyStandard, button, _buttonPreschool (+10 more)
+Nodes (17): AppResponsive, font, gridAspectRatio, gridColumns, gridCrossAxisCount, isPhone, isSmallPhone, isTablet (+9 more)
 
-### Community 210 - "thaa_manifest.dart"
-Cohesion: 0.29
-Nodes (6): _audio, _dir, _gamesAudio, _gamesDir, _soundsAudio, thaaManifest
+### Community 210 - "word_builder_game.dart"
+Cohesion: 0.12
+Nodes (17): _answer, build, _confetti, createState, dispose, _generateRound, initState, _isComplete (+9 more)
 
-### Community 212 - "dart:typed_data"
-Cohesion: 0.06
-Nodes (26): bytes, file, localHeaders, main, outDir, bytes, count, exePath (+18 more)
-
-### Community 213 - "extract_letter_exe.dart"
+### Community 212 - "core/widgets/mascot_widget.dart"
 Cohesion: 0.25
-Nodes (7): bytes, exePath, file, localHeaders, main, outDir, outDirPath
+Nodes (7): build, height, MascotState, MascotWidget, showBackground, state, width
 
-### Community 214 - "Size"
-Cohesion: 0.50
-Nodes (3): Size, height, width
+### Community 213 - "dart:typed_data"
+Cohesion: 0.07
+Nodes (22): bytes, file, localHeaders, main, outDir, bytes, count, exePath (+14 more)
+
+### Community 214 - "kiwii_tracing_all_28_letters_test.dart"
+Cohesion: 0.20
+Nodes (4): all28Letters, all4Positions, main, resolveAudioFile
+
+### Community 215 - "🎼 Maestro + Flash — بروتوكول التدقيق الشامل لفصيح الصغار"
+Cohesion: 0.15
+Nodes (12): Flash #1 — Google Play Console (CP-1 → CP-4), Flash #2 — RevenueCat Offerings + Entitlements (CP-5 → CP-6), Flash #3 — RevenueCat Revenue + Config (CP-7 → CP-8), Flash #4 — Firebase Analytics + Funnels (CP-9 → CP-10), Flash #5 — Firebase Crashlytics + Remote Config (CP-11 → CP-12), 🎼 Maestro + Flash — بروتوكول التدقيق الشامل لفصيح الصغار, 🔑 بيانات التطبيق الثابتة, 📋 جدول Checkpoints (+4 more)
 
 ### Community 216 - "alif_story_text_rest.md"
 Cohesion: 0.29
@@ -1199,13 +1216,17 @@ Nodes (7): القسم ٤ — المحطات الست (STATIONS), ٤.١ المح�
 Cohesion: 0.11
 Nodes (15): build, _backToMenu, build, _buildMenu, _buildSelectedGame, createState, dispose, _gameTitle (+7 more)
 
-### Community 222 - "universal_sounds_station.dart"
-Cohesion: 0.12
-Nodes (16): VowelsSpec, build, _buildStationNavBar, _cardColors, cards, createState, dispose, initState (+8 more)
+### Community 221 - "lesson_sequence_screen.dart"
+Cohesion: 0.13
+Nodes (12): build, _confettiController, createState, _currentPageIndex, dispose, initState, LessonSequenceScreen, _LessonSequenceScreenState (+4 more)
 
-### Community 223 - "List"
-Cohesion: 0.12
-Nodes (16): build, createState, _currentStep, dispose, _getStepsForLetter, initState, letterChar, _nextStep (+8 more)
+### Community 222 - "universal_sounds_station.dart"
+Cohesion: 0.11
+Nodes (18): VowelsSpec, build, _buildStationNavBar, _cardColors, cards, createState, dispose, initState (+10 more)
+
+### Community 223 - "test_stream.dart"
+Cohesion: 0.25
+Nodes (7): bytes, file, main, start, targetLen, uncompressedLen, zlibData
 
 ### Community 224 - "check_pe.js"
 Cohesion: 0.29
@@ -1215,9 +1236,9 @@ Nodes (6): buf, fs, headStr, numSections, optHeaderSize, peOffset
 Cohesion: 0.33
 Nodes (5): analyzer, exclude, include, linter, rules
 
-### Community 227 - "splash_screen.dart"
-Cohesion: 0.17
-Nodes (7): build, createState, initState, SplashScreen, _SplashScreenState, android, DefaultFirebaseOptions
+### Community 227 - "package:go_router/go_router.dart"
+Cohesion: 0.16
+Nodes (5): build, createState, initState, SplashScreen, _SplashScreenState
 
 ### Community 228 - "parse_saf.js"
 Cohesion: 0.33
@@ -1243,13 +1264,13 @@ Nodes (4): 🎵 alif_explore_01.mp3, 🎵 alif_explore_03.mp3, 🎵 alif_explore
 Cohesion: 0.40
 Nodes (5): القسم ١ — البنية المعمارية القائمة (ممنوع تغييرها), ١.١ الخدمات الموجودة — استخدمها كما هي, ١.٢ واجهة AudioService — القواعد الصارمة, ١.٣ المكتبات المتاحة (لا تضف مكتبات جديدة بدون إذن), ١.٤ هيكل الملفات — أين تضع ملفات الدرس
 
-### Community 236 - "ha_manifest.dart"
-Cohesion: 0.29
-Nodes (6): _audio, _dir, _gamesAudio, _gamesDir, haManifest, _vowelsAudio
-
-### Community 237 - "purchase_provider.dart"
+### Community 236 - "alif_objectives_station.dart"
 Cohesion: 0.15
-Nodes (9): build, isPremium, isPremiumProvider, purchase, PurchaseNotifier, refresh, restore, unlockAllForReview (+1 more)
+Nodes (12): AlifObjectivesStation, _AlifObjectivesStationState, build, createState, dispose, initState, _isPlaying, _lionBobAnimation (+4 more)
+
+### Community 237 - "noon_manifest.dart"
+Cohesion: 0.20
+Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, _maddAudio, noonManifest, _soundsAudio (+1 more)
 
 ### Community 238 - "README.md"
 Cohesion: 0.40
@@ -1300,24 +1321,24 @@ Cohesion: 0.20
 Nodes (9): _audio, _coreAudio, _dir, faaManifest, _gamesAudio, _gamesDir, _maddAudio, _soundsAudio (+1 more)
 
 ### Community 278 - "rewards_provider.dart"
-Cohesion: 0.07
-Nodes (35): build, build, build, build, _nextPage, _finishTest, _navigateAfterDelay, childProfilesProvider (+27 more)
+Cohesion: 0.09
+Nodes (28): build, childProfilesProvider, parentSettingsProvider, build, ParentDashboardScreen, BadgeModel, badgesProvider, category (+20 more)
 
 ### Community 279 - "trace_activity_screen.dart"
 Cohesion: 0.11
-Nodes (17): build, _confettiController, createState, dispose, guideFontSize, initState, _isInvalidTrace, letter (+9 more)
+Nodes (19): build, _confettiController, createState, dispose, guideFontSize, initState, _isInvalidTrace, letter (+11 more)
 
 ### Community 280 - "ghayn_manifest.dart"
 Cohesion: 0.20
 Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, ghaynManifest, _maddAudio, _soundsAudio (+1 more)
 
-### Community 281 - "dhaal_manifest.dart"
-Cohesion: 0.29
-Nodes (6): _audio, dhaalManifest, _dir, _gamesAudio, _gamesDir, _vowelsAudio
+### Community 281 - "package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart"
+Cohesion: 0.04
+Nodes (49): LetterUnitManifest, _audio, dalManifest, _dir, _gamesAudio, _gamesDir, _vowelsAudio, _audio (+41 more)
 
-### Community 282 - "StatelessWidget"
-Cohesion: 0.05
-Nodes (28): build, height, MascotState, MascotWidget, showBackground, state, width, _InfoChip (+20 more)
+### Community 282 - "extract_swf_exact.dart"
+Cohesion: 0.25
+Nodes (7): bytes, extractedCount, file, main, offsets, outDir, stopwatch
 
 ### Community 283 - "haa_manifest.dart"
 Cohesion: 0.20
@@ -1327,21 +1348,21 @@ Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, haaManifest, _maddA
 Cohesion: 0.20
 Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, kaafManifest, _maddAudio, _soundsAudio (+1 more)
 
-### Community 285 - "laam_manifest.dart"
-Cohesion: 0.20
-Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, laamManifest, _maddAudio, _soundsAudio (+1 more)
+### Community 285 - "listen_activity_screen.dart"
+Cohesion: 0.18
+Nodes (10): build, _buildHarakaPage, createState, _currentIndex, dispose, _harakat, ListenActivityScreen, _ListenActivityScreenState (+2 more)
 
-### Community 286 - "meem_manifest.dart"
+### Community 286 - "saad_manifest.dart"
 Cohesion: 0.20
-Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, _maddAudio, meemManifest, _soundsAudio (+1 more)
+Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, _maddAudio, saadManifest, _soundsAudio (+1 more)
 
 ### Community 289 - "qaaf_manifest.dart"
 Cohesion: 0.20
 Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, _maddAudio, qaafManifest, _soundsAudio (+1 more)
 
-### Community 290 - "saad_manifest.dart"
+### Community 290 - "meem_manifest.dart"
 Cohesion: 0.20
-Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, _maddAudio, saadManifest, _soundsAudio (+1 more)
+Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, _maddAudio, meemManifest, _soundsAudio (+1 more)
 
 ### Community 291 - "sheen_manifest.dart"
 Cohesion: 0.20
@@ -1351,61 +1372,93 @@ Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, _maddAudio, sheenMa
 Cohesion: 0.20
 Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, _maddAudio, _soundsAudio, taaTManifest (+1 more)
 
-### Community 293 - "package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart"
-Cohesion: 0.05
-Nodes (40): LetterUnitManifest, _audio, dalManifest, _dir, _gamesAudio, _gamesDir, _vowelsAudio, _audio (+32 more)
+### Community 293 - "extract_letter_exe.dart"
+Cohesion: 0.25
+Nodes (7): bytes, exePath, file, localHeaders, main, outDir, outDirPath
 
 ### Community 294 - "yaa_manifest.dart"
 Cohesion: 0.20
 Nodes (9): _audio, _coreAudio, _dir, _gamesAudio, _gamesDir, _maddAudio, _soundsAudio, _vowelsAudio (+1 more)
 
-### Community 296 - "oasis_node.dart"
+### Community 295 - "jeem_manifest.dart"
+Cohesion: 0.29
+Nodes (6): _audio, _dir, _gamesAudio, _gamesDir, jeemManifest, _soundsAudio
+
+### Community 296 - "inspect_exe_footer.dart"
 Cohesion: 0.25
-Nodes (7): build, isPremiumLocked, letter, NodeStatus, OasisNode, onTap, status
+Nodes (7): close, file, len, main, raf, setPosition, tail
 
-### Community 297 - "test_stream.dart"
+### Community 297 - "taa_manifest.dart"
+Cohesion: 0.29
+Nodes (6): _audio, _dir, _gamesAudio, _gamesDir, taaManifest, _vowelsAudio
+
+### Community 299 - "package:faseeh_kids/core/theme/app_colors.dart"
+Cohesion: 0.13
+Nodes (9): activeStationIndex, build, stations, _buildStatItem, _showLegalDialog, build, expression, MascotExpression (+1 more)
+
+### Community 300 - "inspect_bytes.dart"
+Cohesion: 0.29
+Nodes (6): bytes, file, main, offset, rawZlib, stdZlib
+
+### Community 301 - "inspect_cws_hex.dart"
+Cohesion: 0.29
+Nodes (6): bytes, file, hexStr, main, offset, slice
+
+### Community 302 - "analyze_exe_strings.dart"
 Cohesion: 0.25
-Nodes (7): bytes, file, main, start, targetLen, uncompressedLen, zlibData
+Nodes (7): bytes, file, keywords, main, str, tailBytes, tailStart
 
-### Community 299 - "hive_init.dart"
-Cohesion: 0.25
-Nodes (5): close, HiveInit, init, _openBoxes, _registerAdapters
-
-### Community 302 - "dart:io"
-Cohesion: 0.04
-Nodes (40): ConnectivityService, hasInternetConnection, _instance, main, manifests, bytes, file, keywords (+32 more)
-
-### Community 306 - "static const List"
+### Community 303 - "connectivity_service.dart"
 Cohesion: 0.33
-Nodes (4): activeStationIndex, AlifTrainNavBar, build, stations
+Nodes (3): ConnectivityService, hasInternetConnection, _instance
 
-### Community 308 - "shared/widgets/mascot_widget.dart"
+### Community 304 - "test_decompress_slice.dart"
 Cohesion: 0.33
-Nodes (5): build, expression, MascotExpression, MascotWidget, speechText
+Nodes (5): bytes, file, main, nextStart, start
 
-### Community 310 - "Point"
+### Community 305 - "inspect_exe_format.dart"
+Cohesion: 0.40
+Nodes (4): bytes, file, main, signatures
+
+### Community 306 - "VoidCallback"
+Cohesion: 0.40
+Nodes (3): build, onNext, onPrevious
+
+### Community 307 - "Point"
 Cohesion: 0.50
 Nodes (3): Point, x, y
 
+### Community 308 - "Size"
+Cohesion: 0.50
+Nodes (3): Size, height, width
+
+### Community 309 - "Win32Window"
+Cohesion: 0.27
+Nodes (4): Win32Window, child_content_, quit_on_close_, window_handle_
+
+### Community 310 - "thaa_lesson_screen.dart"
+Cohesion: 0.40
+Nodes (3): build, initialStationIndex, ThaaLessonScreen
+
 ## Knowledge Gaps
-- **4984 isolated node(s):** `_dir`, `_audio`, `_vowelsAudio`, `_gamesDir`, `_gamesAudio` (+4979 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5770 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **43 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **5192 isolated node(s):** `kAudioClipDurationsMs`, `StoryTargetItem`, `StoryScene`, `VowelItem`, `VowelCardSpec` (+5187 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5987 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **46 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Win32Window` connect `Win32Window` to `utils.cpp`, `FlutterWindow`, `Size`, `Point`, `win32_window.cpp`, `.MessageHandler`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
-- **What connects `_dir`, `_audio`, `_vowelsAudio` to the rest of the system?**
-  _4984 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `CleanWordImages` connect `CleanWordImages` to `image`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+- **What connects `kAudioClipDurationsMs`, `StoryTargetItem`, `StoryScene` to the rest of the system?**
+  _5192 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `letter_unit_manifest.dart` be split into smaller, more focused modules?**
-  _Cohesion score 0.014492753623188406 - nodes in this community are weakly interconnected._
-- **Why does `Size` connect `Size` to `Win32Window`, `win32_window.cpp`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+  _Cohesion score 0.014184397163120567 - nodes in this community are weakly interconnected._
+- **Why does `Win32Window` connect `Win32Window` to `utils.cpp`, `FlutterWindow`, `Point`, `Size`, `win32_window.cpp`, `.MessageHandler`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **Should `app_colors.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.0273972602739726 - nodes in this community are weakly interconnected._
-- **Why does `freezed` connect `hive_adapters.dart` to `lesson_progress.dart`, `dependencies`?**
+- **Why does `freezed` connect `hive_adapters.dart` to `dependencies`?**
   _High betweenness centrality (0.006) - this node is a cross-community bridge._
 - **Should `all_letter_manifests.dart` be split into smaller, more focused modules?**
-  _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.045454545454545456 - nodes in this community are weakly interconnected._

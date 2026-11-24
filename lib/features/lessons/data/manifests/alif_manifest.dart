@@ -404,7 +404,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
     coloringStep1Audio: 'audio/instructions/alif_paint_explain.mp3',
     coloringStep2Audio: 'audio/games/coloring/2_qu3.mp3',
     coloringWrongAudio: 'audio/feedback/try_again.mp3',
-    // 1. صيد الكلمات (1353×798)
+    // 1. صيد الكلمات
     fishing: [
       FishingRound(
         word: 'أَكَلَ',
@@ -414,7 +414,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         correctPraiseAudio: 'audio/stories/alif_correct.mp3',
         roundEndPraiseAudio: 'audio/feedback/wow.mp3',
         imgW: 1353,
-        imgH: 798,
+        imgH: 800,
         zones: [
           GameZoneChoice(label: 'أَكَلَ', isCorrect: true, px: 185, py: 515, w: 320, h: 150),
           GameZoneChoice(label: 'بُرْجٌ', isCorrect: false, px: 525, py: 445, w: 320, h: 150),
@@ -428,8 +428,8 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         isCorrect: true,
         correctPraiseAudio: 'audio/stories/alif_correct.mp3',
         roundEndPraiseAudio: 'audio/feedback/wow.mp3',
-        imgW: 1353,
-        imgH: 798,
+        imgW: 1352,
+        imgH: 799,
         zones: [
           GameZoneChoice(label: 'تِينٌ', isCorrect: false, px: 185, py: 515, w: 320, h: 150),
           GameZoneChoice(label: 'خَرَجَ', isCorrect: false, px: 525, py: 445, w: 320, h: 150),
@@ -443,7 +443,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         isCorrect: true,
         correctPraiseAudio: 'audio/stories/alif_correct.mp3',
         roundEndPraiseAudio: 'audio/feedback/wow.mp3',
-        imgW: 1353,
+        imgW: 1356,
         imgH: 798,
         zones: [
           GameZoneChoice(label: 'ذَيْلٌ', isCorrect: false, px: 185, py: 515, w: 320, h: 150),
@@ -458,8 +458,8 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         isCorrect: true,
         correctPraiseAudio: 'audio/stories/alif_correct.mp3',
         roundEndPraiseAudio: 'audio/feedback/wow.mp3',
-        imgW: 1353,
-        imgH: 798,
+        imgW: 1350,
+        imgH: 796,
         zones: [
           GameZoneChoice(label: 'جَمَلٌ', isCorrect: false, px: 185, py: 515, w: 320, h: 150),
           GameZoneChoice(label: 'نَحْلَةٌ', isCorrect: false, px: 525, py: 445, w: 320, h: 150),
@@ -467,15 +467,15 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         ],
       ),
     ],
-    // 2. خلية النحل (1358×796)
+    // 2. خلية النحل
     beehive: [
       BeehiveRound(
         word: 'إِبْرَةٌ',
         imagePath: '${_gamesDir}beehive/beehive_round_1.webp',
         audioPath: 'audio/instructions/alif_trace_step_15.mp3',
         praiseAudio: 'audio/stories/alif_correct.mp3',
-        imgW: 1358,
-        imgH: 796,
+        imgW: 1359,
+        imgH: 802,
         speakerPx: 820,
         speakerPy: 230,
         cells: [
@@ -506,8 +506,8 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         imagePath: '${_gamesDir}beehive/beehive_round_3.webp',
         audioPath: 'audio/stories/alif_word_asad.mp3',
         praiseAudio: 'audio/feedback/smart.mp3',
-        imgW: 1358,
-        imgH: 796,
+        imgW: 1356,
+        imgH: 795,
         speakerPx: 820,
         speakerPy: 230,
         cells: [
@@ -523,7 +523,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         audioPath: 'audio/instructions/alif_trace_step_11.mp3',
         praiseAudio: 'audio/stories/alif_correct.mp3',
         imgW: 1358,
-        imgH: 796,
+        imgH: 789,
         speakerPx: 820,
         speakerPy: 230,
         cells: [
@@ -534,7 +534,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         ],
       ),
     ],
-    // 3. السيرك (1350×796)
+    // 3. السيرك
     circus: [
       CircusRound(
         word: 'أَسَدٌ',
@@ -560,8 +560,8 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         imagePath: '${_gamesDir}circus/circus_round_2.webp',
         audioPath: 'audio/lessons/taa/sounds/word_taaj.mp3',
         praiseAudio: 'audio/feedback/smart.mp3',
-        imgW: 1350,
-        imgH: 796,
+        imgW: 1353,
+        imgH: 798,
         zones: [
           GameZoneChoice(label: 'دُبٌّ', isCorrect: false, px: 225, py: 130),
           GameZoneChoice(
@@ -579,8 +579,8 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         imagePath: '${_gamesDir}circus/circus_round_3.webp',
         audioPath: 'audio/instructions/alif_trace_step_11.mp3',
         praiseAudio: 'audio/feedback/great.mp3',
-        imgW: 1350,
-        imgH: 796,
+        imgW: 1347,
+        imgH: 791,
         zones: [
           GameZoneChoice(
             label: 'رَأْسٌ',
@@ -594,7 +594,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         ],
       ),
     ],
-    // 4. مطابقة الكلمات (1343×796)
+    // 4. مطابقة الكلمات
     wordsMatch: [
       WordsMatchPair(
         word: 'أَرْنَبٌ',
@@ -602,7 +602,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         audioPath: 'audio/words_game/alif_word_rabbit.mp3',
         praiseAudio: 'audio/stories/alif_correct.mp3',
         imgW: 1343,
-        imgH: 796,
+        imgH: 797,
         cardPx: 288,
         cardPyList: [178, 360, 560],
         dropPx: 865,
@@ -619,7 +619,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         audioPath: 'audio/words_game/alif_word_pyramids.mp3',
         praiseAudio: 'audio/feedback/great.mp3',
         imgW: 1343,
-        imgH: 796,
+        imgH: 793,
         cardPx: 288,
         cardPyList: [178, 360, 560],
         dropPx: 865,
@@ -636,7 +636,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         audioPath: 'audio/words_game/alif_word_lion.mp3',
         praiseAudio: 'audio/feedback/smart.mp3',
         imgW: 1343,
-        imgH: 796,
+        imgH: 799,
         cardPx: 288,
         cardPyList: [178, 360, 560],
         dropPx: 865,
@@ -653,7 +653,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         audioPath: 'audio/instructions/alif_trace_step_02.mp3',
         praiseAudio: 'audio/stories/alif_correct.mp3',
         imgW: 1343,
-        imgH: 796,
+        imgH: 792,
         cardPx: 288,
         cardPyList: [178, 360, 560],
         dropPx: 865,
@@ -669,8 +669,8 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         imagePath: '${_gamesDir}words/words_round_5.webp',
         audioPath: 'audio/words_game/alif_word_book.mp3',
         praiseAudio: 'audio/feedback/great.mp3',
-        imgW: 1343,
-        imgH: 796,
+        imgW: 1346,
+        imgH: 798,
         cardPx: 288,
         cardPyList: [178, 360, 560],
         dropPx: 865,

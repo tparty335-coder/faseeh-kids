@@ -35,15 +35,19 @@ import 'package:faseeh_kids/features/lessons/data/all_letter_manifests.dart';
 }
 
 String _normalizeArabicForLetterMatch(String text) {
-  // Strip tashkeel & tatweel for letter-containment checks
-  return text.replaceAll(RegExp(r'[\u064B-\u065F\u0670\u0640]'), '');
+  // Strip tashkeel & tatweel and unify Alif/Hamza forms for letter-containment checks
+  return text
+      .replaceAll(RegExp(r'[\u064B-\u065F\u0670\u0640]'), '')
+      .replaceAll(RegExp(r'[أإآٱ]'), 'ا');
 }
 
 int? _extractTargetDiacritic(String word, String letter) {
   final base = letter.replaceAll('ـ', '').trim();
   final target = base.isEmpty ? letter : base[0];
   for (int i = 0; i < word.length; i++) {
-    if (word[i] == target) {
+    final isMatch = word[i] == target ||
+        (target == 'أ' && (word[i] == 'إ' || word[i] == 'ا' || word[i] == 'آ'));
+    if (isMatch) {
       for (int j = i + 1; j < word.length && j <= i + 2; j++) {
         final code = word.codeUnitAt(j);
         if (code == 0x064E || code == 0x064F || code == 0x0650 || code == 0x0652) {
@@ -101,7 +105,7 @@ void main() {
     'و': true,
   };
 
-  group('Zero-Defect Games Audit Across All 26 Curriculum Manifests (ت → ي)', () {
+  group('Zero-Defect Games Audit Across All 28 Curriculum Manifests (أ → ي)', () {
     for (final m in allCurriculumManifests) {
       group('Letter ${m.letter} (Unit ${m.unitIndex})', () {
         test('GamesSpec shared audio assets exist on disk', () {

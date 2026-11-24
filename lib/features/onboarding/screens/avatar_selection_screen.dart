@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/utils/age_group.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 
 class AvatarSelectionScreen extends StatefulWidget {
   final AgeGroup? ageGroup;
@@ -114,29 +115,18 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen> {
             child: Column(
               children: [
                 // ─── Top Bar ───
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      // Back button
-                      _NavButton(
-                        icon: Icons.arrow_back_ios_new_rounded,
-                        onTap: () {
-                          if (context.canPop()) {
-                            context.pop();
-                          } else {
-                            context.go(AppRouter.ageSelection);
-                          }
-                        },
-                      ),
-                      // Home button
-                      _NavButton(
-                        icon: Icons.home_rounded,
-                        onTap: () => context.go(AppRouter.homeMap),
-                      ),
-                    ],
-                  ),
+                FaseehTopNavBar(
+                  titleAr: 'اخْتِيَارُ الشَّخْصِيَّةِ',
+                  emoji: '🦸',
+                  accentColor: const Color(0xFF203A43),
+                  onColoredBackground: true,
+                  onBack: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go(AppRouter.ageSelection);
+                    }
+                  },
                 ),
 
                 // ─── Title ───
@@ -369,28 +359,6 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen> {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _NavButton extends StatelessWidget {
-  final IconData icon;
-  final VoidCallback onTap;
-  const _NavButton({required this.icon, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Colors.white30),
-        ),
-        child: Icon(icon, color: Colors.white, size: 24),
       ),
     );
   }

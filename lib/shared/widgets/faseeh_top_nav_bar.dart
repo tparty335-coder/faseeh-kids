@@ -64,6 +64,7 @@ class FaseehNavigation {
 class FaseehTopNavBar extends StatelessWidget {
   final String? titleAr;
   final String? subtitleAr;
+  final String? emoji;
   final Widget? centerWidget;
   final Widget? trailingWidget;
   final Color accentColor;
@@ -83,6 +84,7 @@ class FaseehTopNavBar extends StatelessWidget {
     super.key,
     this.titleAr,
     this.subtitleAr,
+    this.emoji,
     this.centerWidget,
     this.trailingWidget,
     this.accentColor = const Color(0xFF1565C0),
@@ -224,7 +226,7 @@ class FaseehTopNavBar extends StatelessWidget {
         FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
-            titleAr!,
+            emoji != null && emoji!.isNotEmpty ? '$emoji ${titleAr!}' : titleAr!,
             maxLines: 1,
             textAlign: TextAlign.center,
             style: TextStyle(

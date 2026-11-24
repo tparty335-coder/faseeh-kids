@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
@@ -30,13 +32,15 @@ class UniversalGamesStation extends StatefulWidget {
 class _UniversalGamesStationState extends State<UniversalGamesStation> {
   _GameType? _selectedGame;
   int _menuToken = 0;
+  Timer? _introTimer;
 
   @override
   void initState() {
     super.initState();
     final tk = ++_menuToken;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Future.delayed(const Duration(milliseconds: 350), () async {
+      _introTimer?.cancel();
+      _introTimer = Timer(const Duration(milliseconds: 350), () async {
         if (mounted && tk == _menuToken && _selectedGame == null) {
           try {
             await AudioService.instance.stop();
@@ -53,6 +57,7 @@ class _UniversalGamesStationState extends State<UniversalGamesStation> {
   @override
   void dispose() {
     _menuToken++;
+    _introTimer?.cancel();
     AudioService.instance.stop();
     super.dispose();
   }

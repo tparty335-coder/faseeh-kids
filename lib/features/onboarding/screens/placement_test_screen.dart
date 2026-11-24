@@ -7,6 +7,7 @@ import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/utils/age_group.dart';
 import 'package:faseeh_kids/features/home/logic/home_provider.dart';
 import 'package:faseeh_kids/features/onboarding/logic/placement_algorithm.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 
 /// Placement Test Screen — adaptive 10-question test
 /// P4-T009
@@ -157,45 +158,32 @@ class _PlacementTestScreenState extends ConsumerState<PlacementTestScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Column(
               children: [
-                const SizedBox(height: 20),
-
-                // Top bar with back button and progress
-                Row(
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.arrow_back, color: AppColors.textPrimaryDay),
-                      onPressed: () {
-                        if (context.canPop()) {
-                          context.pop();
-                        } else {
-                          context.go(AppRouter.nameInput);
-                        }
-                      },
+                const SizedBox(height: 8),
+                FaseehTopNavBar(
+                  titleAr: 'تَحْدِيدُ الْمُسْتَوَى (${_currentQuestion + 1}/${_questions.length})',
+                  emoji: '🧭',
+                  accentColor: AppColors.primaryDay,
+                  onColoredBackground: false,
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  onBack: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go(AppRouter.nameInput);
+                    }
+                  },
+                ),
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 10,
+                    backgroundColor: AppColors.disabledDay,
+                    valueColor: const AlwaysStoppedAnimation<Color>(
+                      AppColors.primaryDay,
                     ),
-                    const SizedBox(width: 8),
-                    Text(
-                      '${_currentQuestion + 1}/${_questions.length}',
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textSecondaryDay,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: LinearProgressIndicator(
-                          value: progress,
-                          minHeight: 10,
-                          backgroundColor: AppColors.disabledDay,
-                          valueColor: const AlwaysStoppedAnimation<Color>(
-                            AppColors.primaryDay,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
 
                 const SizedBox(height: 48),

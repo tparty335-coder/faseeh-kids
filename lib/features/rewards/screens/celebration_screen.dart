@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:confetti/confetti.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 import 'package:go_router/go_router.dart';
 
 class CelebrationScreen extends StatefulWidget {
@@ -24,6 +26,7 @@ class CelebrationScreen extends StatefulWidget {
 
 class _CelebrationScreenState extends State<CelebrationScreen> {
   late ConfettiController _confettiController;
+  Timer? _confettiTimer;
   final List<String> _motivationalTexts = [
     'أحسنت يا بطل!',
     'ممتاز!',
@@ -38,7 +41,7 @@ class _CelebrationScreenState extends State<CelebrationScreen> {
     _confettiController = ConfettiController(duration: const Duration(seconds: 3));
     _selectedText = _motivationalTexts[Random().nextInt(_motivationalTexts.length)];
     
-    Future.delayed(const Duration(milliseconds: 500), () {
+    _confettiTimer = Timer(const Duration(milliseconds: 500), () {
       if (mounted) {
         _confettiController.play();
       }
@@ -47,6 +50,7 @@ class _CelebrationScreenState extends State<CelebrationScreen> {
 
   @override
   void dispose() {
+    _confettiTimer?.cancel();
     _confettiController.dispose();
     super.dispose();
   }
@@ -113,10 +117,19 @@ class _CelebrationScreenState extends State<CelebrationScreen> {
 
           // Content
           SafeArea(
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
+            child: Column(
+              children: [
+                const FaseehTopNavBar(
+                  titleAr: 'أَحْسَنْتَ يَا بَطَلُ!',
+                  emoji: '🏆',
+                  accentColor: AppColors.primary,
+                  onColoredBackground: true,
+                ),
+                Expanded(
+                  child: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
                   Text(
                     _selectedText,
                     style: Theme.of(context).textTheme.displaySmall?.copyWith(
@@ -252,6 +265,9 @@ class _CelebrationScreenState extends State<CelebrationScreen> {
                   ),
                 ],
               ),
+                  ),
+                ),
+              ],
             ),
           ),
           

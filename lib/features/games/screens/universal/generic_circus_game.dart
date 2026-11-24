@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:confetti/confetti.dart';
@@ -30,9 +32,21 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
   bool _roundDone = false;
   bool _gameOver = false;
   bool _showCorrectAnswer = false;
+  final Set<Timer> _timers = <Timer>{};
 
   List<CircusRound> get _rounds => widget.manifest.games.circus;
   GamesSpec get _games => widget.manifest.games;
+
+  Future<void> _waitMs(int ms) {
+    final c = Completer<void>();
+    late final Timer timer;
+    timer = Timer(Duration(milliseconds: ms), () {
+      _timers.remove(timer);
+      if (!c.isCompleted) c.complete();
+    });
+    _timers.add(timer);
+    return c.future;
+  }
 
   @override
   void initState() {
@@ -40,7 +54,7 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
     _confetti = ConfettiController(duration: const Duration(seconds: 3));
     final t = _token;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Future.delayed(const Duration(milliseconds: 350), () {
+      _waitMs(350).then((_) {
         if (mounted && t == _token && _rounds.isNotEmpty) _playInstruction();
       });
     });
@@ -49,23 +63,42 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
   @override
   void dispose() {
     _token++;
+    for (final timer in _timers) {
+      timer.cancel();
+    }
+    _timers.clear();
     AudioService.instance.stop();
     _confetti.dispose();
     super.dispose();
   }
 
   Future<void> _say(String path, {int maxMs = 4500}) async {
+    if (!mounted || _gameOver) return;
     try {
-      await () async {
-        await AudioService.instance.stop();
-        await AudioService.instance.playAsset(path, channel: AudioChannel.voice);
-        final done = AudioService.instance.onPlayerComplete(AudioChannel.voice);
-        if (done != null) {
-          await done.first;
-        } else {
-          await Future.delayed(Duration(milliseconds: maxMs));
-        }
-      }().timeout(Duration(milliseconds: maxMs), onTimeout: () {});
+      await AudioService.instance.stop();
+      if (!mounted || _gameOver) return;
+      await AudioService.instance.playAsset(path, channel: AudioChannel.voice);
+      if (!mounted || _gameOver) return;
+      final done = AudioService.instance.onPlayerComplete(AudioChannel.voice);
+      if (done != null) {
+        final c = Completer<void>();
+        late final Timer timer;
+        StreamSubscription<void>? sub;
+        timer = Timer(Duration(milliseconds: maxMs), () {
+          _timers.remove(timer);
+          if (!c.isCompleted) c.complete();
+        });
+        _timers.add(timer);
+        sub = done.listen((_) {
+          _timers.remove(timer);
+          timer.cancel();
+          if (!c.isCompleted) c.complete();
+        });
+        await c.future;
+        await sub.cancel();
+      } else {
+        await _waitMs(maxMs);
+      }
     } catch (_) {}
   }
 
@@ -139,7 +172,7 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
         await _say(wordAudio, maxMs: 2800);
         if (!mounted || t != _token) return;
       }
-      await Future.delayed(const Duration(milliseconds: 350));
+      await _waitMs(350);
       if (!mounted || t != _token) return;
       _advance();
     } else {
@@ -159,7 +192,7 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
           await _say(wordAudio, maxMs: 2800);
           if (!mounted || t != _token) return;
         }
-        await Future.delayed(const Duration(milliseconds: 450));
+        await _waitMs(450);
         if (!mounted || t != _token) return;
         _advance();
       } else {
@@ -186,7 +219,7 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
         _wrongAttempts = 0;
         _showCorrectAnswer = false;
       });
-      Future.delayed(const Duration(milliseconds: 350), () {
+      _waitMs(350).then((_) {
         if (mounted && t == _token) _playInstruction();
       });
     }
@@ -203,7 +236,7 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
       _wrongAttempts = 0;
       _showCorrectAnswer = false;
     });
-    Future.delayed(const Duration(milliseconds: 350), () {
+    _waitMs(350).then((_) {
       if (mounted && t == _token) _playInstruction();
     });
   }

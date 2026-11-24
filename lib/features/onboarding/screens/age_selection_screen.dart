@@ -5,6 +5,7 @@ import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/utils/age_group.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 
 /// Age Selection Screen — choose age group (3 cards)
 /// Fully responsive from 320×533 compact phones to 960×1600 tablets
@@ -41,18 +42,19 @@ class _AgeSelectionScreenState extends State<AgeSelectionScreen> {
             padding: EdgeInsets.symmetric(horizontal: isCompact ? 16 : 24),
             child: Column(
               children: [
-                Align(
-                  alignment: Alignment.topRight,
-                  child: IconButton(
-                    icon: const Icon(Icons.arrow_back, color: AppColors.textPrimaryDay),
-                    onPressed: () {
-                      if (context.canPop()) {
-                        context.pop();
-                      } else {
-                        context.go(AppRouter.onboarding);
-                      }
-                    },
-                  ),
+                FaseehTopNavBar(
+                  titleAr: 'اخْتِيَارُ الْعُمْرِ',
+                  emoji: '🎂',
+                  accentColor: AppColors.primaryDay,
+                  onColoredBackground: false,
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  onBack: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go(AppRouter.onboarding);
+                    }
+                  },
                 ),
 
                 // Scrollable center prevents overflow on short/old phones (320×533 / 360×640)

@@ -7,6 +7,7 @@ import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/utils/age_group.dart';
 import 'package:faseeh_kids/core/utils/constants.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 
 class NameInputScreen extends StatefulWidget {
   final AgeGroup ageGroup;
@@ -99,27 +100,19 @@ class _NameInputScreenState extends State<NameInputScreen> {
                 child: Column(
                   children: [
                     // ─── Top Bar ───
-                    Padding(
+                    FaseehTopNavBar(
+                      titleAr: 'اسْمُ الْبَطَلِ',
+                      emoji: '✨',
+                      accentColor: const Color(0xFF1A237E),
+                      onColoredBackground: true,
                       padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          _NavButton(
-                            icon: Icons.arrow_back_ios_new_rounded,
-                            onTap: () {
-                              if (context.canPop()) {
-                                context.pop();
-                              } else {
-                                context.go(AppRouter.avatarSelection);
-                              }
-                            },
-                          ),
-                          _NavButton(
-                            icon: Icons.home_rounded,
-                            onTap: () => context.go(AppRouter.homeMap),
-                          ),
-                        ],
-                      ),
+                      onBack: () {
+                        if (context.canPop()) {
+                          context.pop();
+                        } else {
+                          context.go(AppRouter.avatarSelection);
+                        }
+                      },
                     ),
 
                     SizedBox(height: 28 * sx),
@@ -275,28 +268,6 @@ class _NameInputScreenState extends State<NameInputScreen> {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _NavButton extends StatelessWidget {
-  final IconData icon;
-  final VoidCallback onTap;
-  const _NavButton({required this.icon, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Colors.white30),
-        ),
-        child: Icon(icon, color: Colors.white, size: 24),
       ),
     );
   }

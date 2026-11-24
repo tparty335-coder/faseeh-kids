@@ -588,7 +588,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       expect(tester.takeException(), isNull);
 
-      await tester.tap(find.text('التلوين'));
+      await tester.tap(find.text('التَّلْوِينُ وَالْمُدُودُ'));
       await tester.pump(const Duration(milliseconds: 500));
       expect(tester.takeException(), isNull);
 

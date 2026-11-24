@@ -122,26 +122,40 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
         textDirection: TextDirection.rtl,
         child: Scaffold(
           backgroundColor: AppColors.backgroundCream,
-          body: Center(
+          body: SafeArea(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const MascotWidget(
-                  expression: MascotExpression.celebrating,
-                  speechText: 'أحسنت! لقد أنهيت القصة بنجاح.',
+                FaseehTopNavBar(
+                  titleAr: _story.title,
+                  emoji: '📖',
+                  accentColor: AppColors.oasisGreen,
+                  onColoredBackground: false,
                 ),
-                const SizedBox(height: 32),
-                ElevatedButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.oasisGreen,
-                    padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+                Expanded(
+                  child: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const MascotWidget(
+                          expression: MascotExpression.celebrating,
+                          speechText: 'أحسنت! لقد أنهيت القصة بنجاح.',
+                        ),
+                        const SizedBox(height: 32),
+                        ElevatedButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.oasisGreen,
+                            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+                          ),
+                          child: const ArabicText('العودة', variant: ArabicTextVariant.label, color: Colors.white),
+                        ),
+                      ],
+                    ).animate().fade().scale(),
                   ),
-                  child: const ArabicText('العودة', variant: ArabicTextVariant.label, color: Colors.white),
                 ),
               ],
-            ).animate().fade().scale(),
+            ),
           ),
         ),
       );

@@ -774,6 +774,13 @@ class _AssessmentSessionScreenState
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  FaseehTopNavBar(
+                    titleAr: widget.args.titleAr,
+                    emoji: '🏆',
+                    accentColor: mastery.color,
+                    onColoredBackground: false,
+                    padding: EdgeInsets.only(bottom: isCompact ? 10 : 14),
+                  ),
                   // ── بطاقة صقر فصيح الاحتفالية + التصنيف الخماسي ──
                   Juicy3DCard(
                     color: Colors.white,

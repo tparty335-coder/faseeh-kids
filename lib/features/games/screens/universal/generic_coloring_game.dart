@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -45,9 +47,21 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
   final Set<int> _wrongPressed = {};
   Color _selectedPaletteColor = _palette.first;
   late List<Color?> _sliceColors;
+  final Set<Timer> _timers = <Timer>{};
 
   List<ColoringRound> get _rounds => widget.manifest.games.coloring;
   GamesSpec get _games => widget.manifest.games;
+
+  Future<void> _waitMs(int ms) {
+    final c = Completer<void>();
+    late final Timer timer;
+    timer = Timer(Duration(milliseconds: ms), () {
+      _timers.remove(timer);
+      if (!c.isCompleted) c.complete();
+    });
+    _timers.add(timer);
+    return c.future;
+  }
 
   @override
   void initState() {
@@ -65,6 +79,10 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
   @override
   void dispose() {
     _token++;
+    for (final timer in _timers) {
+      timer.cancel();
+    }
+    _timers.clear();
     AudioService.instance.stop();
     _confetti.dispose();
     super.dispose();
@@ -81,17 +99,32 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
   }
 
   Future<void> _say(String path, {int maxMs = 4500, AudioChannel channel = AudioChannel.voice}) async {
+    if (!mounted || _gameOver) return;
     try {
-      await () async {
-        await AudioService.instance.stop();
-        await AudioService.instance.playAsset(path, channel: channel);
-        final done = AudioService.instance.onPlayerComplete(channel);
-        if (done != null) {
-          await done.first;
-        } else {
-          await Future.delayed(Duration(milliseconds: maxMs));
-        }
-      }().timeout(Duration(milliseconds: maxMs), onTimeout: () {});
+      await AudioService.instance.stop();
+      if (!mounted || _gameOver) return;
+      await AudioService.instance.playAsset(path, channel: channel);
+      if (!mounted || _gameOver) return;
+      final done = AudioService.instance.onPlayerComplete(channel);
+      if (done != null) {
+        final c = Completer<void>();
+        late final Timer timer;
+        StreamSubscription<void>? sub;
+        timer = Timer(Duration(milliseconds: maxMs), () {
+          _timers.remove(timer);
+          if (!c.isCompleted) c.complete();
+        });
+        _timers.add(timer);
+        sub = done.listen((_) {
+          _timers.remove(timer);
+          timer.cancel();
+          if (!c.isCompleted) c.complete();
+        });
+        await c.future;
+        await sub.cancel();
+      } else {
+        await _waitMs(maxMs);
+      }
     } catch (_) {}
   }
 
@@ -216,7 +249,7 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
     if (!_alive(tk)) return;
     await _say(wordAudio, maxMs: 2800);
     if (!_alive(tk)) return;
-    await Future.delayed(const Duration(milliseconds: 400));
+    await _waitMs(400);
     if (!_alive(tk)) return;
     _advance();
   }
@@ -245,7 +278,7 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
         _round++;
         _resetRoundState();
       });
-      Future.delayed(const Duration(milliseconds: 300), () {
+      _waitMs(300).then((_) {
         if (_alive(tk)) _playRoundIntro();
       });
     }
@@ -259,7 +292,7 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
       _round--;
       _resetRoundState();
     });
-    Future.delayed(const Duration(milliseconds: 300), () {
+    _waitMs(300).then((_) {
       if (_alive(tk)) _playRoundIntro();
     });
   }

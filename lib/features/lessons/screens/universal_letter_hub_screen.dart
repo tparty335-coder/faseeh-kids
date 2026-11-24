@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,6 +32,8 @@ class _UniversalLetterHubScreenState
     extends ConsumerState<UniversalLetterHubScreen> {
   String? _activeAudioTag; // 'sound', 'name', 'fatha', 'damma', 'kasra'
   int _audioToken = 0;
+  Timer? _initTimer;
+  Timer? _audioTimer;
 
   static const Map<String, String> _definiteNames = {
     'أ': 'الْأَلِفِ',
@@ -185,7 +189,7 @@ class _UniversalLetterHubScreenState
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (widget.letterChar != null) {
         final raw = widget.letterChar!;
@@ -196,16 +200,20 @@ class _UniversalLetterHubScreenState
           ref.read(currentLessonProvider.notifier).setLetter(matches.first);
         }
       }
-      await Future.delayed(const Duration(milliseconds: 300));
-      if (mounted) {
-        _playVariant('sound');
-      }
+      _initTimer?.cancel();
+      _initTimer = Timer(const Duration(milliseconds: 300), () {
+        if (mounted) {
+          _playVariant('sound');
+        }
+      });
     });
   }
 
   @override
   void dispose() {
     _audioToken++;
+    _initTimer?.cancel();
+    _audioTimer?.cancel();
     try {
       AudioService.instance.stop();
     } catch (_) {}
@@ -238,15 +246,27 @@ class _UniversalLetterHubScreenState
 
     try {
       HapticFeedback.selectionClick();
-      await () async {
-        await AudioManager.instance.playLetterAudio(key, variant);
-        final done = AudioService.instance.onPlayerComplete(AudioChannel.voice);
-        if (done != null) {
-          await done.first;
-        } else {
-          await Future.delayed(const Duration(milliseconds: 1200));
-        }
-      }().timeout(const Duration(milliseconds: 2200), onTimeout: () {});
+      await AudioManager.instance.playLetterAudio(key, variant);
+      if (!mounted || tk != _audioToken) return;
+      final done = AudioService.instance.onPlayerComplete(AudioChannel.voice);
+      final waitDone = Completer<void>();
+      StreamSubscription<void>? sub;
+      _audioTimer?.cancel();
+      _audioTimer = Timer(
+        Duration(milliseconds: done != null ? 2200 : 1200),
+        () {
+          if (!waitDone.isCompleted) waitDone.complete();
+        },
+      );
+      if (done != null) {
+        sub = done.listen((_) {
+          _audioTimer?.cancel();
+          if (!waitDone.isCompleted) waitDone.complete();
+        });
+      }
+      await waitDone.future;
+      await sub?.cancel();
+      _audioTimer?.cancel();
     } catch (e) {
       debugPrint('Hub audio [$variant] error: $e');
     } finally {
@@ -291,11 +311,23 @@ class _UniversalLetterHubScreenState
       return Directionality(
         textDirection: TextDirection.rtl,
         child: Scaffold(
-          appBar: AppBar(title: const Text('خَطَأ')),
-          body: const Center(
-            child: Text(
-              'لَمْ يَتِمَّ اخْتِيَارُ حَرْفٍ',
-              style: TextStyle(fontFamily: 'NotoNaskhArabic', fontSize: 18),
+          body: SafeArea(
+            child: Column(
+              children: [
+                const FaseehTopNavBar(
+                  titleAr: 'خَطَأٌ',
+                  emoji: '⚠️',
+                  onColoredBackground: false,
+                ),
+                const Expanded(
+                  child: Center(
+                    child: Text(
+                      'لَمْ يَتِمَّ اخْتِيَارُ حَرْفٍ',
+                      style: TextStyle(fontFamily: 'NotoNaskhArabic', fontSize: 18),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
