@@ -124,7 +124,10 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
     return LayoutBuilder(
       builder: (context, c) {
         final sw = c.maxWidth, sh = c.maxHeight;
-        final effImgW = (imgH == 474 || imgH == 503) ? 800.0 : _imgW;
+        final explicitW = item != null ? item.cardWidth : pg.listImageWidth;
+        final effImgW = explicitW > 0
+            ? explicitW
+            : ((imgH == 474 || imgH == 503) ? 800.0 : _imgW);
         final ia = effImgW / (imgH > 0 ? imgH : 600);
         double dW, dH, ox, oy;
         if (sw / sh < ia) {

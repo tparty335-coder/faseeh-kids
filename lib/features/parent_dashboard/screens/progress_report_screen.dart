@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 import '../logic/parent_provider.dart';
 import '../widgets/progress_chart.dart';
 
@@ -25,16 +26,17 @@ class ProgressReportScreen extends ConsumerWidget {
         textDirection: TextDirection.rtl,
         child: Scaffold(
           backgroundColor: AppColors.background,
-          appBar: AppBar(
-            title: const Text('تقرير التقدم التفصيلي'),
-            backgroundColor: AppColors.primary,
-            foregroundColor: Colors.white,
-            leading: IconButton(
-              icon: const Icon(Icons.arrow_back),
-              onPressed: () => context.canPop() ? context.pop() : context.go(AppRouter.parentDashboard),
-            ),
-          ),
-        body: SingleChildScrollView(
+          body: SafeArea(
+            child: Column(
+              children: [
+                const FaseehTopNavBar(
+                  titleAr: 'تَقْرِيرُ التَّقَدُّمِ التَّفْصِيلِيُّ',
+                  accentColor: AppColors.primary,
+                  onColoredBackground: true,
+                  fallbackBackRoute: AppRouter.parentDashboard,
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
           padding: const EdgeInsets.all(16.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -130,9 +132,13 @@ class ProgressReportScreen extends ConsumerWidget {
               ),
             ],
           ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
-    ),
-  );
-}
+    );
+  }
 }

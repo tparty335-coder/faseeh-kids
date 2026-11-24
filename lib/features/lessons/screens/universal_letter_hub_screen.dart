@@ -7,23 +7,12 @@ import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/features/lessons/data/all_letter_manifests.dart';
 import 'package:faseeh_kids/features/lessons/data/arabic_letters_data.dart';
 import 'package:faseeh_kids/features/lessons/logic/lesson_provider.dart';
-import 'package:faseeh_kids/features/lessons/screens/alif/alif_lesson_screen.dart';
-import 'package:faseeh_kids/features/lessons/screens/baa/baa_lesson_screen.dart';
-import 'package:faseeh_kids/features/lessons/screens/dal/dal_lesson_screen.dart';
-import 'package:faseeh_kids/features/lessons/screens/dhaal/dhaal_lesson_screen.dart';
-import 'package:faseeh_kids/features/lessons/screens/ha/ha_lesson_screen.dart';
-import 'package:faseeh_kids/features/lessons/screens/jeem/jeem_lesson_screen.dart';
-import 'package:faseeh_kids/features/lessons/screens/kha/kha_lesson_screen.dart';
 import 'package:faseeh_kids/features/lessons/screens/lesson_sequence_screen.dart';
-import 'package:faseeh_kids/features/lessons/screens/raa/raa_lesson_screen.dart';
-import 'package:faseeh_kids/features/lessons/screens/seen/seen_lesson_screen.dart';
-import 'package:faseeh_kids/features/lessons/screens/taa/taa_lesson_screen.dart';
-import 'package:faseeh_kids/features/lessons/screens/thaa/thaa_lesson_screen.dart';
 import 'package:faseeh_kids/features/lessons/screens/universal/letter_lesson_shell_screen.dart';
-import 'package:faseeh_kids/features/lessons/screens/zaay/zaay_lesson_screen.dart';
 import 'package:faseeh_kids/services/audio_manager.dart';
 import 'package:faseeh_kids/services/audio_registry.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 
 /// بوابة وحدة الحرف — تصميم تعليمي عالمي متجاوب لجميع الحروف الـ 28
 /// يجمع بين هوية الحرف اللونية، والنطق التفاعلي للحرف وحركاته القصيرة،
@@ -282,41 +271,15 @@ class _UniversalLetterHubScreenState
   }
 
   Widget _buildLessonDestination(String char, int stationIndex) {
-    switch (char) {
-      case 'أ':
-        return AlifLessonScreen(initialStationIndex: stationIndex);
-      case 'ب':
-        return BaaLessonScreen(initialStationIndex: stationIndex);
-      case 'ت':
-        return TaaLessonScreen(initialStationIndex: stationIndex);
-      case 'ث':
-        return ThaaLessonScreen(initialStationIndex: stationIndex);
-      case 'ج':
-        return JeemLessonScreen(initialStationIndex: stationIndex);
-      case 'ح':
-        return HaLessonScreen(initialStationIndex: stationIndex);
-      case 'خ':
-        return KhaLessonScreen(initialStationIndex: stationIndex);
-      case 'د':
-        return DalLessonScreen(initialStationIndex: stationIndex);
-      case 'ذ':
-        return DhaalLessonScreen(initialStationIndex: stationIndex);
-      case 'ر':
-        return RaaLessonScreen(initialStationIndex: stationIndex);
-      case 'ز':
-        return ZaayLessonScreen(initialStationIndex: stationIndex);
-      case 'س':
-        return SeenLessonScreen(initialStationIndex: stationIndex);
-      default:
-        final manifest = findManifestForLetter(char);
-        if (manifest != null) {
-          return LetterLessonShellScreen(
-            manifest: manifest,
-            initialStationIndex: stationIndex,
-          );
-        }
-        return const LessonSequenceScreen();
+    // جميع الحروف الـ 28 (أ ← ي) تعمل الآن على محرك واحد موحّد بالكامل!
+    final manifest = findManifestForLetter(char);
+    if (manifest != null) {
+      return LetterLessonShellScreen(
+        manifest: manifest,
+        initialStationIndex: stationIndex,
+      );
     }
+    return const LessonSequenceScreen();
   }
 
   @override
@@ -502,131 +465,87 @@ class _UniversalLetterHubScreenState
     required int totalLetters,
     required bool isTablet,
   }) {
-    return Padding(
+    final screenW = MediaQuery.sizeOf(context).width;
+    final showOrderBadge = screenW >= 460;
+
+    return FaseehTopNavBar(
+      accentColor: accent,
+      onColoredBackground: false,
+      showBackButton: true,
+      showHomeButton: true,
+      maxContentWidth: isTablet ? 820 : null,
       padding: EdgeInsets.fromLTRB(
-        isTablet ? 24 : 14,
+        isTablet ? 20 : (screenW < 360 ? 8 : 12),
         isTablet ? 12 : 8,
-        isTablet ? 24 : 14,
+        isTablet ? 20 : (screenW < 360 ? 8 : 12),
         6,
       ),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: isTablet ? 760 : double.infinity),
+      centerWidget: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: isTablet ? 16 : 10,
+          vertical: isTablet ? 10 : 7,
+        ),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: accent.withValues(alpha: 0.30),
+            width: 1.8,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: accent.withValues(alpha: 0.10),
+              blurRadius: 8,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            // زر الرجوع الدائري بحجم لمس قياسي ≥ 48dp وتباين عالٍ
-            Material(
-              color: Colors.white,
-              shape: const CircleBorder(),
-              elevation: 3,
-              shadowColor: Colors.black26,
-              child: InkWell(
-                customBorder: const CircleBorder(),
-                onTap: () {
-                  HapticFeedback.lightImpact();
-                  final router = GoRouter.maybeOf(context);
-                  if (router != null) {
-                    if (router.canPop()) {
-                      router.pop();
-                    } else {
-                      router.go(AppRouter.homeMap);
-                    }
-                  } else {
-                    Navigator.of(context).maybePop();
-                  }
-                },
-                child: SizedBox(
-                  width: isTablet ? 52 : 46,
-                  height: isTablet ? 52 : 46,
-                  child: Icon(
-                    Icons.arrow_back_rounded,
-                    color: accent,
-                    size: isTablet ? 28 : 24,
+            Icon(
+              Icons.auto_awesome_rounded,
+              color: const Color(0xFFEF6C00),
+              size: isTablet ? 20 : 16,
+            ),
+            const SizedBox(width: 5),
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  showOrderBadge
+                      ? '$unitLabel  •  ${_toArabicDigits(_stations.length)} مَحَطَّاتٍ'
+                      : '$unitLabel (${_toArabicDigits(letterOrder)}/${_toArabicDigits(totalLetters)})',
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontFamily: 'NotoNaskhArabic',
+                    fontSize: isTablet ? 16 : 13,
+                    fontWeight: FontWeight.w900,
+                    color: const Color(0xFF263238),
                   ),
                 ),
               ),
             ),
-
-            const SizedBox(width: 12),
-
-            // شارة الوحدة والمحطات السبع الفعلية (بدلاً من العداد الوهمي 0/11)
-            Expanded(
-              child: Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: isTablet ? 18 : 12,
-                  vertical: isTablet ? 10 : 8,
-                ),
+            if (showOrderBadge) ...[
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                 decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(
-                    color: accent.withValues(alpha: 0.28),
-                    width: 1.6,
+                  color: accent,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Text(
+                  '${_toArabicDigits(letterOrder)} / ${_toArabicDigits(totalLetters)}',
+                  style: TextStyle(
+                    fontFamily: 'NotoNaskhArabic',
+                    fontSize: isTablet ? 14 : 12,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: accent.withValues(alpha: 0.08),
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.auto_awesome_rounded,
-                      color: const Color(0xFFEF6C00),
-                      size: isTablet ? 20 : 17,
-                    ),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        '$unitLabel  •  ${_toArabicDigits(_stations.length)} مَحَطَّاتٍ',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'NotoNaskhArabic',
-                          fontSize: isTablet ? 16 : 13,
-                          fontWeight: FontWeight.w800,
-                          color: const Color(0xFF263238),
-                        ),
-                      ),
-                    ),
-                  ],
                 ),
               ),
-            ),
-
-            const SizedBox(width: 12),
-
-            // شارة ترتيب الحرف الحقيقي ضمن الأبجدية (مثلاً: ٢ / ٢٨)
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: isTablet ? 16 : 12,
-                vertical: isTablet ? 10 : 8,
-              ),
-              decoration: BoxDecoration(
-                color: accent,
-                borderRadius: BorderRadius.circular(24),
-                boxShadow: [
-                  BoxShadow(
-                    color: accent.withValues(alpha: 0.30),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: Text(
-                '${_toArabicDigits(letterOrder)} / ${_toArabicDigits(totalLetters)}',
-                style: TextStyle(
-                  fontFamily: 'NotoNaskhArabic',
-                  fontSize: isTablet ? 15 : 13,
-                  fontWeight: FontWeight.w900,
-                  color: Colors.white,
-                ),
-              ),
-            ),
+            ],
           ],
         ),
       ),

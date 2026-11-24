@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
-import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
 import 'package:faseeh_kids/features/rewards/logic/rewards_provider.dart';
 import 'package:faseeh_kids/features/rewards/widgets/badge_card.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class RewardsStoreScreen extends ConsumerWidget {
@@ -24,21 +23,20 @@ class RewardsStoreScreen extends ConsumerWidget {
       groupedBadges[badge.category]!.add(badge);
     }
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: const Text('المكافآت والشارات', style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.go(AppRouter.homeMap),
-        ),
-      ),
-      body: Directionality(
-        textDirection: TextDirection.rtl,
-        child: CustomScrollView(
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        body: SafeArea(
+          child: Column(
+            children: [
+              const FaseehTopNavBar(
+                titleAr: 'الْمُكَافَآتُ وَالشَّارَاتُ',
+                accentColor: AppColors.primary,
+                onColoredBackground: true,
+              ),
+              Expanded(
+                child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
               child: Padding(
@@ -105,6 +103,10 @@ class RewardsStoreScreen extends ConsumerWidget {
               );
             }),
           ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

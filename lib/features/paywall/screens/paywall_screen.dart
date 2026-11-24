@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:faseeh_kids/core/providers/purchase_provider.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 
 class PaywallScreen extends ConsumerStatefulWidget {
   const PaywallScreen({super.key});
@@ -62,13 +63,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
             SafeArea(
               child: Column(
                 children: [
-                  // Close button
-                  Align(
-                    alignment: Alignment.topLeft,
-                    child: IconButton(
-                      icon: const Icon(Icons.close_rounded, color: Colors.white70, size: 28),
-                      onPressed: () => context.canPop() ? context.pop() : context.go(AppRouter.homeMap),
-                    ),
+                  const FaseehTopNavBar(
+                    titleAr: 'فَصِيحُ الصِّغَارِ الْمُمَيَّزُ',
+                    accentColor: Color(0xFF1A1040),
+                    backgroundColor: Colors.transparent,
+                    onColoredBackground: true,
                   ),
 
                   Expanded(

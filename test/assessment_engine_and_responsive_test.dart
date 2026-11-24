@@ -9,7 +9,15 @@ import 'package:faseeh_kids/features/assessment/models/assessment_models.dart';
 import 'package:faseeh_kids/features/assessment/screens/assessment_hub_screen.dart';
 import 'package:faseeh_kids/features/assessment/screens/assessment_session_screen.dart';
 import 'package:faseeh_kids/features/home/screens/oasis_map_screen.dart';
+import 'package:faseeh_kids/features/lessons/data/all_letter_manifests.dart';
+import 'package:faseeh_kids/features/lessons/data/manifests/alif_manifest.dart';
+import 'package:faseeh_kids/features/lessons/data/manifests/baa_manifest.dart';
+import 'package:faseeh_kids/features/lessons/data/manifests/taa_manifest.dart';
 import 'package:faseeh_kids/features/lessons/data/verified_illustration_crop_rects.dart';
+import 'package:faseeh_kids/features/lessons/screens/alif/alif_lesson_screen.dart';
+import 'package:faseeh_kids/features/lessons/screens/baa/baa_lesson_screen.dart';
+import 'package:faseeh_kids/features/lessons/screens/universal/letter_lesson_shell_screen.dart';
+import 'package:faseeh_kids/features/lessons/screens/universal_letter_hub_screen.dart';
 import 'package:faseeh_kids/features/onboarding/screens/age_selection_screen.dart';
 
 /// أحجام الشاشات العالمية الستة (من أقدم الهواتف الصغيرة حتى تابلت المستخدم Lenovo TB350XU)
@@ -480,6 +488,104 @@ void main() {
         errors,
         isEmpty,
         reason: 'OasisMapScreen layout errors: ${errors.map((e) => e.exceptionAsString()).join('\n')}',
+      );
+    });
+
+    test('All 28 Arabic letters (أ → ي) are unified in allCurriculumManifests with verified Alif/Baa disk assets', () {
+      expect(allCurriculumManifests.length, 28);
+      expect(allCurriculumManifests.first.letter, 'أ');
+      expect(allCurriculumManifests[1].letter, 'ب');
+      expect(allCurriculumManifests[2].letter, 'ت');
+      expect(allCurriculumManifests.last.letter, 'ي');
+      expect(findManifestForLetter('أ'), isNotNull);
+      expect(findManifestForLetter('ب'), isNotNull);
+
+      for (final m in [alifManifest, baaManifest]) {
+        final paths = <String>[
+          'assets/${m.objectives.audioPath}',
+          for (final s in m.story.scenes) ...[s.imagePath, 'assets/${s.audioPath}'],
+          for (final v in m.vowels.items) ...[
+            'assets/${v.fathaAudio}',
+            'assets/${v.dammaAudio}',
+            'assets/${v.kasraAudio}',
+          ],
+          for (final md in m.madd.items) ...[md.imagePath, 'assets/${md.audioPath}'],
+          for (final p in m.words.pages) ...[
+            p.listImagePath,
+            for (final w in p.words) ...[w.cardImagePath, 'assets/${w.audioPath}'],
+          ],
+          for (final f in m.games.fishing) ...[f.imagePath, 'assets/${f.audioPath}'],
+          for (final b in m.games.beehive) ...[b.imagePath, 'assets/${b.audioPath}'],
+          for (final c in m.games.circus) ...[c.imagePath, 'assets/${c.audioPath}'],
+          for (final w in m.games.wordsMatch) ...[w.imagePath, 'assets/${w.audioPath}'],
+          for (final c in m.games.coloring) ...[
+            c.bgImagePath,
+            c.wordRevealImagePath,
+            'assets/${c.introAudioPath}',
+            'assets/${c.revealAudioPath}',
+          ],
+        ];
+        final missing = paths.where((p) => !File(p).existsSync()).toSet();
+        expect(
+          missing,
+          isEmpty,
+          reason: 'Missing assets in ${m.letter} manifest: $missing',
+        );
+      }
+    });
+
+    testWidgets('Unified Navigation Bar (رُجُوعٌ + الرَّئِيسِيَّةُ) & 28-letter Hub/Shell render with 0 overflow for أ, ب, ت', (tester) async {
+      const testSizes = [
+        Size(320, 533),
+        Size(360, 640),
+        Size(960, 1600),
+      ];
+      final errors = <FlutterErrorDetails>[];
+      final prevOnError = FlutterError.onError;
+      FlutterError.onError = (details) => errors.add(details);
+
+      try {
+        for (final size in testSizes) {
+          tester.view.physicalSize = size;
+          tester.view.devicePixelRatio = 1.0;
+
+          // Verify Unified Hub for أ, ب, ت
+          for (final ch in const ['أ', 'ب', 'ت']) {
+            await tester.pumpWidget(_wrapScreen(UniversalLetterHubScreen(letterChar: ch)));
+            await tester.pump(const Duration(milliseconds: 500));
+            expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
+            expect(find.byIcon(Icons.home_rounded), findsOneWidget);
+            if (size.width >= 360) {
+              expect(find.text('رُجُوعٌ'), findsOneWidget);
+              expect(find.text('الرَّئِيسِيَّةُ'), findsOneWidget);
+            }
+          }
+
+          // Verify Unified Lesson Shell for أ (AlifLessonScreen), ب (BaaLessonScreen), ت
+          for (final screen in const [
+            AlifLessonScreen(initialStationIndex: 0),
+            BaaLessonScreen(initialStationIndex: 1),
+            LetterLessonShellScreen(manifest: taaManifest, initialStationIndex: 0),
+          ]) {
+            await tester.pumpWidget(_wrapScreen(screen));
+            await tester.pump(const Duration(milliseconds: 500));
+            expect(find.byIcon(Icons.arrow_back_rounded), findsAtLeastNWidgets(1));
+            expect(find.byIcon(Icons.home_rounded), findsOneWidget);
+            expect(find.byType(LetterLessonShellScreen), findsOneWidget);
+          }
+        }
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump(const Duration(milliseconds: 100));
+      } finally {
+        FlutterError.onError = prevOnError;
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      }
+
+      expect(
+        errors,
+        isEmpty,
+        reason: 'Unified Hub/Shell layout errors: ${errors.map((e) => e.exceptionAsString()).join('\n')}',
       );
     });
   });

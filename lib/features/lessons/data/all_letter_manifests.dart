@@ -1,4 +1,6 @@
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
+import 'package:faseeh_kids/features/lessons/data/manifests/alif_manifest.dart';
+import 'package:faseeh_kids/features/lessons/data/manifests/baa_manifest.dart';
 import 'package:faseeh_kids/features/lessons/data/manifests/taa_manifest.dart';
 import 'package:faseeh_kids/features/lessons/data/manifests/thaa_manifest.dart';
 import 'package:faseeh_kids/features/lessons/data/manifests/jeem_manifest.dart';
@@ -26,8 +28,10 @@ import 'package:faseeh_kids/features/lessons/data/manifests/haa_manifest.dart';
 import 'package:faseeh_kids/features/lessons/data/manifests/waaw_manifest.dart';
 import 'package:faseeh_kids/features/lessons/data/manifests/yaa_manifest.dart';
 
-/// السجل المركزي الموحّد لجميع مانيفستات الحروف المعتمدة على البيانات (ت → ي)
+/// السجل المركزي الموحّد لجميع مانيفستات الحروف الـ 28 (أ → ي)
 final List<LetterUnitManifest> allCurriculumManifests = <LetterUnitManifest>[
+  alifManifest,
+  baaManifest,
   taaManifest,
   thaaManifest,
   jeemManifest,

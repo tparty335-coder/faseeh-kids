@@ -9,6 +9,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/features/parent_dashboard/logic/parent_provider.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -27,24 +28,22 @@ class ProfileScreen extends ConsumerWidget {
     final avatarFontSize = (avatarSize * 0.5).clamp(40.0, 80.0);
     final ringSize = (screenWidth * 0.2).clamp(60.0, 100.0);
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: const Text('الملف الشخصي', style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        foregroundColor: AppColors.textPrimary,
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.go(AppRouter.homeMap),
-        ),
-      ),
-      body: Directionality(
-        textDirection: TextDirection.rtl,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        body: SafeArea(
           child: Column(
+            children: [
+              const FaseehTopNavBar(
+                titleAr: 'الْمَلَفُّ الشَّخْصِيُّ',
+                accentColor: AppColors.primary,
+                onColoredBackground: false,
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(24.0),
+                  child: Column(
             children: [
               // Avatar and Name
               Center(
@@ -213,6 +212,10 @@ class ProfileScreen extends ConsumerWidget {
                     context.go(AppRouter.ageSelection);
                   },
                 ).animate(delay: const Duration(milliseconds: 900)).fadeIn(),
+              ),
+            ],
+          ),
+                ),
               ),
             ],
           ),

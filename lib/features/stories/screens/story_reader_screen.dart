@@ -6,6 +6,7 @@ import 'package:faseeh_kids/features/stories/data/stories_data.dart';
 import 'package:faseeh_kids/features/stories/logic/story_provider.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/shared/widgets/arabic_text.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 import 'package:faseeh_kids/shared/widgets/mascot_widget.dart';
 
 class StoryReaderScreen extends ConsumerStatefulWidget {
@@ -150,23 +151,35 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
       textDirection: TextDirection.rtl,
       child: Scaffold(
         backgroundColor: AppColors.backgroundCream,
-        appBar: AppBar(
-          title: ArabicText(_story.title, variant: ArabicTextVariant.heading),
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          centerTitle: true,
-          iconTheme: const IconThemeData(color: Colors.black87),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.volume_up_rounded, color: AppColors.skyBlue),
-              tooltip: 'سماع المشهد بصوت بشري',
-              onPressed: _playCurrentPageAudio,
-            ),
-          ],
-        ),
-        body: Column(
-          children: [
-            // شريط اختيار القصة من مكتبة القصص المصورة
+        body: SafeArea(
+          child: Column(
+            children: [
+              FaseehTopNavBar(
+                titleAr: _story.title,
+                accentColor: AppColors.oasisGreen,
+                onColoredBackground: false,
+                trailingWidget: Tooltip(
+                  message: 'سماع المشهد بصوت بشري',
+                  child: Material(
+                    color: AppColors.skyBlue.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(14),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: _playCurrentPageAudio,
+                      child: const Padding(
+                        padding: EdgeInsets.all(10),
+                        child: Icon(
+                          Icons.volume_up_rounded,
+                          color: AppColors.skyBlue,
+                          size: 22,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 4),
+              // شريط اختيار القصة من مكتبة القصص المصورة
             SizedBox(
               height: 44,
               child: ListView.separated(
@@ -277,6 +290,7 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
               ),
             ),
           ],
+        ),
         ),
       ),
     );

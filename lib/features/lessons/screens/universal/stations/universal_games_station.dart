@@ -159,12 +159,13 @@ class _UniversalGamesStationState extends State<UniversalGamesStation> {
 
   Widget _buildMenu() {
     final m = widget.manifest;
+    final letterDisp = m.letter == 'ه' ? 'هـ' : m.letter;
     final cards = [
-      ('🎣', 'لعبة صيد الحروف', 'اصطد الكلمات التي تحتوي حرف (${m.letter})', _GameType.fishing, const [Color(0xFF00838F), Color(0xFF26C6DA)]),
-      ('🍯', 'خلية النحل', 'اختر الحركة الصحيحة لحرف (${m.letter})', _GameType.beehive, const [Color(0xFFF9A825), Color(0xFFFFD54F)]),
-      ('🎪', 'السيرك', 'اعثر على الكلمات التي بها حرف (${m.letter})', _GameType.circus, const [Color(0xFFC62828), Color(0xFFEF9A9A)]),
-      ('📝', 'مطابقة الكلمات', 'طابق الصورة مع الكلمة الصحيحة', _GameType.words, const [Color(0xFF6A1B9A), Color(0xFFBA68C8)]),
-      ('🎨', 'التلوين', 'لوّن الكلمات التي بها مد', _GameType.coloring, const [Color(0xFF1565C0), Color(0xFF42A5F5)]),
+      ('🎣', 'لُعْبَةُ صَيْدِ الْكَلِمَاتِ', 'اصْطَدِ الْكَلِمَاتِ الَّتِي تَحْتَوِي حَرْفَ ($letterDisp)', _GameType.fishing, const [Color(0xFF00838F), Color(0xFF26C6DA)]),
+      ('🍯', 'خَلِيَّةُ النَّحْلِ', 'اخْتَرِ الْحَرَكَةَ الصَّحِيحَةَ لِحَرْفِ ($letterDisp)', _GameType.beehive, const [Color(0xFFF9A825), Color(0xFFFFD54F)]),
+      ('🎪', 'السِّيرْكُ', 'اعْثُرْ عَلَى الصُّورَةِ الَّتِي بِهَا حَرْفُ ($letterDisp)', _GameType.circus, const [Color(0xFFC62828), Color(0xFFEF9A9A)]),
+      ('📝', 'مُطَابَقَةُ الْكَلِمَاتِ', 'طَابِقِ الصُّورَةَ مَعَ الْكَلِمَةِ الصَّحِيحَةِ', _GameType.words, const [Color(0xFF6A1B9A), Color(0xFFBA68C8)]),
+      ('🎨', 'التَّلْوِينُ وَالْمُدُودُ', 'لَوِّنِ الْكَلِمَاتِ الَّتِي بِهَا مَدٌّ', _GameType.coloring, const [Color(0xFF1565C0), Color(0xFF42A5F5)]),
     ];
 
     return LayoutBuilder(
@@ -188,7 +189,7 @@ class _UniversalGamesStationState extends State<UniversalGamesStation> {
                   const SizedBox(width: 10),
                   Flexible(
                     child: Text(
-                      'ألعاب حرف (${m.letter})',
+                      'أَلْعَابُ حَرْفِ ($letterDisp)',
                       style: TextStyle(
                         fontSize: isTablet ? 26 : 20,
                         fontWeight: FontWeight.w900,

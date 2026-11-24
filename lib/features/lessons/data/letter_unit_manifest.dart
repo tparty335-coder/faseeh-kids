@@ -23,13 +23,15 @@ sealed class StoryInteraction {
 
 /// تفاعل منطقة لمس (كأرنب الألف — اضغط على الشيء المخفي)
 class HotspotInteraction extends StoryInteraction {
-  /// النسب المئوية من حجم الشاشة (0.0–1.0)
+  /// النسب المئوية من حجم الصورة (0.0–1.0)
   final double left;
   final double top;
   final double right;
   final double bottom;
   final String revealAudioPath;
   final String hintText;
+  final String revealEmoji;
+  final String? revealBannerText;
   const HotspotInteraction({
     required this.left,
     required this.top,
@@ -37,22 +39,33 @@ class HotspotInteraction extends StoryInteraction {
     required this.bottom,
     required this.revealAudioPath,
     required this.hintText,
+    this.revealEmoji = '✅',
+    this.revealBannerText,
   });
 }
 
-/// تفاعل اختيار متعدد (كبقرة الباء — أي البيوت تبدأ بالباء؟)
+/// تفاعل اختيار متعدد (كبقرة الباء — ماذا نأخذ من البقرة؟)
 class MultipleChoiceInteraction extends StoryInteraction {
   final String question;
   final List<String> choiceImagePaths;
   final List<bool> correctAnswers;
   final String correctAudioPath;
   final String wrongAudioPath;
+  final List<String>? choiceLabels;
+  final List<String>? choiceEmojis;
+  /// مناطق لمس اختيارية فوق الصورة بنسب (0.0–1.0) مطابقة لترتيب الخيارات
+  final List<Rect>? choiceHotspots;
+  final String? successBannerText;
   const MultipleChoiceInteraction({
     required this.question,
     required this.choiceImagePaths,
     required this.correctAnswers,
     required this.correctAudioPath,
     required this.wrongAudioPath,
+    this.choiceLabels,
+    this.choiceEmojis,
+    this.choiceHotspots,
+    this.successBannerText,
   });
 }
 
@@ -101,12 +114,14 @@ class StoryScene {
   final StoryInteraction? interaction; // null = مشهد سردي عادي
   final bool isNasheed; // المشهد الأخير — نشيد الحرف
   final String? captionText; // نص وصفي يظهر أسفل الصورة
+  final double aspectRatio; // النسبة الطبيعية لصورة المشهد (4/3 افتراضياً)
   const StoryScene({
     required this.imagePath,
     required this.audioPath,
     this.interaction,
     this.isNasheed = false,
     this.captionText,
+    this.aspectRatio = 1024 / 768,
   });
 }
 
@@ -258,14 +273,16 @@ class WordHotspot {
 class WordItem {
   final String word; // الكلمة بالتشكيل
   final String cardImagePath; // صورة البطاقة المنبثقة
+  final double cardWidth; // 0 = كشف تلقائي متوافق مع الحروف السابقة
   final double cardHeight;
   final String audioPath;
   final WordHotspot hotspot; // موضع المثلث في صورة القائمة
-  final Offset speakerOffset; // موضع زر السماعة في البطاقة (نسبي)
-  final Offset closeOffset; // موضع زر الإغلاق في البطاقة (نسبي)
+  final Offset speakerOffset; // موضع زر السماعة في البطاقة (نسبي أو بكسل)
+  final Offset closeOffset; // موضع زر الإغلاق في البطاقة (نسبي أو بكسل)
   const WordItem({
     required this.word,
     required this.cardImagePath,
+    this.cardWidth = 0,
     required this.cardHeight,
     required this.audioPath,
     required this.hotspot,
@@ -277,10 +294,12 @@ class WordItem {
 /// صفحة واحدة من صفحات كلمات الحرف
 class WordsPage {
   final String listImagePath; // صورة قائمة الصفحة
+  final double listImageWidth; // 0 = كشف تلقائي متوافق مع الحروف السابقة
   final double listImageHeight;
   final List<WordItem> words;
   const WordsPage({
     required this.listImagePath,
+    this.listImageWidth = 0,
     required this.listImageHeight,
     required this.words,
   });

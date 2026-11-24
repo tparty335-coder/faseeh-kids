@@ -17,9 +17,9 @@ void main() {
       expect(arabicLetters.last.letter, 'ي');
     });
 
-    test('All 26 curriculum manifests (ت through ي) are registered and lookup works', () {
-      expect(manifests.length, 26);
-      expect(manifests.first.letter, 'ت');
+    test('All 28 curriculum manifests (أ through ي) are registered and lookup works', () {
+      expect(manifests.length, 28);
+      expect(manifests.first.letter, 'أ');
       expect(manifests.last.letter, 'ي');
       for (final m in manifests) {
         expect(findManifestForLetter(m.letter), same(m));
@@ -35,7 +35,7 @@ void main() {
           expect(m.topBarColor.a, greaterThan(0));
           expect(m.highlightColor.a, greaterThan(0));
           expect(m.mascotEmoji.isNotEmpty, isTrue);
-          expect(m.unitIndex, inInclusiveRange(3, 28));
+          expect(m.unitIndex, inInclusiveRange(1, 28));
           if (m.letter == 'ي') {
             expect(m.nextLetter, isNull);
           } else {

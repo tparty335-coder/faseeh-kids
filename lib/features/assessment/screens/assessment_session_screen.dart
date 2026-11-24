@@ -14,6 +14,7 @@ import 'package:faseeh_kids/features/assessment/widgets/playful_design_kit.dart'
 import 'package:faseeh_kids/features/assessment/widgets/question_renderer_widgets.dart';
 import 'package:faseeh_kids/services/audio_manager.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 
 /// شاشة تنفيذ جلسة الاختبار أو العيادة العلاجية أو التمارين اللانهائية
 /// بتصميم قصصي حيوي عالمي المستوى (Duolingo ABC / Montessori) متجاوب من 320×533 حتى 960×1600
@@ -274,7 +275,7 @@ class _AssessmentSessionScreenState
 
     return Column(
       children: [
-        // ── الشريط العلوي المبهج (زر إغلاق لمسي + شريط تقدم لامع + عدّاد النجوم) ──
+        // ── الشريط العلوي الموحّد (رُجُوعٌ + شريط التقدم + النجوم + الرَّئِيسِيَّةُ) ──
         ResponsiveContentFrame(
           padding: EdgeInsets.fromLTRB(
             context.pagePaddingH,
@@ -284,24 +285,24 @@ class _AssessmentSessionScreenState
           ),
           child: Row(
             children: [
-              // زر الخروج ثلاثي الأبعاد
-              Juicy3DButton(
-                onPressed: () => context.canPop()
-                    ? context.pop()
-                    : context.go(AppRouter.assessmentHub),
-                color: Colors.white,
+              // زر الرجوع اللمسي الواضح
+              FaseehNavPillButton(
+                label: 'رُجُوعٌ',
+                icon: Icons.arrow_back_rounded,
+                showLabel: !isCompact,
+                compact: isCompact,
+                isTablet: isTablet,
+                fillColor: Colors.white,
+                borderColor: q.accentColor.withValues(alpha: 0.35),
                 lipColor: const Color(0xFFCBD5E1),
                 foregroundColor: PlayfulPalette.ink,
-                radius: 16,
-                lipDepth: 3.5,
-                padding: EdgeInsets.all(isCompact ? 8 : 11),
-                child: Icon(
-                  Icons.close_rounded,
-                  size: isCompact ? 20 : 24,
-                  color: PlayfulPalette.ink,
+                tooltip: 'رُجُوعٌ',
+                onPressed: () => FaseehNavigation.goBack(
+                  context,
+                  fallbackRoute: AppRouter.assessmentHub,
                 ),
               ),
-              SizedBox(width: isCompact ? 8 : 12),
+              SizedBox(width: isCompact ? 6 : 10),
 
               // العنوان + شريط التقدم اللامع (Candy Gloss)
               Expanded(
@@ -327,28 +328,34 @@ class _AssessmentSessionScreenState
                             ),
                           ),
                         ),
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.92),
-                            borderRadius: BorderRadius.circular(999),
-                            border: Border.all(
-                              color: q.accentColor.withValues(alpha: 0.40),
-                              width: 1.5,
+                        SizedBox(width: isCompact ? 3 : 6),
+                        Flexible(
+                          flex: 0,
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: isCompact ? 6 : 10,
+                              vertical: 2,
                             ),
-                          ),
-                          child: Text(
-                            '${_currentIndex + 1} / ${_questions.length}',
-                            style: TextStyle(
-                              fontFamily: 'NotoNaskhArabic',
-                              fontSize:
-                                  context.scaledFont(12, min: 10.5, max: 15),
-                              fontWeight: FontWeight.w900,
-                              color: PlayfulPalette.darken(q.accentColor, 0.10),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.92),
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(
+                                color: q.accentColor.withValues(alpha: 0.40),
+                                width: 1.5,
+                              ),
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                '${_currentIndex + 1}/${_questions.length}',
+                                style: TextStyle(
+                                  fontFamily: 'NotoNaskhArabic',
+                                  fontSize:
+                                      context.scaledFont(11.5, min: 10, max: 15),
+                                  fontWeight: FontWeight.w900,
+                                  color: PlayfulPalette.darken(q.accentColor, 0.10),
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -366,12 +373,12 @@ class _AssessmentSessionScreenState
                 ),
               ),
 
-              SizedBox(width: isCompact ? 8 : 12),
+              SizedBox(width: isCompact ? 6 : 10),
 
               // عدّاد النجوم الذهبية المتوهج
               Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: isCompact ? 9 : 13,
+                  horizontal: isCompact ? 8 : 12,
                   vertical: isCompact ? 6 : 8,
                 ),
                 decoration: BoxDecoration(
@@ -395,7 +402,7 @@ class _AssessmentSessionScreenState
                     Icon(
                       Icons.star_rounded,
                       color: const Color(0xFFF59E0B),
-                      size: isCompact ? 18 : 22,
+                      size: isCompact ? 17 : 21,
                     ),
                     const SizedBox(width: 3),
                     Text(
@@ -409,6 +416,23 @@ class _AssessmentSessionScreenState
                     ),
                   ],
                 ),
+              ),
+
+              SizedBox(width: isCompact ? 6 : 10),
+
+              // زر القائمة الرئيسية السريع
+              FaseehNavPillButton(
+                label: 'الرَّئِيسِيَّةُ',
+                icon: Icons.home_rounded,
+                showLabel: isTablet,
+                compact: isCompact,
+                isTablet: isTablet,
+                fillColor: const Color(0xFFFFF8DC),
+                borderColor: const Color(0xFFF59E0B),
+                lipColor: const Color(0xFFD97706),
+                foregroundColor: const Color(0xFF78350F),
+                tooltip: 'الرَّئِيسِيَّةُ',
+                onPressed: () => FaseehNavigation.goHome(context),
               ),
             ],
           ),

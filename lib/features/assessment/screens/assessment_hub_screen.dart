@@ -8,6 +8,7 @@ import 'package:faseeh_kids/features/assessment/data/assessment_curriculum_data.
 import 'package:faseeh_kids/features/assessment/logic/assessment_provider.dart';
 import 'package:faseeh_kids/features/assessment/models/assessment_models.dart';
 import 'package:faseeh_kids/features/assessment/widgets/playful_design_kit.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 
 /// مركز القياس والتقوية الذكي — ٣ أقسام متكاملة بتصميم قصصي طفولي عالمي (Duolingo ABC / Montessori)
 /// متجاوب بدقة من أقدم الهواتف الصغيرة (320×533) حتى أكبر التابلت (960×1600):
@@ -202,138 +203,116 @@ class _AssessmentHubScreenState extends ConsumerState<AssessmentHubScreen> {
           ),
         ],
       ),
-      padding: EdgeInsets.symmetric(
-        vertical: isCompact ? 10 : (isTablet ? 18 : 14),
+      padding: EdgeInsets.only(
+        top: isCompact ? 4 : 8,
+        bottom: isCompact ? 10 : (isTablet ? 16 : 12),
       ),
       child: ResponsiveContentFrame(
-        child: Row(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            // زر العودة اللمسي
-            Juicy3DButton(
-              onPressed: () => context.canPop()
-                  ? context.pop()
-                  : context.go(AppRouter.homeMap),
-              color: Colors.white.withValues(alpha: 0.22),
-              lipColor: Colors.black.withValues(alpha: 0.18),
-              foregroundColor: Colors.white,
-              radius: 16,
-              lipDepth: 3,
-              padding: EdgeInsets.all(isCompact ? 8 : 11),
-              child: Icon(
-                Icons.arrow_back_rounded,
-                color: Colors.white,
-                size: isCompact ? 20 : 24,
-              ),
+            // صف التنقل العلوي الموحّد (رُجُوعٌ + العنوان + الرَّئِيسِيَّةُ)
+            FaseehTopNavBar(
+              titleAr: 'مَرْكَزُ الْقِيَاسِ وَالتَّقْوِيَةِ الذَّكِيُّ',
+              accentColor: darkAccent,
+              backgroundColor: Colors.transparent,
+              onColoredBackground: true,
+              showBackButton: true,
+              showHomeButton: true,
+              padding: const EdgeInsets.only(bottom: 8),
             ),
-            SizedBox(width: isCompact ? 8 : 12),
 
-            // صورة صقر فصيح في دائرة ذهبية مشرقة
-            Container(
-              width: isCompact ? 46 : (isTablet ? 64 : 54),
-              height: isCompact ? 46 : (isTablet ? 64 : 54),
-              padding: const EdgeInsets.all(2.5),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: const LinearGradient(
-                  colors: [Color(0xFFFFD166), Color(0xFFFF9F1C)],
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.18),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
+            // صف الصقر فصيح والوصف وشارة الوحدات
+            Row(
+              children: [
+                Container(
+                  width: isCompact ? 40 : (isTablet ? 56 : 46),
+                  height: isCompact ? 40 : (isTablet ? 56 : 46),
+                  padding: const EdgeInsets.all(2.5),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFFFFD166), Color(0xFFFF9F1C)],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.18),
+                        blurRadius: 8,
+                        offset: const Offset(0, 3),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-              child: ClipOval(
-                child: Container(
-                  color: Colors.white,
-                  child: Image.asset(
-                    _headerFalconMood.assetPath,
-                    fit: BoxFit.contain,
-                  ),
-                ),
-              ),
-            ),
-            SizedBox(width: isCompact ? 8 : 12),
-
-            // العنوان الرئيسي والوصف
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      'مَرْكَزُ الْقِيَاسِ وَالتَّقْوِيَةِ الذَّكِيُّ',
-                      style: TextStyle(
-                        fontFamily: 'NotoNaskhArabic',
-                        fontSize: context.scaledFont(19, min: 15, max: 26),
-                        fontWeight: FontWeight.w900,
-                        color: Colors.white,
+                  child: ClipOval(
+                    child: Container(
+                      color: Colors.white,
+                      child: Image.asset(
+                        _headerFalconMood.assetPath,
+                        fit: BoxFit.contain,
                       ),
                     ),
                   ),
-                  Text(
+                ),
+                SizedBox(width: isCompact ? 8 : 12),
+                Expanded(
+                  child: Text(
                     'قِيَاسٌ بَعْدَ كُلِّ ٧ حُرُوفٍ • عِيَادَةُ تَقْوِيَةٍ • تَوْلِيدٌ لَانِهَائِيٌّ',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: 'NotoNaskhArabic',
-                      fontSize: context.scaledFont(12, min: 10, max: 15),
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white.withValues(alpha: 0.92),
+                      fontSize: context.scaledFont(12.5, min: 10, max: 16),
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white.withValues(alpha: 0.96),
+                    ),
+                  ),
+                ),
+                if (!isCompact) ...[
+                  const SizedBox(width: 10),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isTablet ? 14 : 11,
+                      vertical: isTablet ? 7 : 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFFBEB),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: const Color(0xFFF59E0B),
+                        width: 2,
+                      ),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0xFFD97706),
+                          offset: Offset(0, 3),
+                          blurRadius: 0,
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.emoji_events_rounded,
+                          color: Color(0xFFD97706),
+                          size: 18,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '${diag.unitResults.length}/4 وَحَدَاتٍ',
+                          style: TextStyle(
+                            fontFamily: 'NotoNaskhArabic',
+                            fontSize:
+                                context.scaledFont(13, min: 11.5, max: 15.5),
+                            fontWeight: FontWeight.w900,
+                            color: const Color(0xFF92400E),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
-              ),
+              ],
             ),
-
-            if (!isCompact) ...[
-              const SizedBox(width: 10),
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: isTablet ? 14 : 11,
-                  vertical: isTablet ? 8 : 6,
-                ),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFFBEB),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: const Color(0xFFF59E0B),
-                    width: 2,
-                  ),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0xFFD97706),
-                      offset: Offset(0, 3),
-                      blurRadius: 0,
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.emoji_events_rounded,
-                      color: Color(0xFFD97706),
-                      size: 18,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      '${diag.unitResults.length}/4 وَحَدَاتٍ',
-                      style: TextStyle(
-                        fontFamily: 'NotoNaskhArabic',
-                        fontSize: context.scaledFont(13, min: 11.5, max: 15.5),
-                        fontWeight: FontWeight.w900,
-                        color: const Color(0xFF92400E),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
           ],
         ),
       ),

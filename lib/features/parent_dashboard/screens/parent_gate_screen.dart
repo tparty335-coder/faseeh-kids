@@ -7,6 +7,7 @@ import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/core/utils/constants.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 
 class ParentGateScreen extends StatefulWidget {
   final String? targetRoute;
@@ -168,12 +169,17 @@ class _ParentGateScreenState extends State<ParentGateScreen> {
       textDirection: TextDirection.rtl,
       child: Scaffold(
         backgroundColor: AppColors.background,
-        appBar: AppBar(
-          title: const Text('بوابة الآباء'),
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-        ),
-        body: Center(
+        body: SafeArea(
+          child: Column(
+            children: [
+              const FaseehTopNavBar(
+                titleAr: 'بَوَّابَةُ الْآبَاءِ',
+                accentColor: AppColors.primary,
+                onColoredBackground: false,
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 400),
             child: Padding(
@@ -287,6 +293,11 @@ class _ParentGateScreenState extends State<ParentGateScreen> {
                       ],
                     ),
             ),
+          ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

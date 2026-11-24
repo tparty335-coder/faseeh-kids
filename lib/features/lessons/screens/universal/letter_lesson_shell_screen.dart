@@ -17,9 +17,9 @@ import 'package:faseeh_kids/features/lessons/screens/universal/stations/universa
 import 'package:faseeh_kids/features/lessons/screens/universal/stations/universal_words_station.dart';
 import 'package:faseeh_kids/features/lessons/screens/universal/stations/universal_games_station.dart';
 import 'package:faseeh_kids/features/lessons/screens/universal_letter_hub_screen.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 
-/// شاشة الدرس الشاملة — محرك موحّد يقبل أي LetterUnitManifest
-/// يُستخدم لجميع الحروف من ت فصاعداً (أ و ب يبقيان على شاشاتهما المخصصة)
+/// شاشة الدرس الشاملة — محرك واحد موحّد لجميع الحروف العربية الـ 28 (أ ← ي)
 class LetterLessonShellScreen extends ConsumerStatefulWidget {
   final LetterUnitManifest manifest;
   final int initialStationIndex;
@@ -47,7 +47,7 @@ class _LetterLessonShellScreenState
     'أَهْدَافُ الْوَحْدَةِ',
     'قِصَّةُ الْحَرْفِ',
     'أَصْوَاتُ الْحَرْفِ',
-    'الأَلِفُ الْمَمْدُودَةُ',
+    'الْمُدُودُ',
     'كِتَابَةُ الْحَرْفِ',
     'كَلِمَاتُ الْحَرْفِ',
     'أَلْعَابُ الْحَرْفِ',
@@ -226,18 +226,18 @@ class _LetterLessonShellScreenState
                   const SizedBox(height: 12),
                 ],
 
-                // العودة للخارطة
+                // العودة للقائمة الرئيسية
                 SizedBox(
                   width: double.infinity,
                   height: 50,
                   child: OutlinedButton.icon(
                     onPressed: () {
                       Navigator.of(dialogContext).pop();
-                      Navigator.of(context).pop();
+                      FaseehNavigation.goHome(context);
                     },
-                    icon: const Icon(Icons.map_rounded, size: 22),
+                    icon: const Icon(Icons.home_rounded, size: 22),
                     label: const Text(
-                      'الْعَوْدَةُ إِلَى خَرِيطَةِ الْحُرُوفِ 🗺️',
+                      'الْعَوْدَةُ إِلَى الْقَائِمَةِ الرَّئِيسِيَّةِ 🏠',
                       style: TextStyle(
                           fontFamily: 'NotoNaskhArabic',
                           fontSize: 15,
@@ -347,105 +347,97 @@ class _LetterLessonShellScreenState
   @override
   Widget build(BuildContext context) {
     final m = widget.manifest;
-    return Stack(
-      children: [
-        Scaffold(
-          body: SafeArea(
-            child: Column(
-              children: [
-                // ── شريط العنوان العلوي ──────────────────────────────────
-                Container(
-                  height: 48,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  color: m.topBarColor,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.close_rounded,
-                            color: Colors.white, size: 26),
-                        onPressed: () {
-                          AudioService.instance.stop();
-                          Navigator.of(context).pop();
-                        },
-                      ),
-                      Flexible(
-                        child: Text(
-                          m.unitTitle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontFamily: 'NotoNaskhArabic',
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: m.highlightColor,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          'حَرْفُ (${m.letter == 'ه' ? 'هـ' : m.letter})',
-                          style: TextStyle(
-                            fontFamily: 'NotoNaskhArabic',
-                            fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                            color: m.topBarColor,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+    final screenW = MediaQuery.sizeOf(context).width;
+    final letterDisp = m.letter == 'ه' ? 'هـ' : m.letter;
 
-                // ── المحتوى — المحطات السبع ─────────────────────────────
-                Expanded(
-                  child: PageView(
-                    controller: _pageController,
-                    physics: const NeverScrollableScrollPhysics(),
-                    onPageChanged: (i) =>
-                        setState(() => _currentStationIndex = i),
-                    children: List.generate(_stationCount, (i) {
-                      return _buildStation(m, i);
-                    }),
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Stack(
+        children: [
+          Scaffold(
+            body: SafeArea(
+              child: Column(
+                children: [
+                  // ── شريط التنقل العلوي الموحّد (رُجُوعٌ + عنوان الوحدة + الرَّئِيسِيَّةُ) ──
+                  FaseehTopNavBar(
+                    titleAr: m.unitTitle,
+                    subtitleAr: _stationNames[_currentStationIndex],
+                    accentColor: m.topBarColor,
+                    backgroundColor: m.topBarColor,
+                    onColoredBackground: true,
+                    showBackButton: true,
+                    showHomeButton: true,
+                    trailingWidget: screenW >= 540
+                        ? Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: m.highlightColor,
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: 0.7),
+                                width: 1.5,
+                              ),
+                            ),
+                            child: Text(
+                              'حَرْفُ ($letterDisp)',
+                              style: TextStyle(
+                                fontFamily: 'NotoNaskhArabic',
+                                fontSize: 14,
+                                fontWeight: FontWeight.w900,
+                                color: m.topBarColor,
+                              ),
+                            ),
+                          )
+                        : null,
                   ),
-                ),
 
-                // ── شريط التنقل السفلي ──────────────────────────────────
-                _UniversalTrainNavBar(
-                  activeStationIndex: _currentStationIndex,
-                  topBarColor: m.topBarColor,
-                  letter: m.letter,
-                  onStationSelected: _goToStation,
-                ),
+                  // ── المحتوى — المحطات السبع الموحّدة ─────────────────────
+                  Expanded(
+                    child: PageView(
+                      controller: _pageController,
+                      physics: const NeverScrollableScrollPhysics(),
+                      onPageChanged: (i) =>
+                          setState(() => _currentStationIndex = i),
+                      children: List.generate(_stationCount, (i) {
+                        return _buildStation(m, i);
+                      }),
+                    ),
+                  ),
+
+                  // ── شريط التنقل السفلي الموحّد — 7 محطات لمسية ───────────
+                  _UniversalTrainNavBar(
+                    activeStationIndex: _currentStationIndex,
+                    topBarColor: m.topBarColor,
+                    letter: m.letter,
+                    onStationSelected: _goToStation,
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          // ── كونفيتي ─────────────────────────────────────────────────────
+          Align(
+            alignment: Alignment.topCenter,
+            child: ConfettiWidget(
+              confettiController: _confettiController,
+              blastDirectionality: BlastDirectionality.explosive,
+              shouldLoop: false,
+              colors: const [
+                Colors.green,
+                Colors.blue,
+                Colors.pink,
+                Colors.orange,
+                Colors.purple,
+                Colors.amber,
               ],
             ),
           ),
-        ),
-
-        // ── كونفيتي ─────────────────────────────────────────────────────
-        Align(
-          alignment: Alignment.topCenter,
-          child: ConfettiWidget(
-            confettiController: _confettiController,
-            blastDirectionality: BlastDirectionality.explosive,
-            shouldLoop: false,
-            colors: const [
-              Colors.green,
-              Colors.blue,
-              Colors.pink,
-              Colors.orange,
-              Colors.purple,
-              Colors.amber,
-            ],
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -568,31 +560,75 @@ class _UniversalTrainNavBar extends StatelessWidget {
   ];
 
   static const List<String> _labels = [
-    'الأهداف', 'القصة', 'الأصوات', 'المدود', 'الكتابة', 'الكلمات', 'الألعاب',
+    'الْأَهْدَافُ',
+    'الْقِصَّةُ',
+    'الْأَصْوَاتُ',
+    'الْمُدُودُ',
+    'الْكِتَابَةُ',
+    'الْكَلِمَاتُ',
+    'الْأَلْعَابُ',
+  ];
+
+  static const List<Color> _stationColors = [
+    Color(0xFFEF6C00),
+    Color(0xFF7B1FA2),
+    Color(0xFFD84315),
+    Color(0xFF1565C0),
+    Color(0xFF00838F),
+    Color(0xFF2E7D32),
+    Color(0xFFC2185B),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
     return Container(
-      height: 64,
-      color: topBarColor.withValues(alpha: 0.12),
+      height: isTablet ? 74 : 64,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border(
+          top: BorderSide(
+            color: topBarColor.withValues(alpha: 0.22),
+            width: 2,
+          ),
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 10,
+            offset: Offset(0, -3),
+          ),
+        ],
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(7, (i) {
           final isActive = i == activeStationIndex;
+          final stColor = _stationColors[i];
           return Expanded(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => onStationSelected(i),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+                margin: const EdgeInsets.symmetric(horizontal: 2),
+                padding: EdgeInsets.symmetric(
+                  horizontal: isTablet ? 6 : 3,
+                  vertical: isTablet ? 6 : 4,
+                ),
                 decoration: BoxDecoration(
-                  color: isActive
-                      ? topBarColor.withValues(alpha: 0.18)
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(12),
+                  color: isActive ? stColor : Colors.transparent,
+                  borderRadius: BorderRadius.circular(14),
+                  boxShadow: isActive
+                      ? [
+                          BoxShadow(
+                            color: stColor.withValues(alpha: 0.32),
+                            blurRadius: 6,
+                            offset: const Offset(0, 2),
+                          ),
+                        ]
+                      : null,
                 ),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -601,19 +637,18 @@ class _UniversalTrainNavBar extends StatelessWidget {
                     children: [
                       Icon(
                         _icons[i],
-                        size: 22,
-                        color: isActive ? topBarColor : Colors.grey.shade500,
+                        size: isTablet ? 26 : 21,
+                        color: isActive ? Colors.white : stColor.withValues(alpha: 0.72),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         _labels[i],
+                        maxLines: 1,
                         style: TextStyle(
                           fontFamily: 'NotoNaskhArabic',
-                          fontSize: 9,
-                          fontWeight: isActive
-                              ? FontWeight.w900
-                              : FontWeight.normal,
-                          color: isActive ? topBarColor : Colors.grey.shade500,
+                          fontSize: isTablet ? 12 : 10,
+                          fontWeight: isActive ? FontWeight.w900 : FontWeight.w700,
+                          color: isActive ? Colors.white : const Color(0xFF475569),
                         ),
                       ),
                     ],

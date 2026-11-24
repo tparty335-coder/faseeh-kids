@@ -11,6 +11,7 @@ import '../widgets/settings_toggle.dart';
 import 'package:faseeh_kids/features/rewards/logic/rewards_provider.dart';
 import 'package:faseeh_kids/features/assessment/logic/assessment_provider.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
+import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 
 class ParentDashboardScreen extends ConsumerWidget {
   const ParentDashboardScreen({super.key});
@@ -133,23 +134,31 @@ class ParentDashboardScreen extends ConsumerWidget {
         textDirection: TextDirection.rtl,
         child: Scaffold(
         backgroundColor: AppColors.background,
-        appBar: AppBar(
-          title: const Text('لوحة تحكم الآباء'),
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () => context.go(AppRouter.homeMap),
-          ),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.show_chart),
-              tooltip: 'التقرير التفصيلي',
-              onPressed: () => context.push('/progress-report'),
-            ),
-          ],
-        ),
-        body: SingleChildScrollView(
+        body: SafeArea(
+          child: Column(
+            children: [
+              FaseehTopNavBar(
+                titleAr: 'لَوْحَةُ تَحَكُّمِ الْآبَاءِ',
+                accentColor: AppColors.primary,
+                onColoredBackground: true,
+                trailingWidget: Tooltip(
+                  message: 'التقرير التفصيلي',
+                  child: Material(
+                    color: Colors.white.withValues(alpha: 0.22),
+                    borderRadius: BorderRadius.circular(14),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: () => context.push('/progress-report'),
+                      child: const Padding(
+                        padding: EdgeInsets.all(10),
+                        child: Icon(Icons.show_chart_rounded, color: Colors.white, size: 22),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: SingleChildScrollView(
           padding: const EdgeInsets.all(16.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -483,6 +492,10 @@ class ParentDashboardScreen extends ConsumerWidget {
                 label: const Text('حذف الحساب', style: TextStyle(color: Colors.red)),
                 style: TextButton.styleFrom(
                   minimumSize: const Size(double.infinity, 50),
+                ),
+              ),
+            ],
+          ),
                 ),
               ),
             ],

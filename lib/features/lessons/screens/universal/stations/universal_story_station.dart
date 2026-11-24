@@ -35,6 +35,7 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
   int _currentSceneIndex = 0;
   bool _isPlayingAudio = false;
   bool _interactionCompleted = false;
+  int? _selectedChoiceIndex;
   final Set<String> _foundTargets = {};
   String? _wrongFeedbackLabel;
   late final ConfettiController _confettiController;
@@ -91,6 +92,7 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
     setState(() {
       _currentSceneIndex = index;
       _interactionCompleted = false;
+      _selectedChoiceIndex = null;
       _foundTargets.clear();
       _wrongFeedbackLabel = null;
     });
@@ -238,63 +240,260 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
     } catch (_) {}
   }
 
-  Widget _buildHotspotOverlay(HotspotInteraction hotspot, Size screenSize) {
-    final left = hotspot.left * screenSize.width;
-    final top = hotspot.top * screenSize.height;
-    final width = (hotspot.right - hotspot.left) * screenSize.width;
-    final height = (hotspot.bottom - hotspot.top) * screenSize.height;
+  Future<void> _onMultipleChoiceTap(
+      MultipleChoiceInteraction mc, int index) async {
+    if (index < 0 || index >= mc.correctAnswers.length) return;
+    final isCorrect = mc.correctAnswers[index];
+    setState(() {
+      _selectedChoiceIndex = index;
+      if (isCorrect) _interactionCompleted = true;
+    });
+    try {
+      await AudioService.instance.stop();
+      if (isCorrect) {
+        _confettiController.play();
+        await AudioService.instance.playAsset(mc.correctAudioPath);
+      } else {
+        await AudioService.instance.playAsset(mc.wrongAudioPath);
+      }
+    } catch (_) {}
+  }
 
-    return Positioned(
-      left: left,
-      top: top,
-      width: width,
-      height: height,
-      child: GestureDetector(
-        onTap: () => _onHotspotTapped(hotspot),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 300),
-          decoration: BoxDecoration(
-            border: _interactionCompleted
-                ? null
-                : Border.all(
-                    color: Colors.yellow.withValues(alpha: 0.7), width: 3),
-            borderRadius: BorderRadius.circular(12),
-            color: _interactionCompleted
-                ? Colors.green.withValues(alpha: 0.25)
-                : Colors.yellow.withValues(alpha: 0.08),
-          ),
-          child: _interactionCompleted
-              ? const Center(
-                  child: Text('✅', style: TextStyle(fontSize: 36)))
-              : Center(
-                  child: Text(
-                    hotspot.hintText,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontFamily: 'NotoNaskhArabic',
-                      fontSize: 14,
-                      color: Colors.white,
-                      shadows: [Shadow(color: Colors.black, blurRadius: 4)],
+  /// منطقة لمس تفاعلية داخل إطار صورة المشهد (كأرنب الألف المختبئ)
+  Widget _buildSceneHotspotOverlay(HotspotInteraction hotspot) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final w = constraints.maxWidth;
+        final h = constraints.maxHeight;
+        final left = hotspot.left * w;
+        final top = hotspot.top * h;
+        final spotW = ((hotspot.right - hotspot.left) * w).clamp(48.0, w);
+        final spotH = ((hotspot.bottom - hotspot.top) * h).clamp(48.0, h);
+
+        return Stack(
+          children: [
+            Positioned(
+              left: left,
+              top: top,
+              width: spotW,
+              height: spotH,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _onHotspotTapped(hotspot),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 280),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: _interactionCompleted
+                          ? Colors.white
+                          : Colors.amber.shade400,
+                      width: _interactionCompleted ? 3.5 : 3.5,
+                    ),
+                    color: _interactionCompleted
+                        ? Colors.amber.withValues(alpha: 0.92)
+                        : Colors.amber.withValues(alpha: 0.22),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Colors.black26,
+                        blurRadius: 10,
+                        offset: Offset(0, 3),
+                      ),
+                    ],
+                  ),
+                  child: Center(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Text(
+                          _interactionCompleted
+                              ? hotspot.revealEmoji
+                              : hotspot.hintText,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'NotoNaskhArabic',
+                            fontSize: _interactionCompleted ? 38 : 30,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                            shadows: const [
+                              Shadow(color: Colors.black54, blurRadius: 5),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
-        ),
-      ),
+              ),
+            ),
+            if (_interactionCompleted &&
+                hotspot.revealBannerText != null &&
+                hotspot.revealBannerText!.isNotEmpty)
+              Positioned(
+                top: 12,
+                left: 16,
+                right: 16,
+                child: Center(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: const Color(0xFF4CAF50),
+                        width: 3,
+                      ),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Colors.black26,
+                          blurRadius: 12,
+                          offset: Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            hotspot.revealEmoji,
+                            style: const TextStyle(fontSize: 24),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            hotspot.revealBannerText!,
+                            style: const TextStyle(
+                              fontFamily: 'NotoNaskhArabic',
+                              fontSize: 17,
+                              fontWeight: FontWeight.w900,
+                              color: Color(0xFF2E7D32),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 
-  Widget _buildMultipleChoiceOverlay(
+  /// مناطق اللمس الاختيارية فوق صورة المشهد لتمرين الاختيار المتعدد (كبقرة الباء)
+  Widget _buildSceneMultipleChoiceHotspots(MultipleChoiceInteraction mc) {
+    final spots = mc.choiceHotspots;
+    if (spots == null || spots.isEmpty) return const SizedBox.shrink();
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final w = constraints.maxWidth;
+        final h = constraints.maxHeight;
+        return Stack(
+          children: [
+            for (int i = 0; i < spots.length; i++)
+              Positioned(
+                left: spots[i].left * w,
+                top: spots[i].top * h,
+                width: spots[i].width * w,
+                height: spots[i].height * h,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _onMultipleChoiceTap(mc, i),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 220),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(
+                        color: (_interactionCompleted && mc.correctAnswers[i])
+                            ? Colors.greenAccent
+                            : (_selectedChoiceIndex == i && !mc.correctAnswers[i]
+                                ? Colors.redAccent
+                                : Colors.amber.withValues(alpha: 0.55)),
+                        width: 3,
+                      ),
+                      color: (_interactionCompleted && mc.correctAnswers[i])
+                          ? Colors.green.withValues(alpha: 0.25)
+                          : (_selectedChoiceIndex == i && !mc.correctAnswers[i]
+                              ? Colors.red.withValues(alpha: 0.22)
+                              : Colors.transparent),
+                    ),
+                  ),
+                ),
+              ),
+            if (_interactionCompleted &&
+                mc.successBannerText != null &&
+                mc.successBannerText!.isNotEmpty)
+              Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: const Color(0xFF4CAF50), width: 3),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Colors.black26,
+                        blurRadius: 12,
+                        offset: Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      mc.successBannerText!,
+                      style: const TextStyle(
+                        fontFamily: 'NotoNaskhArabic',
+                        fontSize: 18,
+                        fontWeight: FontWeight.w900,
+                        color: Color(0xFF2E7D32),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  /// بطاقة الاختيار المتعدد التفاعلية أسفل الصورة (لا تغطي المشهد المصوّر أبداً)
+  Widget _buildMultipleChoiceCard(
       MultipleChoiceInteraction mc, Size screenSize) {
-    return Positioned(
-      bottom: 80,
-      left: 12,
-      right: 12,
+    final isTablet = screenSize.width > 600;
+    final hasLabels = mc.choiceLabels != null && mc.choiceLabels!.isNotEmpty;
+    final count = hasLabels ? mc.choiceLabels!.length : mc.choiceImagePaths.length;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: Container(
-        padding: const EdgeInsets.all(14),
+        width: double.infinity,
+        constraints: const BoxConstraints(maxWidth: 880),
+        padding: EdgeInsets.symmetric(
+          horizontal: isTablet ? 20 : 12,
+          vertical: isTablet ? 12 : 8,
+        ),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.92),
+          color: Colors.white,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: widget.accentColor, width: 2),
+          border: Border.all(color: widget.accentColor, width: 2.2),
+          boxShadow: const [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 8,
+              offset: Offset(0, 3),
+            ),
+          ],
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -304,49 +503,87 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'NotoNaskhArabic',
-                fontSize: 16,
+                fontSize: isTablet ? 19 : 15,
                 fontWeight: FontWeight.w900,
                 color: widget.accentColor,
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: List.generate(mc.choiceImagePaths.length, (i) {
-                return GestureDetector(
-                  onTap: () async {
-                    if (_interactionCompleted) return;
-                    final isCorrect = mc.correctAnswers[i];
-                    setState(() => _interactionCompleted = isCorrect);
-                    if (isCorrect) {
-                      _confettiController.play();
-                      await AudioService.instance
-                          .playAsset(mc.correctAudioPath);
-                    } else {
-                      await AudioService.instance.playAsset(mc.wrongAudioPath);
-                    }
-                  },
-                  child: Container(
-                    width: screenSize.width * 0.25,
-                    height: screenSize.width * 0.25,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                          color: widget.accentColor.withValues(alpha: 0.4),
-                          width: 2),
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: Image.asset(
-                        mc.choiceImagePaths[i],
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Container(
-                          color: Colors.grey.shade200,
-                          child: Center(
-                            child: Text('${i + 1}',
-                                style: const TextStyle(fontSize: 28)),
-                          ),
+              children: List.generate(count, (i) {
+                final isCorrect = i < mc.correctAnswers.length && mc.correctAnswers[i];
+                final isSelected = _selectedChoiceIndex == i;
+                Color bg = Colors.white;
+                Color border = Colors.grey.shade300;
+                if ((isSelected && isCorrect) || (_interactionCompleted && isCorrect)) {
+                  bg = const Color(0xFFE8F5E9);
+                  border = const Color(0xFF4CAF50);
+                } else if (isSelected && !isCorrect) {
+                  bg = const Color(0xFFFFEBEE);
+                  border = const Color(0xFFE53935);
+                }
+
+                return Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: i == count - 1 ? 0 : 8),
+                    child: GestureDetector(
+                      onTap: () => _onMultipleChoiceTap(mc, i),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: isTablet ? 10 : 8,
                         ),
+                        decoration: BoxDecoration(
+                          color: bg,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: border, width: 2.2),
+                        ),
+                        child: hasLabels
+                            ? FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    if (mc.choiceEmojis != null &&
+                                        i < mc.choiceEmojis!.length) ...[
+                                      Text(
+                                        mc.choiceEmojis![i],
+                                        style: TextStyle(
+                                          fontSize: isTablet ? 24 : 20,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 6),
+                                    ],
+                                    Text(
+                                      mc.choiceLabels![i],
+                                      style: TextStyle(
+                                        fontFamily: 'NotoNaskhArabic',
+                                        fontSize: isTablet ? 18 : 15,
+                                        fontWeight: FontWeight.w900,
+                                        color: isSelected && !isCorrect
+                                            ? Colors.red.shade800
+                                            : const Color(0xFF1E293B),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            : SizedBox(
+                                height: 64,
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(10),
+                                  child: Image.asset(
+                                    mc.choiceImagePaths[i],
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (_, __, ___) => Center(
+                                      child: Text('${i + 1}',
+                                          style: const TextStyle(fontSize: 22)),
+                                    ),
+                                  ),
+                                ),
+                              ),
                       ),
                     ),
                   ),
@@ -499,16 +736,16 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
                 ),
               ),
 
-              // ── 2. إطار المشهد المصور الأصلي (بدون نصوص مكررة أو مساحات بيضاء فارغة) ──────
+              // ── 2. إطار المشهد المصور الأصلي بنسبة أبعاده الطبيعية دون مطّ أو قصّ ──
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                   child: Center(
                     child: AspectRatio(
-                      aspectRatio: 1024 / 768, // 4:3 النسبة الأصلية لإطارات أسطوانة الوزارة
+                      aspectRatio: scene.aspectRatio,
                       child: Container(
                         decoration: BoxDecoration(
-                          color: Colors.black,
+                          color: Colors.white,
                           borderRadius: BorderRadius.circular(22),
                           border: Border.all(color: const Color(0xFF795548), width: 4),
                           boxShadow: const [
@@ -543,7 +780,14 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
                                     ),
                                   ),
                                   if (sc.interaction is WordFindStoryInteraction)
-                                    _buildWordFindOverlay(sc.interaction as WordFindStoryInteraction),
+                                    _buildWordFindOverlay(
+                                        sc.interaction as WordFindStoryInteraction),
+                                  if (sc.interaction is HotspotInteraction)
+                                    _buildSceneHotspotOverlay(
+                                        sc.interaction as HotspotInteraction),
+                                  if (sc.interaction is MultipleChoiceInteraction)
+                                    _buildSceneMultipleChoiceHotspots(
+                                        sc.interaction as MultipleChoiceInteraction),
                                 ],
                               );
                             },
@@ -555,8 +799,13 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
                 ),
               ),
 
-              // ── 2.5 بطاقة النص المشكول للقصة بخط Cairo واضح ───────────────
-              if (scene.captionText != null && scene.captionText!.isNotEmpty)
+              // ── 2.5 بطاقة الاختيار المتعدد أو بطاقة النص المشكول ──────────
+              if (scene.interaction is MultipleChoiceInteraction)
+                _buildMultipleChoiceCard(
+                  scene.interaction as MultipleChoiceInteraction,
+                  screenSize,
+                )
+              else if (scene.captionText != null && scene.captionText!.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
                   child: Container(
@@ -664,14 +913,6 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
               ),
             ],
           ),
-
-          // ── التفاعل (hotspot أو اختيار متعدد) ─────────────────────────
-          if (scene.interaction is HotspotInteraction)
-            _buildHotspotOverlay(
-                scene.interaction as HotspotInteraction, screenSize),
-          if (scene.interaction is MultipleChoiceInteraction)
-            _buildMultipleChoiceOverlay(
-                scene.interaction as MultipleChoiceInteraction, screenSize),
 
           // ── كونفيتي للتفاعل ───────────────────────────────────────────
           Align(
