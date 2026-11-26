@@ -112,19 +112,19 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
     items: [
       MaddItem(
         displayChar: 'آ',
-        audioPath: 'audio/letters/long_vowels/alif_madd_alif.mp3',
+        audioPath: 'audio/stories/alif_madd_amal.mp3',
         imagePath: '${_dir}alif_word_amal.webp',
         exampleWord: 'آمَالُ',
       ),
       MaddItem(
         displayChar: 'أُو',
-        audioPath: 'audio/letters/long_vowels/alif_madd_demo.mp3',
+        audioPath: 'audio/stories/alif_madd_oula.mp3',
         imagePath: '${_dir}alif_word_oula.webp',
         exampleWord: 'أُولَى',
       ),
       MaddItem(
         displayChar: 'إِي',
-        audioPath: 'audio/instructions/alif_trace_step_13.mp3',
+        audioPath: 'audio/stories/alif_madd_inas.mp3',
         imagePath: '${_dir}alif_madd_yaa.webp',
         exampleWord: 'إِينَاسُ',
       ),
@@ -134,7 +134,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
   // ── الكتابة والتتبّع (UnifiedKiwiiWritingStation) ──────────────────────────
   tracing: TracingSpec(
     letterChar: 'أ',
-    audioIntroPath: 'audio/instructions/alif_trace_step_01.mp3',
+    audioIntroPath: 'audio/letters/core/alif_name.mp3',
     stepImagePaths: [
       '${_dir}alif_word_asad.webp',
       '${_dir}alif_word_ras.webp',
@@ -391,12 +391,11 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
 
   // ── الألعاب الخمس الموحّدة (أصول الألف الأصلية بالكامل) ─────────────────────
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingPromptAudio: 'audio/instructions/alif_quiz_fish_explain.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: 'audio/instructions/alif_quiz_bee_explain.mp3',
     beehiveWrongAudio: 'audio/feedback/try_again.mp3',
-    circusPromptAudio: 'audio/instructions/alif_quiz_fish_explain.mp3',
+    circusPromptAudio: 'audio/instructions/alif_quiz_circle_intro.mp3',
     circusWrongAudio: 'audio/feedback/try_again.mp3',
     wordsMatchPromptAudio: 'audio/instructions/words_drag_instruction.mp3',
     wordsMatchWrongAudio: 'audio/feedback/try_again.mp3',
@@ -708,10 +707,10 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
           GameZoneChoice(label: 'أُولَى', isCorrect: true),
         ],
         slices: [
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_1.webp', color: Color(0xFFE53935)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_1.webp', color: Color(0xFF43A047)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_1.webp', color: Color(0xFF1E88E5)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_1.webp', color: Color(0xFFFFB300)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_1_slice_1.webp', color: Color(0xFFE53935)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_1_slice_2.webp', color: Color(0xFF43A047)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_1_slice_3.webp', color: Color(0xFF1E88E5)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_1_slice_4.webp', color: Color(0xFFFFB300)),
         ],
       ),
       ColoringRound(
@@ -738,10 +737,11 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
           GameZoneChoice(label: 'فَأْس', isCorrect: false),
         ],
         slices: [
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_2.webp', color: Color(0xFFE53935)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_2.webp', color: Color(0xFF43A047)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_2.webp', color: Color(0xFF1E88E5)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_2.webp', color: Color(0xFF8E24AA)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_2_slice_1.webp', color: Color(0xFFE53935)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_2_slice_2.webp', color: Color(0xFF43A047)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_2_slice_3.webp', color: Color(0xFF1E88E5)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_2_slice_4.webp', color: Color(0xFF8E24AA)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_2_slice_5.webp', color: Color(0xFFFFB300)),
         ],
       ),
       ColoringRound(
@@ -768,10 +768,10 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
           GameZoneChoice(label: 'أُذُن', isCorrect: false),
         ],
         slices: [
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_3.webp', color: Color(0xFFE53935)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_3.webp', color: Color(0xFF43A047)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_3.webp', color: Color(0xFF1E88E5)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_3.webp', color: Color(0xFFFFB300)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_3_slice_1.webp', color: Color(0xFFE53935)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_3_slice_2.webp', color: Color(0xFF43A047)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_3_slice_3.webp', color: Color(0xFF1E88E5)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/alif_coloring_word_3_slice_4.webp', color: Color(0xFFFFB300)),
         ],
       ),
     ],

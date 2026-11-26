@@ -155,7 +155,7 @@ const LetterUnitManifest taaManifest = LetterUnitManifest(
   // ── الكتابة ───────────────────────────────────────────────────────────────
   tracing: TracingSpec(
     letterChar: 'ت',
-    audioIntroPath: '${_audio}taa_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/taa_name.mp3',
     stepImagePaths: [
       '${_dir}taa_write_step_1.webp',
       '${_dir}taa_write_step_2.webp',
@@ -388,7 +388,6 @@ const LetterUnitManifest taaManifest = LetterUnitManifest(
 
   // ── الألعاب ───────────────────────────────────────────────────────────────
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingPromptAudio: '${_gamesAudio}fishing/fishta.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/5_khalea2.mp3',
@@ -689,9 +688,9 @@ const LetterUnitManifest taaManifest = LetterUnitManifest(
           GameZoneChoice(label: 'يَكْتُب', isCorrect: false),
         ],
         slices: [
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_1.webp', color: Color(0xFFE53935)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_1.webp', color: Color(0xFF43A047)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_1.webp', color: Color(0xFF1E88E5)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_1_slice_1.webp', color: Color(0xFFE53935)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_1_slice_2.webp', color: Color(0xFF43A047)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_1_slice_3.webp', color: Color(0xFF1E88E5)),
         ],
       ),
       ColoringRound(
@@ -718,10 +717,11 @@ const LetterUnitManifest taaManifest = LetterUnitManifest(
           GameZoneChoice(label: 'تِمْسَاح', isCorrect: true),
         ],
         slices: [
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_2.webp', color: Color(0xFF43A047)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_2.webp', color: Color(0xFF8BC34A)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_2.webp', color: Color(0xFFFFB300)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_2.webp', color: Color(0xFF1E88E5)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_2_slice_1.webp', color: Color(0xFF43A047)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_2_slice_2.webp', color: Color(0xFF8BC34A)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_2_slice_3.webp', color: Color(0xFFFFB300)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_2_slice_4.webp', color: Color(0xFF1E88E5)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_2_slice_5.webp', color: Color(0xFFE53935)),
         ],
       ),
       ColoringRound(
@@ -748,9 +748,9 @@ const LetterUnitManifest taaManifest = LetterUnitManifest(
           GameZoneChoice(label: 'تُوت', isCorrect: true),
         ],
         slices: [
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_3.webp', color: Color(0xFF8E24AA)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_3.webp', color: Color(0xFFE53935)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_3.webp', color: Color(0xFF1E88E5)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_3_slice_1.webp', color: Color(0xFF8E24AA)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_3_slice_2.webp', color: Color(0xFFE53935)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/taa/taa_coloring_word_3_slice_3.webp', color: Color(0xFF1E88E5)),
         ],
       ),
     ],

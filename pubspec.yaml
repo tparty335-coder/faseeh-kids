@@ -1,7 +1,7 @@
 name: faseeh_kids
 description: "فصيح الصغار - تطبيق تعليم اللغة العربية للأطفال | Arabic Language Learning App for Kids"
 publish_to: 'none'
-version: 1.0.6+7
+version: 1.0.7+8
 
 environment:
   sdk: ^3.6.2

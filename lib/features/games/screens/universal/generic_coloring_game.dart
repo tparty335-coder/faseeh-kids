@@ -6,6 +6,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:confetti/confetti.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/features/games/widgets/universal_game_bottom_bar.dart';
+import 'package:faseeh_kids/features/games/widgets/word_coloring_canvas.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 
 /// لعبة التلوين الموحّدة — تُغذَّى بالكامل من LetterUnitManifest
@@ -48,9 +49,24 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
   Color _selectedPaletteColor = _palette.first;
   late List<Color?> _sliceColors;
   final Set<Timer> _timers = <Timer>{};
+  final WordMaskHitTester _hitTester = WordMaskHitTester();
 
   List<ColoringRound> get _rounds => widget.manifest.games.coloring;
   GamesSpec get _games => widget.manifest.games;
+
+  bool _hasDistinctMasks(ColoringRound rd) =>
+      rd.slices.isNotEmpty &&
+      rd.slices.map((s) => s.maskImagePath).toSet().length == rd.slices.length;
+
+  void _loadRoundHitMasks() {
+    if (_rounds.isEmpty || _round >= _rounds.length) return;
+    final rd = _rounds[_round];
+    if (_hasDistinctMasks(rd)) {
+      unawaited(
+        _hitTester.load(rd.slices.map((s) => s.maskImagePath).toList()),
+      );
+    }
+  }
 
   Future<void> _waitMs(int ms) {
     final c = Completer<void>();
@@ -96,6 +112,15 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
       return;
     }
     _sliceColors = List<Color?>.filled(_rounds[_round].slices.length, null);
+    _loadRoundHitMasks();
+  }
+
+  @override
+  void didUpdateWidget(GenericColoringGame oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.manifest != widget.manifest) {
+      _loadRoundHitMasks();
+    }
   }
 
   Future<void> _say(String path, {int maxMs = 4500, AudioChannel channel = AudioChannel.voice}) async {
@@ -121,7 +146,7 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
           if (!c.isCompleted) c.complete();
         });
         await c.future;
-        await sub.cancel();
+        unawaited(sub.cancel());
       } else {
         await _waitMs(maxMs);
       }
@@ -209,11 +234,15 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
         final step2 = _games.coloringStep2Audio ?? 'audio/games/coloring/2_qu3.mp3';
         await _say(step2, maxMs: 5500);
       } else {
+        // السماح للطفل بمحاولة بطاقة أخرى فوراً دون تجميد الواجهة طوال مدة الصوت
+        if (mounted && tk == _token) {
+          setState(() => _isProcessing = false);
+        }
         final wrong = _games.coloringWrongAudio ?? 'audio/games/coloring/5_al23.mp3';
-        await _say(wrong, maxMs: 3200);
+        await _say(wrong, maxMs: 2200);
         if (!_alive(tk)) return;
         setState(() {
-          _selectedOption = null;
+          if (_selectedOption == idx) _selectedOption = null;
         });
       }
     } finally {
@@ -493,6 +522,7 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
     final wW = rd.wordW * sx;
     final wH = rd.wordH * sy;
     final n = rd.slices.length;
+    final distinctMasks = _hasDistinctMasks(rd);
     return Positioned(
       left: ox + rd.wordX * sx,
       top: oy + rd.wordY * sy,
@@ -500,8 +530,8 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
       height: wH,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTapDown: (d) => _paintAt(d.localPosition.dx, wW, n),
-        onPanUpdate: (d) => _paintAt(d.localPosition.dx, wW, n),
+        onTapDown: (d) => _paintAt(d.localPosition, wW, wH, n, distinctMasks),
+        onPanUpdate: (d) => _paintAt(d.localPosition, wW, wH, n, distinctMasks),
         child: Stack(
           children: [
             Positioned.fill(child: Image.asset(rd.wordRevealImagePath, fit: BoxFit.fill)),
@@ -509,6 +539,22 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
               final slice = rd.slices[i];
               final color = _sliceColors[i];
               if (color == null) return const SizedBox.shrink();
+              final maskPath = slice.maskImagePath.isNotEmpty
+                  ? slice.maskImagePath
+                  : rd.wordRevealImagePath;
+              if (distinctMasks) {
+                return Positioned.fill(
+                  child: ColorFiltered(
+                    colorFilter: ColorFilter.mode(color, BlendMode.modulate),
+                    child: Image.asset(
+                      maskPath,
+                      width: wW,
+                      height: wH,
+                      fit: BoxFit.fill,
+                    ),
+                  ),
+                );
+              }
               final bandW = wW / n;
               return Positioned(
                 left: bandW * i,
@@ -527,7 +573,7 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
                       child: ColorFiltered(
                         colorFilter: ColorFilter.mode(color, BlendMode.modulate),
                         child: Image.asset(
-                          slice.maskImagePath.isNotEmpty ? slice.maskImagePath : rd.wordRevealImagePath,
+                          maskPath,
                           width: wW,
                           height: wH,
                           fit: BoxFit.fill,
@@ -544,9 +590,22 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
     );
   }
 
-  void _paintAt(double localX, double totalW, int count) {
-    if (totalW <= 0 || count <= 0) return;
-    final idx = ((localX / totalW) * count).floor().clamp(0, count - 1);
+  void _paintAt(
+    Offset localPos,
+    double totalW,
+    double totalH,
+    int count,
+    bool distinctMasks,
+  ) {
+    if (totalW <= 0 || totalH <= 0 || count <= 0) return;
+    if (distinctMasks) {
+      final idx = _hitTester.hitTest(localPos, Size(totalW, totalH));
+      if (idx != null && idx < count) {
+        _colorSlice(idx);
+      }
+      return;
+    }
+    final idx = ((localPos.dx / totalW) * count).floor().clamp(0, count - 1);
     _colorSlice(idx);
   }
 

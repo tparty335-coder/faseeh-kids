@@ -156,7 +156,7 @@ const LetterUnitManifest jeemManifest = LetterUnitManifest(
   // ── الكتابة (4 خطوات أصلية من write.swf) ──────────────────────────────────
   tracing: TracingSpec(
     letterChar: 'ج',
-    audioIntroPath: '${_audio}jeem_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/jeem_name.mp3',
     stepImagePaths: [
       '${_dir}jeem_write_step_1.webp',
       '${_dir}jeem_write_step_2.webp',
@@ -273,7 +273,7 @@ const LetterUnitManifest jeemManifest = LetterUnitManifest(
             word: 'شَجَرَة',
             cardImagePath: 'assets/images/lessons/jeem/sounds/najm.webp',
             cardHeight: 474,
-            audioPath: 'audio/lessons/taa/final/taa_word_p5_2.mp3',
+            audioPath: '${_gamesAudio}match/jeem/jeem_match_2.mp3',
             hotspot: WordHotspot(left: 0.140, top: 0.250, right: 0.480, bottom: 0.530),
             speakerOffset: Offset(0.163, 0.338),
             closeOffset: Offset(0.763, 0.338),
@@ -473,7 +473,7 @@ const LetterUnitManifest jeemManifest = LetterUnitManifest(
       BeehiveRound(
         word: 'رِجْل',
         imagePath: 'assets/images/games/beehive/jeem_beehive_round_4.webp',
-        audioPath: 'audio/games/circus/raa/raa_circus_1.mp3',
+        audioPath: '${_audio}jeem_word_p1_4.mp3',
         praiseAudio: 'audio/common/encourage_1.mp3',
         imgW: 800,
         imgH: 440,
@@ -623,16 +623,17 @@ const LetterUnitManifest jeemManifest = LetterUnitManifest(
           GameZoneChoice(label: 'جَابِر', isCorrect: true),
         ],
         slices: [
-          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_1.webp', color: Color(0xFFC8A96E)),
-          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_1.webp', color: Color(0xFF8D6E63)),
-          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_1.webp', color: Color(0xFFFFD54F)),
+          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_1_slice_1.webp', color: Color(0xFFC8A96E)),
+          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_1_slice_2.webp', color: Color(0xFF8D6E63)),
+          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_1_slice_3.webp', color: Color(0xFFFFD54F)),
+          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_1_slice_4.webp', color: Color(0xFF4CAF50)),
         ],
       ),
       ColoringRound(
         word: 'وُجُوه',
         bgImagePath: '${_gamesDir}coloring/jeem/jeem_coloring_2.webp',
         wordRevealImagePath: 'assets/images/games/coloring/jeem_coloring_word_2.webp',
-        introAudioPath: 'audio/games/coloring/alif_good_inas.mp3',
+        introAudioPath: '${_audio}jeem_word_p2_4.mp3',
         revealAudioPath: '${_gamesAudio}coloring/jeem_paint2_ahsant.mp3',
         wrongRevealAudioPath: '${_gamesAudio}coloring/jeem/jeem_paint2_wrong.mp3',
         wordAudioPath: '${_audio}jeem_word_p2_4.mp3',
@@ -652,9 +653,10 @@ const LetterUnitManifest jeemManifest = LetterUnitManifest(
           GameZoneChoice(label: 'جِذْر', isCorrect: false),
         ],
         slices: [
-          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_2.webp', color: Color(0xFF78909C)),
-          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_2.webp', color: Color(0xFF4CAF50)),
-          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_2.webp', color: Color(0xFF90A4AE)),
+          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_2_slice_1.webp', color: Color(0xFF78909C)),
+          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_2_slice_2.webp', color: Color(0xFF4CAF50)),
+          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_2_slice_3.webp', color: Color(0xFF90A4AE)),
+          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_2_slice_4.webp', color: Color(0xFFFFD54F)),
         ],
       ),
       ColoringRound(
@@ -681,9 +683,10 @@ const LetterUnitManifest jeemManifest = LetterUnitManifest(
           GameZoneChoice(label: 'بُرْج', isCorrect: false),
         ],
         slices: [
-          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_3.webp', color: Color(0xFFFF7043)),
-          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_3.webp', color: Color(0xFF4CAF50)),
-          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_3.webp', color: Color(0xFFFFF176)),
+          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_3_slice_1.webp', color: Color(0xFFFF7043)),
+          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_3_slice_2.webp', color: Color(0xFF4CAF50)),
+          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_3_slice_3.webp', color: Color(0xFFFFF176)),
+          ColoringSlice(maskImagePath: 'assets/images/games/coloring/jeem_coloring_word_3_slice_4.webp', color: Color(0xFF1E88E5)),
         ],
       ),
     ],

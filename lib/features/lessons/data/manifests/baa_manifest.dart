@@ -138,7 +138,7 @@ const LetterUnitManifest baaManifest = LetterUnitManifest(
   // ── الكتابة والتتبّع (UnifiedKiwiiWritingStation) ──────────────────────────
   tracing: TracingSpec(
     letterChar: 'ب',
-    audioIntroPath: 'audio/lessons/baa/writing/baa_write_w8.mp3',
+    audioIntroPath: 'audio/letters/core/baa_name.mp3',
     stepImagePaths: [
       '${_dir}baa_writing.webp',
       '${_wordsDir}baa_words_p1_card_1.webp',
@@ -347,7 +347,6 @@ const LetterUnitManifest baaManifest = LetterUnitManifest(
 
   // ── الألعاب الخمس الموحّدة (أصول الباء الأصلية بالكامل) ─────────────────────
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingPromptAudio: '${_gamesAudio}fishing/qu1.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/5_khalea2.mp3',
@@ -647,10 +646,11 @@ const LetterUnitManifest baaManifest = LetterUnitManifest(
           GameZoneChoice(label: 'ثُعْبَان', isCorrect: true),
         ],
         slices: [
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_1.webp', color: Color(0xFFE53935)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_1.webp', color: Color(0xFF43A047)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_1.webp', color: Color(0xFF1E88E5)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_1.webp', color: Color(0xFFFFB300)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_1_slice_1.webp', color: Color(0xFFE53935)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_1_slice_2.webp', color: Color(0xFF43A047)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_1_slice_3.webp', color: Color(0xFF1E88E5)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_1_slice_4.webp', color: Color(0xFFFFB300)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_1_slice_5.webp', color: Color(0xFF8E24AA)),
         ],
       ),
       ColoringRound(
@@ -677,10 +677,10 @@ const LetterUnitManifest baaManifest = LetterUnitManifest(
           GameZoneChoice(label: 'يَكْتُب', isCorrect: false),
         ],
         slices: [
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_2.webp', color: Color(0xFFE53935)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_2.webp', color: Color(0xFF43A047)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_2.webp', color: Color(0xFF1E88E5)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_2.webp', color: Color(0xFF8E24AA)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_2_slice_1.webp', color: Color(0xFFE53935)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_2_slice_2.webp', color: Color(0xFF43A047)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_2_slice_3.webp', color: Color(0xFF1E88E5)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_2_slice_4.webp', color: Color(0xFF8E24AA)),
         ],
       ),
       ColoringRound(
@@ -707,10 +707,10 @@ const LetterUnitManifest baaManifest = LetterUnitManifest(
           GameZoneChoice(label: 'حُبُوب', isCorrect: true),
         ],
         slices: [
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_3.webp', color: Color(0xFFE53935)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_3.webp', color: Color(0xFF43A047)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_3.webp', color: Color(0xFF1E88E5)),
-          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_3.webp', color: Color(0xFFFFB300)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_3_slice_1.webp', color: Color(0xFFE53935)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_3_slice_2.webp', color: Color(0xFF43A047)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_3_slice_3.webp', color: Color(0xFF1E88E5)),
+          ColoringSlice(maskImagePath: '${_gamesDir}coloring/baa_coloring_word_3_slice_4.webp', color: Color(0xFFFFB300)),
         ],
       ),
     ],
