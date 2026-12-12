@@ -51,6 +51,11 @@ key.properties
 # Firebase config - do NOT commit
 google-services.json
 **/google-services.json
+*.jks
+*.keystore
+.env
+*.env
+*.env.*
 
 # Generated image processing output
 baa_indexed_output/

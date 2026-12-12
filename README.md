@@ -1,4 +1,8 @@
-﻿# فصيح كيدز — تعلم العربية للأطفال
+﻿# فصيح كيدز — تعلم العربية للأطفال (Faseeh Kids)
+
+> **English Overview:** Offline-first Arabic literacy and phonics Flutter application for early learners (ages 4–9).
+> - **Curriculum & Procedural Engine:** Covers all 28 Arabic letters across 13 scientifically grounded exercise types (`ArabicQuestionEngine`), spiral review assessments, and custom interactive letter-tracing canvases.
+> - **Architecture & Quality:** Flutter/Dart, Riverpod state management, GoRouter navigation, Hive offline storage, Firebase suite, and **14 automated test files** (`flutter test`) auditing letter integrity, tracing geometry, audio boundaries, and responsive rendering.
 
 تطبيق Flutter لتعليم اللغة العربية للأطفال في مرحلة ما قبل المدرسة والمراحل الأولى.
 
