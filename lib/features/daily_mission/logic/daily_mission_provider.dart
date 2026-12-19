@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:faseeh_kids/core/services/analytics_service.dart';
 import 'package:faseeh_kids/core/services/child_profiles_service.dart';
+import 'package:faseeh_kids/core/services/sync_queue_service.dart';
 import 'package:faseeh_kids/core/services/mastery_repository.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/core/utils/constants.dart';
@@ -250,6 +251,7 @@ class DailyMissionProgressNotifier extends Notifier<DailyMissionProgressState> {
     );
     state = next;
     _save(next);
+    SyncQueueService.markDirty('mission');
   }
 }
 

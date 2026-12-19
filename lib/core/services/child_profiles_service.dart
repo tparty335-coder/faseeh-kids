@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:faseeh_kids/core/services/sync_queue_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/core/utils/constants.dart';
 
@@ -157,6 +158,7 @@ class ChildProfilesNotifier extends Notifier<ChildProfilesState> {
         box.put('child_age', active.age);
         box.put('avatar_index', active.avatarIndex);
       }
+      SyncQueueService.markDirty('profiles');
     } catch (e, stack) {
       AppErrorReporter.reportNonFatal(e, stack, reason: 'child_profiles_save');
     }

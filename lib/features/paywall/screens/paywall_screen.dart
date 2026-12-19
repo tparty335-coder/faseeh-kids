@@ -321,6 +321,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         return Semantics(
           button: true,
           selected: isSelected,
+          excludeSemantics: true,
           label: '${PaywallHelpers.packageTitle(pkg.packageType)} ${pkg.storeProduct.priceString}${trialLabel != null ? " - $trialLabel" : ""}',
           child: GestureDetector(
             onTap: () => setState(() => _selectedPackageId = pkg.identifier),

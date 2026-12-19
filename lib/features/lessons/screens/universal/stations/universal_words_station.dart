@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 const double _imgW = 1024;
 
@@ -167,7 +168,7 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
         return Stack(
           children: [
             Positioned.fill(
-              child: Image.asset(
+              child: FaseehAssetImage(
                 imgPath,
                 fit: BoxFit.contain,
                 errorBuilder: (_, __, ___) => Container(

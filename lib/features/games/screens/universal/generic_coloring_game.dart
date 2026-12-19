@@ -10,6 +10,7 @@ import 'package:faseeh_kids/features/games/widgets/game_scene_helpers.dart';
 import 'package:faseeh_kids/features/games/widgets/universal_game_bottom_bar.dart';
 import 'package:faseeh_kids/features/games/widgets/word_coloring_canvas.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 /// لعبة التلوين الموحّدة — تُغذَّى بالكامل من LetterUnitManifest
 class GenericColoringGame extends StatefulWidget {
@@ -383,7 +384,7 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
 
             return Stack(
               children: [
-                Positioned.fill(child: Image.asset(rd.bgImagePath, fit: BoxFit.contain)),
+                Positioned.fill(child: FaseehAssetImage(rd.bgImagePath, fit: BoxFit.contain)),
 
                 // بطاقات الخطوة 1 (نصوص متجهية موحدة التباين والوضوح تماماً على خلفية بيضاء نقية)
                 ...List.generate(opts.length, (i) {
@@ -567,7 +568,7 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
         onPanUpdate: (d) => _paintAt(d.localPosition, wW, wH, n, distinctMasks),
         child: Stack(
           children: [
-            Positioned.fill(child: Image.asset(rd.wordRevealImagePath, fit: BoxFit.fill)),
+            Positioned.fill(child: FaseehAssetImage(rd.wordRevealImagePath, fit: BoxFit.fill)),
             ...List.generate(n, (i) {
               final slice = rd.slices[i];
               final color = _sliceColors[i];
@@ -579,7 +580,7 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
                 return Positioned.fill(
                   child: ColorFiltered(
                     colorFilter: ColorFilter.mode(color, BlendMode.modulate),
-                    child: Image.asset(
+                    child: FaseehAssetImage(
                       maskPath,
                       width: wW,
                       height: wH,
@@ -605,7 +606,7 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
                       offset: Offset(-bandW * i, 0),
                       child: ColorFiltered(
                         colorFilter: ColorFilter.mode(color, BlendMode.modulate),
-                        child: Image.asset(
+                        child: FaseehAssetImage(
                           maskPath,
                           width: wW,
                           height: wH,

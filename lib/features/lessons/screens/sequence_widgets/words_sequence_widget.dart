@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/services/audio_registry.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 /// WordsSequenceWidget
 /// يعرض كلمات الحرف من الأسطوانة الأصلية مع صور وأصوات أصيلة
@@ -369,7 +370,7 @@ class _WordsSequenceWidgetState extends State<WordsSequenceWidget> {
           Expanded(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(24),
-              child: Image.asset(
+              child: FaseehAssetImage(
                 imgPath,
                 fit: BoxFit.contain,
                 errorBuilder: (_, __, ___) => Container(

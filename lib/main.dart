@@ -8,6 +8,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:faseeh_kids/firebase_options.dart';
 import 'package:faseeh_kids/core/theme/app_theme.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
+import 'package:faseeh_kids/core/services/asset_pack_service.dart';
 import 'package:faseeh_kids/core/storage/hive_init.dart';
 import 'package:faseeh_kids/features/parent_dashboard/logic/parent_provider.dart';
 import 'package:faseeh_kids/services/revenue_cat_service.dart';
@@ -49,6 +50,9 @@ void main() async {
 
   // ──── RevenueCat Initialization ────
   await RevenueCatService.instance.init();
+
+  // Warm cached Play Asset Delivery pack location (non-blocking; null when inline/sideloaded).
+  AssetPackService.getPackAssetsPath();
 
   // ──── Crashlytics Configuration ────
   // Disable Crashlytics collection in debug mode so local development layout warnings

@@ -302,6 +302,7 @@ class _UniversalGamesStationState extends State<UniversalGamesStation> {
                             final (icon, title, subtitle, type, grad) = cards[i];
                             return Semantics(
                               button: true,
+                              excludeSemantics: true,
                               label: '$title. $subtitle',
                               child: Material(
                                 color: Colors.transparent,

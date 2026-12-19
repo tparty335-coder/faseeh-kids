@@ -179,7 +179,12 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen> {
                           return SizedBox(
                             width: cardSize,
                             height: cardSize * 1.18,
-                            child: GestureDetector(
+                            child: Semantics(
+                              button: true,
+                              selected: isSelected,
+                              excludeSemantics: true,
+                              label: '${avatar.label}، ${avatar.title}',
+                              child: GestureDetector(
                           onTap: () {
                             HapticFeedback.selectionClick();
                             setState(() => _selectedIndex = index);
@@ -312,6 +317,7 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen> {
                         .animate(delay: Duration(milliseconds: index * 50))
                         .fadeIn(duration: 300.ms)
                         .scale(begin: const Offset(0.8, 0.8)),
+                            ),
                           );
                         }),
                       ),

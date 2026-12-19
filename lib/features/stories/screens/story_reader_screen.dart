@@ -10,6 +10,7 @@ import 'package:faseeh_kids/shared/widgets/arabic_text.dart';
 import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 import 'package:faseeh_kids/shared/widgets/mascot_widget.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 class StoryReaderScreen extends ConsumerStatefulWidget {
   final String storyId;
@@ -263,7 +264,7 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(24),
-                              child: Image.asset(
+                              child: FaseehAssetImage(
                                 _getPageImagePath(index),
                                 fit: BoxFit.contain,
                               ),

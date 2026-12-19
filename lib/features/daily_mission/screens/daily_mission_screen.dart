@@ -365,6 +365,7 @@ class _MissionStepCard extends StatelessWidget {
 
     return Semantics(
       button: true,
+      excludeSemantics: true,
       label: '${step.titleAr}. ${step.rationaleAr}. ${done ? "مكتملة" : "ابدأ الآن"}',
       child: Material(
         color: Colors.white,

@@ -1,5 +1,6 @@
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 /// يعرض الرسم الكرتوني المقصوص بدقة عالية على خلفية بيضاء نقية (0 KB حجم إضافي)
 /// ويستجيب بسلاسة لكل أحجام الشاشات دون تشويه أو قصّ زائد
@@ -56,7 +57,7 @@ class _CroppedIllustrationBoxState extends State<CroppedIllustrationBox> {
 
   void _resolve() {
     _unsubscribe();
-    final provider = AssetImage(widget.imagePath);
+    final provider = faseehAssetImageProvider(widget.imagePath);
     final stream = provider.resolve(createLocalImageConfiguration(context));
     _stream = stream;
     _listener = ImageStreamListener(

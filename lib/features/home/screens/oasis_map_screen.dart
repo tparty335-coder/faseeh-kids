@@ -409,6 +409,7 @@ class _OasisMapScreenState extends ConsumerState<OasisMapScreen> {
                     child: Center(
                       child: Semantics(
                         button: true,
+                        excludeSemantics: true,
                         label:
                             'مهمة اليوم، تم إنجاز ${dailyMission.completedCount} من ${dailyMission.steps.length}',
                         child: Material(

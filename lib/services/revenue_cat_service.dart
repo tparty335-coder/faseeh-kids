@@ -41,7 +41,10 @@ class RevenueCatService {
 
   // ─── API Keys (replace with real keys from RevenueCat Dashboard) ───
   static const String _googleApiKey = 'goog_MTENPXXWalTwcwQEYjHjYLYwXpg';
-  static const String _appleApiKey  = 'appl_YOUR_REVENUECAT_KEY_HERE'; // iOS: add from RevenueCat when submitting to App Store
+  static const String _appleApiKey = String.fromEnvironment(
+    'REVENUECAT_IOS_KEY',
+    defaultValue: 'appl_YOUR_REVENUECAT_KEY_HERE',
+  ); // iOS: inject via --dart-define=REVENUECAT_IOS_KEY=appl_xxxx in CI/CD
 
   // ─── Entitlement identifier (defined in RevenueCat dashboard) ───
   static const String premiumEntitlement = 'faseeh_premium';

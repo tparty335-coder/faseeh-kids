@@ -293,6 +293,7 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
                             if (index == 11) {
                               return Semantics(
                                 button: true,
+                                excludeSemantics: true,
                                 label: s.gateBackspaceLabel,
                                 child: ElevatedButton(
                                   onPressed: _onClear,

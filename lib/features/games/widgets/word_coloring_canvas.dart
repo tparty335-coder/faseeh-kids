@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:faseeh_kids/core/services/asset_pack_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 // ─── WordMaskHitTester ───────────────────────────────────────────────────────
@@ -38,7 +39,7 @@ class WordMaskHitTester {
 
     for (int i = 0; i < paths.length; i++) {
       try {
-        final data = await rootBundle.load(paths[i]);
+        final data = await AssetPackService.loadAssetBytes(paths[i]);
         final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
         final frame = await codec.getNextFrame();
         final img = frame.image;
@@ -200,7 +201,7 @@ class _WordColoringCanvasState extends State<WordColoringCanvas> {
     final newImages = List<ui.Image?>.filled(paths.length, null);
     for (int i = 0; i < paths.length; i++) {
       try {
-        final data = await rootBundle.load(paths[i]);
+        final data = await AssetPackService.loadAssetBytes(paths[i]);
         final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
         final frame = await codec.getNextFrame();
         if (gen != _loadGen || !mounted) {

@@ -5,6 +5,7 @@ import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/features/lessons/screens/sequence_widgets/short_vowels_sequence_widget.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 /// محطة أصوات الحرف — تُغذَّى من VowelsSpec (مباشرة للوحدات الجديدة أو عبر المحرك السابق)
 class UniversalSoundsStation extends StatelessWidget {
@@ -159,7 +160,7 @@ class _ManifestSoundsViewState extends State<_ManifestSoundsView> {
                         ),
                         borderRadius: BorderRadius.circular(18),
                       ),
-                      child: Image.asset(
+                      child: FaseehAssetImage(
                         card.slideImagePath!,
                         fit: BoxFit.contain,
                       ),

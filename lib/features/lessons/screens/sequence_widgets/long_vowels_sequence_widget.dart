@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 class LongVowelsSequenceWidget extends StatefulWidget {
   final VoidCallback onNext;
@@ -980,7 +981,7 @@ class _LongVowelsSequenceWidgetState extends State<LongVowelsSequenceWidget> {
                         child: SizedBox(
                           width: 88,
                           height: 72,
-                          child: Image.asset(
+                          child: FaseehAssetImage(
                             ex['imageFile'] as String,
                             fit: BoxFit.cover,
                             errorBuilder: (_, __, ___) => Container(
@@ -1157,7 +1158,7 @@ class _LongVowelsSequenceWidgetState extends State<LongVowelsSequenceWidget> {
                       aspectRatio: 4 / 3,
                       child: Container(
                         color: Colors.grey.shade100,
-                        child: Image.asset(
+                        child: FaseehAssetImage(
                           m['imageFile'] as String,
                           fit: BoxFit.contain,
                           errorBuilder: (_, __, ___) => Container(

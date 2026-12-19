@@ -313,6 +313,7 @@ class _FaseehNavPillButtonState extends State<FaseehNavPillButton> {
 
     final button = Semantics(
       button: true,
+      excludeSemantics: true,
       label: widget.label,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,

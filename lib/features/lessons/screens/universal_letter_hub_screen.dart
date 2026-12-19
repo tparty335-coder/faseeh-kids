@@ -700,6 +700,7 @@ class _UniversalLetterHubScreenState
             onTap: () => _playVariant('sound'),
             child: Semantics(
               button: true,
+              excludeSemantics: true,
               label: 'اسْتَمِعْ لِصَوْتِ $fullTitle',
               child: Stack(
                 clipBehavior: Clip.none,

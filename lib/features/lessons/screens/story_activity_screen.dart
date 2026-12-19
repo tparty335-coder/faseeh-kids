@@ -6,6 +6,7 @@ import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/services/audio_registry.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 class StoryActivityScreen extends ConsumerWidget {
   const StoryActivityScreen({super.key});
@@ -39,7 +40,7 @@ class StoryActivityScreen extends ConsumerWidget {
                 ),
               ],
             ),
-            child: Image.asset(
+            child: FaseehAssetImage(
               'assets/images/lessons/seen/seen_cd_story_1.webp',
               width: 150,
               height: 150,

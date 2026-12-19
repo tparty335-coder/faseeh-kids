@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:faseeh_kids/core/services/child_profiles_service.dart';
 import 'package:faseeh_kids/core/services/sm2_scheduler.dart';
+import 'package:faseeh_kids/core/services/sync_queue_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/core/utils/constants.dart';
 import 'package:faseeh_kids/shared/models/mastery_record.dart';
@@ -91,6 +92,7 @@ class MasteryNotifier extends Notifier<Map<String, MasteryRecord>> {
     final next = Map<String, MasteryRecord>.from(state)..[skillId] = updated;
     state = next;
     _saveToHive(next);
+    SyncQueueService.markDirty('mastery');
     return updated;
   }
 

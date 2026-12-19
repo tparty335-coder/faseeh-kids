@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 class ShortVowelsSequenceWidget extends StatefulWidget {
   final VoidCallback onNext;
@@ -1492,7 +1493,7 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
                                       aspectRatio: 4 / 3,
                                       child: Container(
                                         color: Colors.grey.shade100,
-                                        child: Image.asset(
+                                        child: FaseehAssetImage(
                                           ex['image'] as String,
                                           fit: BoxFit.contain,
                                           errorBuilder: (_, __, ___) => Container(

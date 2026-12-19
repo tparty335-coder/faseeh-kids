@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:faseeh_kids/core/services/asset_pack_service.dart';
 import 'package:faseeh_kids/services/audio_registry.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/services/tts_service.dart';
@@ -224,6 +225,11 @@ class AudioManager {
   Future<bool> _assetExists(String assetPath) async {
     if (_existingAssets.contains(assetPath)) return true;
     if (_missingAssets.contains(assetPath)) return false;
+
+    if (AssetPackService.resolveDeliveredFileSync(assetPath) != null) {
+      _existingAssets.add(assetPath);
+      return true;
+    }
 
     try {
       await rootBundle.load(assetPath);

@@ -102,6 +102,7 @@ class UniversalGameBottomBar extends StatelessWidget {
               // ── إعادة الصوت ─────────────────────────────────────────────
               Semantics(
                 button: true,
+                excludeSemantics: true,
                 label: 'إعادة الصوت',
                 child: Tooltip(
                   message: 'إعادة الصوت',

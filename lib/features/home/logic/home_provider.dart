@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:faseeh_kids/core/services/analytics_service.dart';
 import 'package:faseeh_kids/core/services/child_profiles_service.dart';
+import 'package:faseeh_kids/core/services/sync_queue_service.dart';
 import 'package:faseeh_kids/core/services/mastery_repository.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/core/utils/constants.dart';
@@ -61,19 +62,9 @@ class ProgressNotifier extends Notifier<List<String>> {
       return [arabicLetters.first.letter];
     }
 
-    // Default: all 28 letters unlocked for tester freedom of choice
-    _persistAll(allLetterChars, key);
+    // Default: all 28 letters unlocked for tester freedom of choice without
+    // mutating Hive during build() or overwriting sequential progress.
     return allLetterChars;
-  }
-
-  void _persistAll(List<String> all, String key) {
-    try {
-      if (Hive.isBoxOpen(AppConstants.lessonProgressBox)) {
-        Hive.box(AppConstants.lessonProgressBox).put(key, all);
-      }
-    } catch (e, stack) {
-      AppErrorReporter.reportNonFatal(e, stack, reason: 'unlocked_units_persist_all');
-    }
   }
 
   /// Unlock the next letter after completing a lesson and record real completion + SM-2 review.
@@ -165,6 +156,7 @@ class CompletedLettersNotifier extends Notifier<List<String>> {
       AnalyticsEvent.letterCompleted,
       params: {'count': '${next.length}'},
     );
+    SyncQueueService.markDirty('progress');
   }
 
   void reset() {

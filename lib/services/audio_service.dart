@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:faseeh_kids/core/audio_clip_durations.dart';
+import 'package:faseeh_kids/core/services/asset_pack_service.dart';
 
 /// Audio Channels for isolated playback pools
 enum AudioChannel {
@@ -363,6 +364,14 @@ class AudioService {
     return myClipDone;
   }
 
+  Source _resolveAudioSource(String assetPath, String cleanPath) {
+    final delivered = AssetPackService.resolveDeliveredFileSync(assetPath);
+    if (delivered != null) {
+      return DeviceFileSource(delivered.path);
+    }
+    return AssetSource(cleanPath);
+  }
+
   /// Play an audio asset from the assets folder on a specific channel.
   /// - Foreground channels (`voice` & `sfx`) share ONE serialized bus so they NEVER overlap.
   /// - By default (`interruptCurrent: false`), queues cleanly behind any active clip until
@@ -382,16 +391,17 @@ class AudioService {
     final cleanPath = assetPath.startsWith('assets/')
         ? assetPath.substring(7)
         : assetPath;
+    final source = _resolveAudioSource(assetPath, cleanPath);
     if (channel == AudioChannel.bgm) {
       return _playBgmSource(
-        AssetSource(cleanPath),
+        source,
         volume: volume,
         label: 'asset $assetPath',
       );
     }
     await _scheduleForegroundSource(
       channel,
-      AssetSource(cleanPath),
+      source,
       dedupKey: cleanPath,
       volume: volume,
       label: 'asset $assetPath',
@@ -458,7 +468,7 @@ class AudioService {
 
     final clipDone = await _scheduleForegroundSource(
       channel,
-      AssetSource(cleanPath),
+      _resolveAudioSource(assetPath, cleanPath),
       dedupKey: cleanPath,
       volume: volume,
       label: 'asset $assetPath',

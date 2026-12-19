@@ -48,6 +48,7 @@ class ParentSettingsCard extends ConsumerWidget {
                 return Semantics(
                   button: true,
                   selected: selected,
+                  excludeSemantics: true,
                   label: loc.nativeLabel,
                   child: ChoiceChip(
                     label: Text(loc.nativeLabel),

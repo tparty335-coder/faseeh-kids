@@ -5,6 +5,7 @@ import 'package:faseeh_kids/features/lessons/logic/lesson_provider.dart';
 import 'package:faseeh_kids/services/audio_manager.dart';
 import 'package:faseeh_kids/services/audio_registry.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 class WordsActivityScreen extends ConsumerWidget {
   const WordsActivityScreen({super.key});
@@ -179,7 +180,7 @@ class _WordCard extends StatelessWidget {
               return ClipRRect(
                 borderRadius: BorderRadius.circular(badgeSize * 0.25),
                 child: imageAssetPath != null
-                    ? Image.asset(
+                    ? FaseehAssetImage(
                         imageAssetPath!,
                         width: badgeSize,
                         height: badgeSize,

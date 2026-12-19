@@ -28,6 +28,7 @@ workflows:
       - name: Build signed IPA
         script: |
           flutter build ipa --release \
+            --dart-define=REVENUECAT_IOS_KEY=$REVENUECAT_IOS_KEY \
             --export-options-plist=/Users/builder/export_options.plist
     artifacts:
       - build/ios/ipa/*.ipa

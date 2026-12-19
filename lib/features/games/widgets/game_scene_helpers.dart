@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 /// شارة الجولة والنقاط الموحّدة أعلى مشهد اللعبة — عالية التباين (WCAG AA+)
 /// وتستخدم أيقونات متجهية واضحة بدلاً من الرموز التعبيرية المتكسّرة على Android.
@@ -230,7 +231,7 @@ class TrimmedSceneLayout {
                 top: -trimTop * scaleY,
                 width: imgW * scaleX,
                 height: imgH * scaleY,
-                child: Image.asset(imagePath, fit: BoxFit.fill),
+                child: FaseehAssetImage(imagePath, fit: BoxFit.fill),
               ),
               ...overlays,
             ],

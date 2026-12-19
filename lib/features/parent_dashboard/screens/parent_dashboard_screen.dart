@@ -172,6 +172,7 @@ class ParentDashboardScreen extends ConsumerWidget {
                         // ── Progress Report Card ──
                         Semantics(
                           button: true,
+                          excludeSemantics: true,
                           label: s.progressReport,
                           child: GestureDetector(
                             onTap: () => context.push(AppRouter.progressReport),

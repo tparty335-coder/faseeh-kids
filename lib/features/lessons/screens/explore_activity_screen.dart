@@ -6,6 +6,7 @@ import 'package:confetti/confetti.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/features/lessons/logic/lesson_provider.dart';
 import 'package:faseeh_kids/services/audio_manager.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 class ExploreActivityScreen extends ConsumerStatefulWidget {
   const ExploreActivityScreen({super.key});
@@ -378,7 +379,7 @@ class _ExploreActivityScreenState extends ConsumerState<ExploreActivityScreen> {
                         Positioned.fill(
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(20),
-                            child: Image.asset(
+                            child: FaseehAssetImage(
                               _storyImages[index],
                               fit: BoxFit.cover,
                               errorBuilder: (context, error, stackTrace) => Container(

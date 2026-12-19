@@ -7,6 +7,7 @@ import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/features/lessons/widgets/arabic_letter_tracing_canvas.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 /// محطة كتابة وتتبّع الحرف الموحّدة لجميع الحروف الـ 28 بأسلوب Kiwii / Montessori
 /// - بطاقة بيضاء ناصعة مع حرف مفرّغ بإطار ملون وخطوط متقطعة وأسهم توجيهية ونقطة بداية ذهبية
@@ -801,7 +802,7 @@ class _CroppedWhiteIllustrationState extends State<_CroppedWhiteIllustration> {
 
   void _resolveImage() {
     _unsubscribe();
-    final provider = AssetImage(widget.imagePath);
+    final provider = faseehAssetImageProvider(widget.imagePath);
     final stream = provider.resolve(createLocalImageConfiguration(context));
     _stream = stream;
     _listener = ImageStreamListener(

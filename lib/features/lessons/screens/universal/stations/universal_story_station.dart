@@ -3,6 +3,7 @@ import 'package:confetti/confetti.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 /// ═══════════════════════════════════════════════════════════════════════
 /// محطة قصة الحرف — عامة ومدفوعة بالبيانات (StorySpec)
@@ -591,7 +592,7 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
                                 height: 64,
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(10),
-                                  child: Image.asset(
+                                  child: FaseehAssetImage(
                                     mc.choiceImagePaths[i],
                                     fit: BoxFit.contain,
                                     errorBuilder: (_, __, ___) => Center(
@@ -784,7 +785,7 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
                               return Stack(
                                 fit: StackFit.expand,
                                 children: [
-                                  Image.asset(
+                                  FaseehAssetImage(
                                     sc.imagePath,
                                     fit: BoxFit.fill,
                                     width: double.infinity,

@@ -5,6 +5,7 @@ import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:faseeh_kids/features/lessons/screens/baa/baa_story_station.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 class StorySequenceWidget extends StatefulWidget {
   final VoidCallback onNext;
@@ -250,7 +251,7 @@ class _StorySequenceWidgetState extends State<StorySequenceWidget> {
                           controller: _pageController,
                           physics: const NeverScrollableScrollPhysics(),
                           itemCount: _storyFrames.length,
-                          itemBuilder: (_, i) => Image.asset(
+                          itemBuilder: (_, i) => FaseehAssetImage(
                             _storyFrames[i]['image'] as String,
                             fit: BoxFit.contain,
                             errorBuilder: (_, __, ___) => Container(

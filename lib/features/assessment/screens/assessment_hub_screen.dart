@@ -341,7 +341,12 @@ class _AssessmentHubScreenState extends ConsumerState<AssessmentHubScreen> {
           final selected = _selectedTab == t.$1;
           final color = t.$4;
           return Expanded(
-            child: GestureDetector(
+            child: Semantics(
+              button: true,
+              selected: selected,
+              excludeSemantics: true,
+              label: t.$2,
+              child: GestureDetector(
               onTap: () {
                 HapticFeedback.selectionClick();
                 setState(() => _selectedTab = t.$1);
@@ -393,6 +398,7 @@ class _AssessmentHubScreenState extends ConsumerState<AssessmentHubScreen> {
                   ],
                 ),
               ),
+            ),
             ),
           );
         }).toList(),
@@ -1144,7 +1150,12 @@ class _AssessmentHubScreenState extends ConsumerState<AssessmentHubScreen> {
               ...visibleLetters.map((l) {
                 final spec = AssessmentCurriculumData.letterSpec(l);
                 final selected = _selectedLetterFilter == l;
-                return GestureDetector(
+                return Semantics(
+                  button: true,
+                  selected: selected,
+                  excludeSemantics: true,
+                  label: 'حرف ${spec.displayChar}',
+                  child: GestureDetector(
                   onTap: () {
                     HapticFeedback.selectionClick();
                     setState(() => _selectedLetterFilter = selected ? null : l);
@@ -1188,6 +1199,7 @@ class _AssessmentHubScreenState extends ConsumerState<AssessmentHubScreen> {
                       ),
                     ),
                   ),
+                ),
                 );
               }),
             ],
@@ -1335,7 +1347,12 @@ class _AssessmentHubScreenState extends ConsumerState<AssessmentHubScreen> {
     required Color color,
     required VoidCallback onTap,
   }) {
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      selected: selected,
+      excludeSemantics: true,
+      label: label,
+      child: GestureDetector(
       onTap: () {
         HapticFeedback.selectionClick();
         onTap();
@@ -1383,6 +1400,7 @@ class _AssessmentHubScreenState extends ConsumerState<AssessmentHubScreen> {
           ],
         ),
       ),
+    ),
     );
   }
 }

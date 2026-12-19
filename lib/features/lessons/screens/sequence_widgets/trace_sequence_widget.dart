@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/features/lessons/widgets/arabic_letter_tracing_canvas.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 class TraceSequenceWidget extends StatefulWidget {
   final VoidCallback onNext;
@@ -1015,7 +1016,7 @@ class _TraceSequenceWidgetState extends State<TraceSequenceWidget> {
                                         child: SizedBox(
                                           width: isTablet ? 130.0 : 100.0,
                                           height: isTablet ? 100.0 : 75.0,
-                                          child: Image.asset(
+                                          child: FaseehAssetImage(
                                             imageFile,
                                             fit: BoxFit.cover,
                                             errorBuilder: (_, __, ___) => Container(

@@ -8,6 +8,7 @@ import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/features/lessons/screens/sequence_widgets/long_vowels_sequence_widget.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
 
 /// محطة المدود التفاعلية الحديثة — بتصميم مونتيسوري نظيف وموحّد
 /// - شرح تفاعلي لمفهوم المد وحروفه الثلاثة (ا، و، ي) مع صوت الاستوديو الكامل بلا انقطاع
@@ -1469,7 +1470,7 @@ class _MaddIllustrationState extends State<_MaddIllustration> {
 
   void _resolveImage() {
     _unsubscribe();
-    final provider = AssetImage(widget.imagePath);
+    final provider = faseehAssetImageProvider(widget.imagePath);
     final stream = provider.resolve(createLocalImageConfiguration(context));
     _stream = stream;
     _listener = ImageStreamListener(
@@ -1491,7 +1492,7 @@ class _MaddIllustrationState extends State<_MaddIllustration> {
   Widget build(BuildContext context) {
     final crop = widget.cropRect;
     if (crop == null) {
-      return Image.asset(
+      return FaseehAssetImage(
         widget.imagePath,
         fit: BoxFit.contain,
         errorBuilder: (_, __, ___) => const Center(
