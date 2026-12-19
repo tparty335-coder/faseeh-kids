@@ -7,7 +7,6 @@ const String _audio = 'audio/lessons/laam/final/';
 const String _soundsAudio = 'audio/lessons/laam/sounds/';
 const String _vowelsAudio = 'audio/letters/short_vowels/';
 const String _maddAudio = 'audio/letters/long_vowels/';
-const String _coreAudio = 'audio/letters/core/';
 const String _gamesDir = 'assets/images/games/';
 const String _gamesAudio = 'audio/games/';
 
@@ -144,7 +143,7 @@ const LetterUnitManifest laamManifest = LetterUnitManifest(
 
   tracing: TracingSpec(
     letterChar: 'ل',
-    audioIntroPath: '${_audio}laam_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/laam_name.mp3',
     stepImagePaths: [
       '${_dir}laam_write_step_1.webp',
       'assets/images/lessons/laam/laam_trace_start.webp',
@@ -158,7 +157,7 @@ const LetterUnitManifest laamManifest = LetterUnitManifest(
         displayForm: 'ل',
         exampleWord: 'غَزَال',
         exampleEmoji: '🦌',
-        audioPath: 'audio/lessons/faa/final/faa_trace_isolated.mp3',
+        audioPath: 'audio/letters/core/laam_name.mp3',
         imagePath: 'assets/images/lessons/laam/laam_write_step_1.webp',
       ),
       TracingPositionSpec(
@@ -167,7 +166,7 @@ const LetterUnitManifest laamManifest = LetterUnitManifest(
         displayForm: 'لـ',
         exampleWord: 'لَبَن',
         exampleEmoji: '🥛',
-        audioPath: '${_coreAudio}laam_pos_start.mp3',
+        audioPath: 'audio/letters/core/laam_name.mp3',
         imagePath: '${_dir}laam_trace_start.webp',
       ),
       TracingPositionSpec(
@@ -176,7 +175,7 @@ const LetterUnitManifest laamManifest = LetterUnitManifest(
         displayForm: 'ـلـ',
         exampleWord: 'شُعْلَة',
         exampleEmoji: '🔥',
-        audioPath: '${_coreAudio}laam_pos_middle.mp3',
+        audioPath: 'audio/letters/core/laam_name.mp3',
         imagePath: '${_dir}laam_trace_middle.webp',
       ),
       TracingPositionSpec(
@@ -185,7 +184,7 @@ const LetterUnitManifest laamManifest = LetterUnitManifest(
         displayForm: 'ـل',
         exampleWord: 'فِيل',
         exampleEmoji: '🐘',
-        audioPath: '${_coreAudio}laam_pos_end.mp3',
+        audioPath: 'audio/letters/core/laam_name.mp3',
         imagePath: '${_dir}laam_trace_end.webp',
       ),
     ],
@@ -237,7 +236,6 @@ const LetterUnitManifest laamManifest = LetterUnitManifest(
   ),
 
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingPromptAudio: '${_gamesAudio}fishing/laam/laam_fishing_prompt.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/laam/laam_beehive_prompt.mp3',

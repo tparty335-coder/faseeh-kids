@@ -1,6 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:faseeh_kids/core/services/child_profiles_service.dart';
+import 'package:faseeh_kids/core/services/daily_usage_tracker.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/core/utils/constants.dart';
+import 'package:faseeh_kids/features/assessment/logic/assessment_provider.dart';
 import 'package:faseeh_kids/features/home/logic/home_provider.dart';
 import 'package:faseeh_kids/features/lessons/data/arabic_letters_data.dart';
 import 'package:faseeh_kids/services/audio_manager.dart';
@@ -74,7 +78,9 @@ class ParentSettingsNotifier extends Notifier<ParentSettings> {
         AudioManager.instance.setSoundEnabled(settings.soundEnabled);
         return settings;
       }
-    } catch (_) {}
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'parent_settings_load');
+    }
     return const ParentSettings();
   }
 
@@ -90,7 +96,9 @@ class ParentSettingsNotifier extends Notifier<ParentSettings> {
         box.put('nightMode', settings.nightMode);
         box.put('unlockAllLettersForReview', settings.unlockAllLettersForReview);
       }
-    } catch (_) {}
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'parent_settings_save');
+    }
   }
 }
 
@@ -98,35 +106,35 @@ final parentSettingsProvider = NotifierProvider<ParentSettingsNotifier, ParentSe
   ParentSettingsNotifier.new,
 );
 
-final childProfilesProvider = StateProvider<List<ChildProfile>>((ref) {
-  try {
-    if (Hive.isBoxOpen(AppConstants.childProfileBox)) {
-      final box = Hive.box(AppConstants.childProfileBox);
-      final name = (box.get('child_name', defaultValue: 'بطل فصيح') as String?) ?? 'بطل فصيح';
-      final age = (box.get('child_age', defaultValue: 6) as int?) ?? 6;
-      final avatarIdx = (box.get('avatar_index', defaultValue: 0) as int?) ?? 0;
-      return [
-        ChildProfile(id: '1', name: name, age: age, avatar: 'avatar_${avatarIdx + 1}.webp'),
-      ];
-    }
-  } catch (_) {}
-  return const [
-    ChildProfile(id: '1', name: 'بطل فصيح', age: 6, avatar: 'avatar_1.webp'),
-  ];
+final childProfilesProvider = Provider<List<ChildProfile>>((ref) {
+  final state = ref.watch(childProfilesManagerProvider);
+  return state.profiles
+      .map(
+        (p) => ChildProfile(
+          id: p.id,
+          name: p.name,
+          age: p.age,
+          avatar: p.avatarFile,
+        ),
+      )
+      .toList();
 });
 
 final weeklyStatsProvider = Provider<List<double>>((ref) {
-  final unlocked = ref.watch(unlockedUnitsProvider).length;
-  final base = (unlocked * 5.0).clamp(10.0, 45.0);
-  return [base, base + 5, 15, base, base + 10, 20, 15];
+  final usage = ref.watch(dailyUsageProvider);
+  return usage.weeklyMinutesSatToFri();
 });
 
 final letterMasteryGridProvider = Provider<Map<String, double>>((ref) {
-  final unlocked = ref.watch(unlockedUnitsProvider);
+  final completed = ref.watch(completedLettersProvider).toSet();
+  final diag = ref.watch(assessmentDiagnosticsProvider);
   final map = <String, double>{};
   for (final l in arabicLetters) {
-    if (unlocked.contains(l.letter)) {
-      map[l.letter] = unlocked.last == l.letter ? 0.6 : 1.0;
+    final stat = diag.letterStats[l.letter];
+    if (completed.contains(l.letter)) {
+      map[l.letter] = 1.0;
+    } else if (stat != null && stat.attempts > 0) {
+      map[l.letter] = stat.accuracy.clamp(0.0, 1.0);
     } else {
       map[l.letter] = 0.0;
     }

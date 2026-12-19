@@ -125,8 +125,8 @@ class AssessmentCurriculumData {
       titleAr: 'الْوَحْدَةُ الْأُولَى',
       subtitleAr: 'أ • ب • ت • ث • ج • ح • خ',
       letters: ['أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ'],
-      primaryColor: Color(0xFFE53935),
-      secondaryColor: Color(0xFFF59E0B),
+      primaryColor: Color(0xFF991B1B),
+      secondaryColor: Color(0xFFB45309),
       badgeEmoji: '🦁',
       sentences: [
         UnitSentenceSpec(
@@ -161,8 +161,8 @@ class AssessmentCurriculumData {
       titleAr: 'الْوَحْدَةُ الثَّانِيَةُ',
       subtitleAr: 'د • ذ • ر • ز • س • ش • ص',
       letters: ['د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص'],
-      primaryColor: Color(0xFF0284C7),
-      secondaryColor: Color(0xFF0D9488),
+      primaryColor: Color(0xFF0369A1),
+      secondaryColor: Color(0xFF0F766E),
       badgeEmoji: '🐟',
       sentences: [
         UnitSentenceSpec(
@@ -197,8 +197,8 @@ class AssessmentCurriculumData {
       titleAr: 'الْوَحْدَةُ الثَّالِثَةُ',
       subtitleAr: 'ض • ط • ظ • ع • غ • ف • ق',
       letters: ['ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق'],
-      primaryColor: Color(0xFF7C3AED),
-      secondaryColor: Color(0xFFDB2777),
+      primaryColor: Color(0xFF6D28D9),
+      secondaryColor: Color(0xFFBE185D),
       badgeEmoji: '🐘',
       sentences: [
         UnitSentenceSpec(
@@ -233,8 +233,8 @@ class AssessmentCurriculumData {
       titleAr: 'الْوَحْدَةُ الرَّابِعَةُ',
       subtitleAr: 'ك • ل • م • ن • هـ • و • ي',
       letters: ['ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي'],
-      primaryColor: Color(0xFF16A34A),
-      secondaryColor: Color(0xFFD97706),
+      primaryColor: Color(0xFF15803D),
+      secondaryColor: Color(0xFFB45309),
       badgeEmoji: '🍌',
       sentences: [
         UnitSentenceSpec(

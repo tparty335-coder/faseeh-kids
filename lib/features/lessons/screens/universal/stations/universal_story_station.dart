@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:confetti/confetti.dart';
-import 'package:faseeh_kids/core/theme/app_colors.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 
@@ -34,6 +34,7 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
   final PageController _pageController = PageController();
   int _currentSceneIndex = 0;
   bool _isPlayingAudio = false;
+  int _audioToken = 0;
   bool _interactionCompleted = false;
   int? _selectedChoiceIndex;
   final Set<String> _foundTargets = {};
@@ -64,6 +65,7 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
 
   @override
   void dispose() {
+    _audioToken++;
     _confettiController.dispose();
     _pageController.dispose();
     AudioService.instance.stop();
@@ -72,19 +74,22 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
 
   Future<void> _playSceneAudio(int sceneIndex) async {
     if (!mounted || sceneIndex >= _scenes.length) return;
+    final tk = ++_audioToken;
     setState(() {
       _isPlayingAudio = true;
       _interactionCompleted = false;
     });
     try {
-      await AudioService.instance.stop();
-      await AudioService.instance.playAsset(_scenes[sceneIndex].audioPath);
-      final done = AudioService.instance.onPlayerComplete(AudioChannel.voice);
-      if (done != null) {
-        await done.first.timeout(const Duration(seconds: 60), onTimeout: () {});
-      }
-    } catch (_) {}
-    if (mounted) setState(() => _isPlayingAudio = false);
+      await AudioService.instance.playExclusiveAndWait(
+        _scenes[sceneIndex].audioPath,
+        maxWaitMs: 60000,
+      );
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'story_scene_audio');
+    }
+    if (mounted && tk == _audioToken) {
+      setState(() => _isPlayingAudio = false);
+    }
   }
 
   void _goToScene(int index) {
@@ -106,42 +111,50 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
 
   Future<void> _onTargetTapped(
       StoryTargetItem target, WordFindStoryInteraction wf) async {
+    final tk = ++_audioToken;
     if (target.isCorrect) {
       if (_foundTargets.contains(target.label)) return;
+      final newFound = _foundTargets.length + 1;
+      final correctCount = wf.targets.where((t) => t.isCorrect).length;
+      final allDone = newFound >= correctCount;
       setState(() {
         _foundTargets.add(target.label);
         _wrongFeedbackLabel = null;
+        if (allDone) _interactionCompleted = true;
       });
-      try {
-        await AudioService.instance.stop();
-        if (target.wordAudioPath != null) {
-          await AudioService.instance.playAsset(target.wordAudioPath!);
-          final done = AudioService.instance.onPlayerComplete(AudioChannel.voice);
-          if (done != null) {
-            await done.first.timeout(const Duration(milliseconds: 2000), onTimeout: () {});
-          } else {
-            await Future.delayed(const Duration(milliseconds: 1000));
-          }
-        } else {
-          await AudioService.instance.playAsset(wf.correctAudioPath);
-        }
-      } catch (_) {}
-
-      final correctCount = wf.targets.where((t) => t.isCorrect).length;
-      if (_foundTargets.length >= correctCount) {
-        setState(() => _interactionCompleted = true);
+      if (allDone) {
         _confettiController.play();
-        try {
-          await Future.delayed(const Duration(milliseconds: 400));
-          await AudioService.instance.playAsset(wf.correctAudioPath);
-        } catch (_) {}
       }
+      try {
+        if (allDone) {
+          await AudioService.instance.playSequenceAndWait(
+            [
+              if (target.wordAudioPath != null && target.wordAudioPath!.isNotEmpty)
+                AudioClipSpec(
+                  target.wordAudioPath!,
+                  pauseAfter: const Duration(milliseconds: 220),
+                ),
+              AudioClipSpec(wf.correctAudioPath),
+            ],
+            interruptCurrent: true,
+          );
+        } else {
+          final clip = (target.wordAudioPath != null && target.wordAudioPath!.isNotEmpty)
+              ? target.wordAudioPath!
+              : wf.correctAudioPath;
+          await AudioService.instance.playExclusiveAndWait(clip);
+        }
+      } catch (e, stack) {
+        AppErrorReporter.reportNonFatal(e, stack, reason: 'story_target_correct');
+      }
+      if (!mounted || tk != _audioToken) return;
     } else {
       setState(() => _wrongFeedbackLabel = target.label);
       try {
-        await AudioService.instance.stop();
-        await AudioService.instance.playAsset(wf.wrongAudioPath);
-      } catch (_) {}
+        await AudioService.instance.playExclusive(wf.wrongAudioPath);
+      } catch (e, stack) {
+        AppErrorReporter.reportNonFatal(e, stack, reason: 'story_target_wrong');
+      }
       Future.delayed(const Duration(milliseconds: 1500), () {
         if (mounted && _wrongFeedbackLabel == target.label) {
           setState(() => _wrongFeedbackLabel = null);
@@ -232,31 +245,35 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
 
   Future<void> _onHotspotTapped(HotspotInteraction hotspot) async {
     if (_interactionCompleted) return;
+    ++_audioToken;
     setState(() => _interactionCompleted = true);
     _confettiController.play();
     try {
-      await AudioService.instance.stop();
-      await AudioService.instance.playAsset(hotspot.revealAudioPath);
-    } catch (_) {}
+      await AudioService.instance.playExclusive(hotspot.revealAudioPath);
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'story_hotspot_audio');
+    }
   }
 
   Future<void> _onMultipleChoiceTap(
       MultipleChoiceInteraction mc, int index) async {
     if (index < 0 || index >= mc.correctAnswers.length) return;
+    ++_audioToken;
     final isCorrect = mc.correctAnswers[index];
     setState(() {
       _selectedChoiceIndex = index;
       if (isCorrect) _interactionCompleted = true;
     });
     try {
-      await AudioService.instance.stop();
       if (isCorrect) {
         _confettiController.play();
-        await AudioService.instance.playAsset(mc.correctAudioPath);
+        await AudioService.instance.playExclusive(mc.correctAudioPath);
       } else {
-        await AudioService.instance.playAsset(mc.wrongAudioPath);
+        await AudioService.instance.playExclusive(mc.wrongAudioPath);
       }
-    } catch (_) {}
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'story_mc_audio');
+    }
   }
 
   /// منطقة لمس تفاعلية داخل إطار صورة المشهد (كأرنب الألف المختبئ)
@@ -849,7 +866,7 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
                     Expanded(
                       child: ElevatedButton.icon(
                         onPressed: _previousScene,
-                        icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                        icon: const Icon(Icons.arrow_back_rounded, size: 19),
                         label: FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Text(
@@ -874,30 +891,11 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: ElevatedButton.icon(
+                      child: ElevatedButton(
                         onPressed: _nextScene,
-                        icon: Icon(
-                          isLastScene
-                              ? Icons.check_circle_rounded
-                              : Icons.arrow_back_rounded,
-                          size: 20,
-                        ),
-                        label: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            isLastScene
-                                ? 'إِنْهَاءُ الْقِصَّةِ 🎉'
-                                : 'الْمَشْهَدُ التَّالِي',
-                            style: const TextStyle(
-                              fontFamily: 'NotoNaskhArabic',
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: isLastScene
-                              ? AppColors.oasisGreen
+                              ? const Color(0xFF2E7D32)
                               : widget.accentColor,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -905,6 +903,31 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
                             borderRadius: BorderRadius.circular(18),
                           ),
                           elevation: 5,
+                        ),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                isLastScene
+                                    ? 'إِنْهَاءُ الْقِصَّةِ'
+                                    : 'الْمَشْهَدُ التَّالِي',
+                                style: const TextStyle(
+                                  fontFamily: 'NotoNaskhArabic',
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              Icon(
+                                isLastScene
+                                    ? Icons.check_circle_rounded
+                                    : Icons.arrow_forward_rounded,
+                                size: 20,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

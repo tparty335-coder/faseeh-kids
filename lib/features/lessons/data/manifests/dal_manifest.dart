@@ -105,7 +105,7 @@ const LetterUnitManifest dalManifest = LetterUnitManifest(
   // ── الكتابة ────────────────────────────────────────────────────────────────
   tracing: TracingSpec(
     letterChar: 'د',
-    audioIntroPath: '${_audio}dal_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/daal_name.mp3',
     stepImagePaths: [
       '${_dir}dal_write_step_1.webp',
       '${_dir}dal_write_step_2.webp',
@@ -657,10 +657,10 @@ const LetterUnitManifest dalManifest = LetterUnitManifest(
         wordY: 175,
         wordW: 384,
         wordH: 125,
-        cardCx: 68,
-        cardCyList: [94, 219, 347],
-        cardW: 114,
-        cardH: 92,
+        cardCx: 64,
+        cardCyList: [107, 230, 357],
+        cardW: 108,
+        cardH: 96,
         options: [
           GameZoneChoice(label: 'جِلْد', isCorrect: false),
           GameZoneChoice(label: 'دَالْيَا', isCorrect: true),
@@ -697,10 +697,10 @@ const LetterUnitManifest dalManifest = LetterUnitManifest(
         wordY: 175,
         wordW: 384,
         wordH: 125,
-        cardCx: 68,
-        cardCyList: [94, 219, 347],
-        cardW: 114,
-        cardH: 92,
+        cardCx: 64,
+        cardCyList: [107, 230, 357],
+        cardW: 108,
+        cardH: 96,
         options: [
           GameZoneChoice(label: 'مَسْجِد', isCorrect: false),
           GameZoneChoice(label: 'مِدْفَع', isCorrect: false),
@@ -737,10 +737,10 @@ const LetterUnitManifest dalManifest = LetterUnitManifest(
         wordY: 175,
         wordW: 384,
         wordH: 125,
-        cardCx: 68,
-        cardCyList: [94, 219, 347],
-        cardW: 114,
-        cardH: 92,
+        cardCx: 64,
+        cardCyList: [107, 230, 357],
+        cardW: 108,
+        cardH: 96,
         options: [
           GameZoneChoice(label: 'صُنْدُوق', isCorrect: true),
           GameZoneChoice(label: 'هُدْهُد', isCorrect: false),

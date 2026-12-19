@@ -8,7 +8,6 @@ const String _audio = 'audio/lessons/sheen/final/';
 const String _soundsAudio = 'audio/lessons/sheen/sounds/';
 const String _vowelsAudio = 'audio/letters/short_vowels/';
 const String _maddAudio = 'audio/letters/long_vowels/';
-const String _coreAudio = 'audio/letters/core/';
 const String _gamesDir = 'assets/images/games/';
 const String _gamesAudio = 'audio/games/';
 
@@ -160,7 +159,7 @@ const LetterUnitManifest sheenManifest = LetterUnitManifest(
 
   tracing: TracingSpec(
     letterChar: 'ش',
-    audioIntroPath: 'audio/lessons/faa/final/faa_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/sheen_name.mp3',
     stepImagePaths: [
       '${_dir}sheen_write_step_1.webp',
       'assets/images/lessons/sheen/sheen_trace_start.webp',
@@ -174,7 +173,7 @@ const LetterUnitManifest sheenManifest = LetterUnitManifest(
         displayForm: 'ش',
         exampleWord: 'دُشّ',
         exampleEmoji: '🚿',
-        audioPath: 'audio/lessons/faa/final/faa_trace_isolated.mp3',
+        audioPath: 'audio/letters/core/sheen_name.mp3',
         imagePath: 'assets/images/lessons/sheen/sheen_write_step_1.webp',
       ),
       TracingPositionSpec(
@@ -183,7 +182,7 @@ const LetterUnitManifest sheenManifest = LetterUnitManifest(
         displayForm: 'شـ',
         exampleWord: 'شَمْسِيَّة',
         exampleEmoji: '☂️',
-        audioPath: '${_coreAudio}sheen_pos_start.mp3',
+        audioPath: 'audio/letters/core/sheen_name.mp3',
         imagePath: '${_dir}sheen_trace_start.webp',
       ),
       TracingPositionSpec(
@@ -192,7 +191,7 @@ const LetterUnitManifest sheenManifest = LetterUnitManifest(
         displayForm: 'ـشـ',
         exampleWord: 'مِشْبَك',
         exampleEmoji: '📎',
-        audioPath: '${_coreAudio}sheen_pos_middle.mp3',
+        audioPath: 'audio/letters/core/sheen_name.mp3',
         imagePath: '${_dir}sheen_trace_middle.webp',
       ),
       TracingPositionSpec(
@@ -201,7 +200,7 @@ const LetterUnitManifest sheenManifest = LetterUnitManifest(
         displayForm: 'ـش',
         exampleWord: 'عُشّ',
         exampleEmoji: '🪺',
-        audioPath: '${_coreAudio}sheen_pos_end.mp3',
+        audioPath: 'audio/letters/core/sheen_name.mp3',
         imagePath: '${_dir}sheen_trace_end.webp',
       ),
     ],
@@ -253,7 +252,6 @@ const LetterUnitManifest sheenManifest = LetterUnitManifest(
   ),
 
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingPromptAudio: '${_gamesAudio}fishing/sheen/sheen_fishing_prompt.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/sheen/sheen_beehive_prompt.mp3',

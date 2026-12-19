@@ -51,6 +51,11 @@ key.properties
 # Firebase config - do NOT commit
 google-services.json
 **/google-services.json
+*.jks
+*.keystore
+.env
+*.env
+*.env.*
 
 # Generated image processing output
 baa_indexed_output/
@@ -73,8 +78,8 @@ Faseeh_Kids_Portfolio.zip
 Faseeh_Kids_Portfolio/
 GEMINI.md
 
-# Knowledge graph cache
-graphify-out/cache/
+# Knowledge graph generated output (regenerated locally via `graphify update .`)
+graphify-out/
 
 # Test artifacts
 screen_burn_test.png

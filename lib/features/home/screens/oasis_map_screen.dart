@@ -12,11 +12,14 @@ import 'package:faseeh_kids/core/utils/responsive.dart';
 import 'package:faseeh_kids/features/assessment/data/assessment_curriculum_data.dart';
 import 'package:faseeh_kids/features/assessment/logic/assessment_provider.dart';
 import 'package:faseeh_kids/features/assessment/models/assessment_models.dart';
+import 'package:faseeh_kids/features/daily_mission/logic/daily_mission_provider.dart';
 import 'package:faseeh_kids/features/home/logic/home_provider.dart';
 import 'package:faseeh_kids/features/home/widgets/bottom_nav_bar.dart';
 import 'package:faseeh_kids/features/home/widgets/oasis_node.dart';
 import 'package:faseeh_kids/features/lessons/data/arabic_letters_data.dart';
 import 'package:faseeh_kids/features/lessons/logic/lesson_provider.dart';
+import 'package:faseeh_kids/features/parent_dashboard/logic/parent_provider.dart';
+import 'package:faseeh_kids/features/rewards/logic/rewards_provider.dart';
 import 'package:faseeh_kids/services/audio_manager.dart';
 
 /// عنصر واحد على خريطة الواحات: إما محطة حرف (١..٢٨) أو بوابة اختبار وحدة (بعد كل ٧ حروف)
@@ -91,8 +94,9 @@ class _OasisMapScreenState extends ConsumerState<OasisMapScreen> {
     final double checkpointHeight = isCompact ? 62.0 : (context.isTablet ? 76.0 : 68.0);
 
     final steps = _mapSteps;
-    final double nodeHeightStep = isCompact ? 112.0 : (context.isTablet ? 136.0 : 124.0);
-    final double totalMapHeight = steps.length * nodeHeightStep + 340.0;
+    final double nodeHeightStep = isCompact ? 102.0 : (context.isTablet ? 136.0 : 124.0);
+    final double bottomNodeOffset = isCompact ? 62.0 : 120.0;
+    final double totalMapHeight = steps.length * nodeHeightStep + (isCompact ? 180.0 : 280.0);
     final double mapAmplitude =
         (screenWidth * 0.25).clamp(62.0, context.isTablet ? 165.0 : 120.0);
 
@@ -100,7 +104,7 @@ class _OasisMapScreenState extends ConsumerState<OasisMapScreen> {
       final centerX = width / 2;
       return List.generate(steps.length, (index) {
         final step = steps[index];
-        final y = totalMapHeight - (index * nodeHeightStep + 230.0);
+        final y = totalMapHeight - (index * nodeHeightStep + bottomNodeOffset);
         // بوابات قياس المستوى تتوسط الطريق بوضوح وبروز أنيق
         final x = step.isCheckpoint
             ? centerX
@@ -110,9 +114,12 @@ class _OasisMapScreenState extends ConsumerState<OasisMapScreen> {
     }
 
     final positions = getStepPositions(screenWidth);
-    final progressValue =
-        letters.isEmpty ? 0.0 : (unlockedUnits.length / letters.length).clamp(0.0, 1.0);
+    final progressValue = ref.watch(progressStatsProvider).completionPercentage;
+    final unlockAllLetters = ref.watch(
+      parentSettingsProvider.select((s) => s.unlockAllLettersForReview),
+    );
     final prescription = diagnostics.buildPrescription();
+    final dailyMission = ref.watch(dailyMissionProvider);
 
     return PopScope(
       canPop: false,
@@ -138,8 +145,8 @@ class _OasisMapScreenState extends ConsumerState<OasisMapScreen> {
                     controller: _scrollController,
                     physics: const BouncingScrollPhysics(),
                     padding: EdgeInsets.only(
-                      top: isCompact ? 76 : 90,
-                      bottom: isCompact ? 120 : 140,
+                      top: isCompact ? 124 : 136,
+                      bottom: isCompact ? 84 : 110,
                     ),
                     child: SizedBox(
                       height: totalMapHeight,
@@ -149,7 +156,9 @@ class _OasisMapScreenState extends ConsumerState<OasisMapScreen> {
                           CustomPaint(
                             painter: _OasisPathPainter(
                               positions: positions,
-                              unlockedCount: unlockedUnits.length,
+                              unlockedCount: unlockAllLetters
+                                  ? steps.length
+                                  : unlockedUnits.length,
                             ),
                             size: Size(screenWidth, totalMapHeight),
                           ),
@@ -193,7 +202,12 @@ class _OasisMapScreenState extends ConsumerState<OasisMapScreen> {
 
                                 final letterChar = step.letterChar!;
                                 final letterIndex = step.letterIndex!;
-                                final isUnlocked = unlockedUnits.contains(letterChar);
+                                final unlockAllLetters = ref.watch(
+                                  parentSettingsProvider
+                                      .select((s) => s.unlockAllLettersForReview),
+                                );
+                                final isUnlocked = unlockAllLetters ||
+                                    unlockedUnits.contains(letterChar);
                                 final isCurrent = currentUnit == letterChar;
 
                                 NodeStatus status = NodeStatus.locked;
@@ -285,7 +299,7 @@ class _OasisMapScreenState extends ConsumerState<OasisMapScreen> {
                               ),
                               icon: Icon(
                                 Icons.family_restroom,
-                                color: AppColors.desertSand,
+                                color: const Color(0xFFB45309),
                                 size: isCompact ? 22 : 26,
                               ),
                               tooltip: 'بوابة الآباء',
@@ -330,11 +344,17 @@ class _OasisMapScreenState extends ConsumerState<OasisMapScreen> {
                               ),
                             ),
                             SizedBox(width: isCompact ? 6 : 10),
-                            // زر الوصول السريع لمركز القياس وعيادة التقوية
-                            Material(
+                            // زر الوصول السريع لمركز القياس وعيادة التقوية (WCAG AA+)
+                            Semantics(
+                              button: true,
+                              excludeSemantics: true,
+                              label: prescription.hasDiagnosedWeaknesses
+                                  ? 'عيادة التقوية والإتقان'
+                                  : 'اختبارات الوحدات',
+                              child: Material(
                               color: prescription.hasDiagnosedWeaknesses
-                                  ? const Color(0xFFEA580C)
-                                  : const Color(0xFF0284C7),
+                                  ? const Color(0xFFC2410C)
+                                  : const Color(0xFF0369A1),
                               borderRadius: BorderRadius.circular(14),
                               child: InkWell(
                                 borderRadius: BorderRadius.circular(14),
@@ -374,9 +394,89 @@ class _OasisMapScreenState extends ConsumerState<OasisMapScreen> {
                                 ),
                               ),
                             ),
+                            ),
                           ],
                         ),
                       ).animate().slideY(begin: -0.6, end: 0, duration: 420.ms),
+                    ),
+                  ),
+
+                  // ── شارة «مهمة اليوم» التكيّفية (SM-2) أسفل شريط التقدّم ──
+                  Positioned(
+                    top: isCompact ? 66 : 82,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: Semantics(
+                        button: true,
+                        label:
+                            'مهمة اليوم، تم إنجاز ${dailyMission.completedCount} من ${dailyMission.steps.length}',
+                        child: Material(
+                          color: dailyMission.isAllDone
+                              ? const Color(0xFF15803D)
+                              : const Color(0xFF0F766E),
+                          borderRadius: BorderRadius.circular(24),
+                          elevation: 5,
+                          shadowColor: Colors.black.withValues(alpha: 0.22),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(24),
+                            onTap: () {
+                              HapticFeedback.lightImpact();
+                              context.push(AppRouter.dailyMission);
+                            },
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: isCompact ? 14 : 18,
+                                vertical: isCompact ? 7 : 9,
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    dailyMission.isAllDone
+                                        ? Icons.check_circle_rounded
+                                        : Icons.bolt_rounded,
+                                    color: const Color(0xFFFDE047),
+                                    size: isCompact ? 18 : 20,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    'مَهَمَّةُ الْيَوْمِ  ${dailyMission.completedCount}/${dailyMission.steps.length}',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontFamily: 'NotoNaskhArabic',
+                                      fontWeight: FontWeight.w900,
+                                      fontSize: context.scaledFont(13.5, min: 11.5, max: 15.5),
+                                    ),
+                                  ),
+                                  if (dailyMission.dueCount > 0 && !isCompact) ...[
+                                    const SizedBox(width: 8),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 7,
+                                        vertical: 2,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withValues(alpha: 0.20),
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: Text(
+                                        '${dailyMission.dueCount} للمراجعة',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontFamily: 'NotoNaskhArabic',
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 11,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ).animate().fadeIn(delay: 180.ms, duration: 350.ms),
                     ),
                   ),
 

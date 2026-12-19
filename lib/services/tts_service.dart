@@ -1,7 +1,7 @@
 // ====================================================
 // services/tts_service.dart
 // محرك الصوت الهجين — يُشغّل الأصوات البشرية المستخرجة من الأسطوانة
-// بالأولوية، ويتراجع للـ TTS الآلي فقط كملاذ أخير
+// بالأولوية عبر المنسق الصوتي الموحد AudioService لمنع أي تداخل أو تعارض
 // ====================================================
 //
 // هيكل المجلدات:
@@ -15,8 +15,8 @@
 //   assets/audio/instructions/{letter}_{trace_step_01...|quiz_intro}.mp3
 // ====================================================
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
+import 'package:faseeh_kids/services/audio_service.dart';
 import '../core/constants/audio_manifest.dart';
 import '../core/utils/age_group.dart';
 
@@ -28,7 +28,6 @@ class TtsService {
   /// Static getter for legacy singleton access (AudioManager compatibility)
   static TtsService get instance => _instance;
 
-  final AudioPlayer _audioPlayer = AudioPlayer();
   bool _isInitialized = false;
   AgeGroup _currentAgeGroup = AgeGroup.preschool3to5;
 
@@ -75,15 +74,18 @@ class TtsService {
     return 'assets/audio/letters/core/${id}_name.mp3';
   }
 
-  // ─── تشغيل صوت بشري محلي إذا وُجد، وإلا TTS ───
-  Future<void> speak(String text) async {
+  // ─── تشغيل صوت بشري محلي إذا وُجد عبر AudioService الموحد ───
+  Future<void> speak(
+    String text, {
+    bool interruptCurrent = false,
+  }) async {
     final clean = text.trim();
     if (clean.isEmpty) return;
     if (!_isInitialized) await init(ageGroup: _currentAgeGroup);
 
     final assetPath = _resolveAssetPath(clean);
     if (assetPath != null && AudioManifest.availableAssets.contains(assetPath)) {
-      await _playLocalAsset(assetPath);
+      await _playLocalAsset(assetPath, interruptCurrent: interruptCurrent);
       return;
     }
 
@@ -93,10 +95,13 @@ class TtsService {
 
   // ─── تشغيل صوت محدد بالمسار النسبي (من assets/audio/) ───
   // مثال: playBySubpath('letters/core/baa_name.mp3')
-  Future<void> playBySubpath(String subPath) async {
+  Future<void> playBySubpath(
+    String subPath, {
+    bool interruptCurrent = false,
+  }) async {
     final full = 'assets/audio/$subPath';
     if (AudioManifest.availableAssets.contains(full)) {
-      await _playLocalAsset(full);
+      await _playLocalAsset(full, interruptCurrent: interruptCurrent);
     } else {
       debugPrint('TtsService: Asset not in manifest: $full');
     }
@@ -133,17 +138,16 @@ class TtsService {
     await playBySubpath('stories/$subPath');
   }
 
-  // ─── المشغّل الداخلي المشترك ───
-  Future<void> _playLocalAsset(String fullAssetPath) async {
+  // ─── التمرير الصارم عبر AudioService الموحد لمنع تداخل المشغلات ───
+  Future<void> _playLocalAsset(
+    String fullAssetPath, {
+    bool interruptCurrent = false,
+  }) async {
     try {
-      await _audioPlayer.stop();
-      // AssetSource تأخذ المسار بدون كلمة 'assets/'
-      await _audioPlayer.play(
-        AssetSource(fullAssetPath.replaceFirst('assets/', '')),
-      );
-      await _audioPlayer.onPlayerComplete.first.timeout(
-        const Duration(seconds: 10),
-        onTimeout: () => null,
+      await AudioService.instance.playAssetAndWait(
+        fullAssetPath,
+        channel: AudioChannel.voice,
+        interruptCurrent: interruptCurrent,
       );
     } catch (e) {
       debugPrint('TtsService: playLocalAsset error ($fullAssetPath) — $e');
@@ -157,12 +161,13 @@ class TtsService {
 
   Future<void> stop() async {
     try {
-      await _audioPlayer.stop();
-    } catch (_) {}
+      await AudioService.instance.stop(channel: AudioChannel.voice);
+    } catch (_) {
+      // Best-effort cleanup during stop/dispose.
+    }
   }
 
   Future<void> dispose() async {
     await stop();
-    await _audioPlayer.dispose();
   }
 }

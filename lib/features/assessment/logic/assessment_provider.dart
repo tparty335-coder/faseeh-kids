@@ -1,9 +1,12 @@
 import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:faseeh_kids/core/services/child_profiles_service.dart';
+import 'package:faseeh_kids/core/services/mastery_repository.dart';
 import 'package:faseeh_kids/core/utils/constants.dart';
 import 'package:faseeh_kids/features/assessment/data/assessment_curriculum_data.dart';
 import 'package:faseeh_kids/features/assessment/models/assessment_models.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 /// حالة التشخيص التراكمي للطالب عبر الوحدات الأربع، الحروف الـ ٢٨، والمهارات الـ ٦
 class AssessmentDiagnosticsState {
@@ -154,15 +157,19 @@ class AssessmentDiagnosticsState {
 class AssessmentDiagnosticsNotifier extends Notifier<AssessmentDiagnosticsState> {
   static const String _storageKey = 'assessment_diagnostics_v1';
 
+  String _scopedKey(String profileId) =>
+      ChildProfilesState.scopedKey(_storageKey, profileId);
+
   @override
   AssessmentDiagnosticsState build() {
-    return _loadFromHive();
+    final activeId = ref.watch(activeChildIdProvider);
+    return _loadFromHive(_scopedKey(activeId));
   }
 
-  AssessmentDiagnosticsState _loadFromHive() {
+  AssessmentDiagnosticsState _loadFromHive(String key) {
     try {
       if (Hive.isBoxOpen(AppConstants.masteryRecordBox)) {
-        final raw = Hive.box(AppConstants.masteryRecordBox).get(_storageKey);
+        final raw = Hive.box(AppConstants.masteryRecordBox).get(key);
         if (raw is String && raw.isNotEmpty) {
           final decoded = jsonDecode(raw);
           if (decoded is Map<String, dynamic>) {
@@ -170,17 +177,22 @@ class AssessmentDiagnosticsNotifier extends Notifier<AssessmentDiagnosticsState>
           }
         }
       }
-    } catch (_) {}
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'assessment_storage');
+    }
     return const AssessmentDiagnosticsState();
   }
 
   void _saveToHive(AssessmentDiagnosticsState next) {
     try {
       if (Hive.isBoxOpen(AppConstants.masteryRecordBox)) {
+        final key = _scopedKey(ref.read(activeChildIdProvider));
         Hive.box(AppConstants.masteryRecordBox)
-            .put(_storageKey, jsonEncode(next.toJson()));
+            .put(key, jsonEncode(next.toJson()));
       }
-    } catch (_) {}
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'assessment_storage');
+    }
   }
 
   /// تسجيل نتائج جلسة كاملة (اختبار وحدة / عيادة تقوية / تدريب لا نهائي) وتحديث التشخيص العلمي
@@ -254,6 +266,29 @@ class AssessmentDiagnosticsNotifier extends Notifier<AssessmentDiagnosticsState>
 
     state = nextState;
     _saveToHive(nextState);
+
+    // تحديث جدول التكرار المتباعد SM-2 لكل حرف تم اختباره فعلياً في الجلسة
+    final perLetterCorrect = <String, int>{};
+    final perLetterTotal = <String, int>{};
+    for (final rec in records) {
+      perLetterTotal[rec.letter] = (perLetterTotal[rec.letter] ?? 0) + 1;
+      if (rec.isCorrectFirstTry) {
+        perLetterCorrect[rec.letter] = (perLetterCorrect[rec.letter] ?? 0) + 1;
+      }
+    }
+    final masteryNotifier = ref.read(masteryProvider.notifier);
+    for (final entry in perLetterTotal.entries) {
+      final acc = (perLetterCorrect[entry.key] ?? 0) / entry.value;
+      final quality = acc >= 0.9
+          ? 5
+          : acc >= 0.7
+              ? 4
+              : acc >= 0.4
+                  ? 2
+                  : 1;
+      masteryNotifier.recordAttempt(letter: entry.key, quality: quality);
+    }
+
     return result;
   }
 

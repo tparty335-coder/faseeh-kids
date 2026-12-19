@@ -6,6 +6,7 @@ import 'package:faseeh_kids/features/lessons/data/letter_tracing_words_catalog.d
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/features/lessons/widgets/arabic_letter_tracing_canvas.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 /// محطة كتابة وتتبّع الحرف الموحّدة لجميع الحروف الـ 28 بأسلوب Kiwii / Montessori
 /// - بطاقة بيضاء ناصعة مع حرف مفرّغ بإطار ملون وخطوط متقطعة وأسهم توجيهية ونقطة بداية ذهبية
@@ -94,10 +95,11 @@ class _UnifiedKiwiiWritingStationState extends State<UnifiedKiwiiWritingStation>
     if (path.isEmpty) return;
     final tk = ++_audioToken;
     try {
-      await AudioService.instance.stop();
+      await AudioService.instance.playExclusive(path, channel: AudioChannel.voice);
       if (!mounted || tk != _audioToken) return;
-      await AudioService.instance.playAsset(path, channel: AudioChannel.voice);
-    } catch (_) {}
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'kiwii_writing_audio');
+    }
   }
 
   void _onSelectPosition(int index) {
@@ -685,7 +687,7 @@ class _UnifiedKiwiiWritingStationState extends State<UnifiedKiwiiWritingStation>
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.arrow_forward_ios_rounded, size: 15),
+                      Icon(Icons.arrow_back_ios_rounded, size: 15),
                       SizedBox(width: 5),
                       Text(
                         'السَّابِقُ',
@@ -736,13 +738,13 @@ class _UnifiedKiwiiWritingStationState extends State<UnifiedKiwiiWritingStation>
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.arrow_back_ios_rounded, size: 15),
-                      SizedBox(width: 5),
                       Text(
                         'كَلِمَاتُ الْحَرْفِ',
                         maxLines: 1,
                         style: TextStyle(fontFamily: 'NotoNaskhArabic', fontWeight: FontWeight.bold),
                       ),
+                      SizedBox(width: 5),
+                      Icon(Icons.arrow_forward_ios_rounded, size: 15),
                     ],
                   ),
                 ),

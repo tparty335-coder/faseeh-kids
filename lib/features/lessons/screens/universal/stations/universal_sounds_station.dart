@@ -4,6 +4,7 @@ import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/features/lessons/screens/sequence_widgets/short_vowels_sequence_widget.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 /// محطة أصوات الحرف — تُغذَّى من VowelsSpec (مباشرة للوحدات الجديدة أو عبر المحرك السابق)
 class UniversalSoundsStation extends StatelessWidget {
@@ -85,19 +86,21 @@ class _ManifestSoundsViewState extends State<_ManifestSoundsView> {
     final path = fullRule ? card.fullRuleAudio : card.vowelAudio;
     final tk = ++_token;
     try {
-      await AudioService.instance.stop();
+      await AudioService.instance.playExclusive(path, channel: AudioChannel.voice);
       if (!mounted || tk != _token) return;
-      await AudioService.instance.playAsset(path, channel: AudioChannel.voice);
-    } catch (_) {}
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'universal_sounds_audio');
+    }
   }
 
   Future<void> _playAsset(String path) async {
     final tk = ++_token;
     try {
-      await AudioService.instance.stop();
+      await AudioService.instance.playExclusive(path, channel: AudioChannel.voice);
       if (!mounted || tk != _token) return;
-      await AudioService.instance.playAsset(path, channel: AudioChannel.voice);
-    } catch (_) {}
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'universal_sounds_audio');
+    }
   }
 
   @override
@@ -345,7 +348,7 @@ Widget _buildStationNavBar({
           Flexible(
             child: ElevatedButton.icon(
               onPressed: onPrevious,
-              icon: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+              icon: const Icon(Icons.arrow_back_ios_rounded, size: 16),
               label: const FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
@@ -366,25 +369,31 @@ Widget _buildStationNavBar({
           ),
           const SizedBox(width: 8),
           Flexible(
-            child: ElevatedButton.icon(
+            child: ElevatedButton(
               onPressed: onNext,
-              icon: const Icon(Icons.arrow_back_ios_rounded, size: 16),
-              label: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  nextLabel,
-                  maxLines: 1,
-                  style: const TextStyle(
-                    fontFamily: 'NotoNaskhArabic',
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primaryDay,
+                backgroundColor: const Color(0xFF1565C0),
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(24),
+                ),
+              ),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      nextLabel,
+                      maxLines: 1,
+                      style: const TextStyle(
+                        fontFamily: 'NotoNaskhArabic',
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(width: 5),
+                    const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+                  ],
                 ),
               ),
             ),

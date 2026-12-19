@@ -7,7 +7,6 @@ const String _audio = 'audio/lessons/saad/final/';
 const String _soundsAudio = 'audio/lessons/saad/sounds/';
 const String _vowelsAudio = 'audio/letters/short_vowels/';
 const String _maddAudio = 'audio/letters/long_vowels/';
-const String _coreAudio = 'audio/letters/core/';
 const String _gamesDir = 'assets/images/games/';
 const String _gamesAudio = 'audio/games/';
 
@@ -149,7 +148,7 @@ const LetterUnitManifest saadManifest = LetterUnitManifest(
 
   tracing: TracingSpec(
     letterChar: 'ص',
-    audioIntroPath: 'audio/lessons/faa/final/faa_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/saad_name.mp3',
     stepImagePaths: [
       '${_dir}saad_write_step_1.webp',
       'assets/images/lessons/saad/saad_trace_start.webp',
@@ -163,7 +162,7 @@ const LetterUnitManifest saadManifest = LetterUnitManifest(
         displayForm: 'ص',
         exampleWord: 'صَقْر',
         exampleEmoji: '🦅',
-        audioPath: 'audio/lessons/faa/final/faa_trace_isolated.mp3',
+        audioPath: 'audio/letters/core/saad_name.mp3',
         imagePath: 'assets/images/lessons/saad/saad_write_step_1.webp',
       ),
       TracingPositionSpec(
@@ -172,7 +171,7 @@ const LetterUnitManifest saadManifest = LetterUnitManifest(
         displayForm: 'صـ',
         exampleWord: 'صُنْدُوق',
         exampleEmoji: '📦',
-        audioPath: '${_coreAudio}saad_pos_start.mp3',
+        audioPath: 'audio/letters/core/saad_name.mp3',
         imagePath: '${_dir}saad_trace_start.webp',
       ),
       TracingPositionSpec(
@@ -181,7 +180,7 @@ const LetterUnitManifest saadManifest = LetterUnitManifest(
         displayForm: 'ـصـ',
         exampleWord: 'عَصِير',
         exampleEmoji: '🧃',
-        audioPath: '${_coreAudio}saad_pos_middle.mp3',
+        audioPath: 'audio/letters/core/saad_name.mp3',
         imagePath: '${_dir}saad_trace_middle.webp',
       ),
       TracingPositionSpec(
@@ -190,7 +189,7 @@ const LetterUnitManifest saadManifest = LetterUnitManifest(
         displayForm: 'ـص',
         exampleWord: 'قَفَص',
         exampleEmoji: '🐦',
-        audioPath: '${_coreAudio}saad_pos_end.mp3',
+        audioPath: 'audio/letters/core/saad_name.mp3',
         imagePath: '${_dir}saad_trace_end.webp',
       ),
     ],
@@ -242,7 +241,6 @@ const LetterUnitManifest saadManifest = LetterUnitManifest(
   ),
 
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingPromptAudio: '${_gamesAudio}fishing/saad/saad_fishing_prompt.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/saad/saad_beehive_prompt.mp3',

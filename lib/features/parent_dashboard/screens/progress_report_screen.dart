@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:faseeh_kids/core/l10n/parent_strings.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
 import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
+import 'package:faseeh_kids/features/rewards/logic/rewards_provider.dart';
 import '../logic/parent_provider.dart';
 import '../widgets/progress_chart.dart';
 
@@ -15,23 +17,37 @@ class ProgressReportScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final weeklyStats = ref.watch(weeklyStatsProvider);
     final letterMastery = ref.watch(letterMasteryGridProvider);
+    final streakDays = ref.watch(streakProvider);
+    final s = ref.watch(parentStringsProvider);
+
+    final strongLetters = letterMastery.entries
+        .where((e) => e.value >= 0.85)
+        .map((e) => e.key)
+        .toList();
+    final needsPracticeLetters = letterMastery.entries
+        .where((e) => e.value > 0 && e.value < 0.80)
+        .map((e) => e.key)
+        .toList();
 
     return PopScope(
-      canPop: context.canPop(),
+      canPop: GoRouter.maybeOf(context)?.canPop() ?? false,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
         context.go(AppRouter.parentDashboard);
       },
       child: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: s.isRtl ? TextDirection.rtl : TextDirection.ltr,
         child: Scaffold(
           backgroundColor: AppColors.background,
           body: SafeArea(
             child: Column(
               children: [
-                const FaseehTopNavBar(
-                  titleAr: 'تَقْرِيرُ التَّقَدُّمِ التَّفْصِيلِيُّ',
-                  accentColor: AppColors.primary,
+                FaseehTopNavBar(
+                  titleAr: s.reportTitle,
+                  backLabel: s.back,
+                  homeLabel: s.home,
+                  forceRtl: s.isRtl,
+                  accentColor: const Color(0xFFB45309),
                   onColoredBackground: true,
                   fallbackBackRoute: AppRouter.parentDashboard,
                 ),
@@ -41,17 +57,20 @@ class ProgressReportScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'النشاط الأسبوعي (دقائق)',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              Text(
+                s.weeklyActivity,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
-              ProgressChart(weeklyMinutes: weeklyStats),
+              ProgressChart(
+                weeklyMinutes: weeklyStats,
+                dayLabels: s.weekDaysShort,
+              ),
               
               const SizedBox(height: 32),
-              const Text(
-                'إتقان الحروف',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              Text(
+                s.letterMastery,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
               Card(
@@ -75,25 +94,29 @@ class ProgressReportScreen extends ConsumerWidget {
                       
                       Color bgColor;
                       if (mastery >= 1.0) {
-                        bgColor = Colors.green;
+                        bgColor = const Color(0xFF15803D);
                       } else if (mastery > 0) {
-                        bgColor = Colors.orange;
+                        bgColor = const Color(0xFFB45309);
                       } else {
                         bgColor = Colors.grey.shade300;
                       }
 
-                      return Container(
-                        decoration: BoxDecoration(
-                          color: bgColor,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          letter,
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: mastery > 0 ? Colors.white : Colors.black54,
+                      return Semantics(
+                        excludeSemantics: true,
+                        label: '$letter ${(mastery * 100).round()}%',
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: bgColor,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            letter,
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: mastery > 0 ? Colors.white : const Color(0xFF334155),
+                            ),
                           ),
                         ),
                       );
@@ -103,33 +126,52 @@ class ProgressReportScreen extends ConsumerWidget {
               ),
               
               const SizedBox(height: 32),
-              const Text(
-                'نقاط القوة',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              Text(
+                s.strongPoints,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
-              const ListTile(
-                leading: Icon(Icons.thumb_up, color: Colors.green),
-                title: Text('التعرف السريع على الحروف'),
-                subtitle: Text('أظهر تحسناً كبيراً في التعرف على الحروف (أ، ب، ت)'),
-              ),
-              const ListTile(
-                leading: Icon(Icons.thumb_up, color: Colors.green),
-                title: Text('الاستمرارية'),
-                subtitle: Text('تدرب لمدة ٣ أيام متتالية هذا الأسبوع'),
-              ),
-              
+              if (strongLetters.isEmpty && streakDays == 0)
+                ListTile(
+                  leading: const Icon(Icons.info_outline, color: Colors.blueGrey),
+                  title: Text(s.strongEmpty),
+                )
+              else ...[
+                if (strongLetters.isNotEmpty)
+                  ListTile(
+                    leading: const Icon(Icons.thumb_up, color: Color(0xFF15803D)),
+                    title: Text(s.lettersMastered),
+                    subtitle: Text(
+                      strongLetters.take(10).join(' • '),
+                    ),
+                  ),
+                if (streakDays > 0)
+                  ListTile(
+                    leading: const Icon(Icons.local_fire_department, color: Color(0xFFB45309)),
+                    title: Text(s.streakTitle),
+                    subtitle: Text(s.streakDesc(streakDays)),
+                  ),
+              ],
+
               const SizedBox(height: 16),
-              const Text(
-                'مجالات للتحسين',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              Text(
+                s.needsPractice,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
-              const ListTile(
-                leading: Icon(Icons.trending_up, color: Colors.orange),
-                title: Text('نطق الحروف اللثوية'),
-                subtitle: Text('يحتاج مزيداً من التدريب على حروف (ث، ذ، ظ)'),
-              ),
+              if (needsPracticeLetters.isEmpty)
+                ListTile(
+                  leading: const Icon(Icons.check_circle_outline, color: Color(0xFF0F766E)),
+                  title: Text(s.needsPracticeEmpty),
+                )
+              else
+                ListTile(
+                  leading: const Icon(Icons.trending_up, color: Color(0xFFB45309)),
+                  title: Text(s.needsPractice),
+                  subtitle: Text(
+                    needsPracticeLetters.take(10).join(' • '),
+                  ),
+                ),
             ],
           ),
                   ),

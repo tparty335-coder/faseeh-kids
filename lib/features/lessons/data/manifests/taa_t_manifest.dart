@@ -7,7 +7,6 @@ const String _audio = 'audio/lessons/taa_t/final/';
 const String _soundsAudio = 'audio/lessons/taa_t/sounds/';
 const String _vowelsAudio = 'audio/letters/short_vowels/';
 const String _maddAudio = 'audio/letters/long_vowels/';
-const String _coreAudio = 'audio/letters/core/';
 const String _gamesDir = 'assets/images/games/';
 const String _gamesAudio = 'audio/games/';
 
@@ -149,7 +148,7 @@ const LetterUnitManifest taaTManifest = LetterUnitManifest(
 
   tracing: TracingSpec(
     letterChar: 'ط',
-    audioIntroPath: 'audio/lessons/faa/final/faa_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/taa_t_name.mp3',
     stepImagePaths: [
       '${_dir}taa_t_write_step_1.webp',
       'assets/images/lessons/taa_t/taa_t_trace_start.webp',
@@ -163,7 +162,7 @@ const LetterUnitManifest taaTManifest = LetterUnitManifest(
         displayForm: 'ط',
         exampleWord: 'طَبِيب',
         exampleEmoji: '👨‍⚕️',
-        audioPath: '${_audio}taa_t_trace_isolated.mp3',
+        audioPath: 'audio/letters/core/taa_t_name.mp3',
         imagePath: 'assets/images/lessons/taa_t/taa_t_write_step_1.webp',
       ),
       TracingPositionSpec(
@@ -172,7 +171,7 @@ const LetterUnitManifest taaTManifest = LetterUnitManifest(
         displayForm: 'طـ',
         exampleWord: 'طُيُور',
         exampleEmoji: '🐦',
-        audioPath: '${_coreAudio}taa_t_pos_start.mp3',
+        audioPath: 'audio/letters/core/taa_t_name.mp3',
         imagePath: '${_dir}taa_t_trace_start.webp',
       ),
       TracingPositionSpec(
@@ -181,7 +180,7 @@ const LetterUnitManifest taaTManifest = LetterUnitManifest(
         displayForm: 'ـطـ',
         exampleWord: 'قِطَار',
         exampleEmoji: '🚂',
-        audioPath: '${_coreAudio}taa_t_pos_middle.mp3',
+        audioPath: 'audio/letters/core/taa_t_name.mp3',
         imagePath: '${_dir}taa_t_trace_middle.webp',
       ),
       TracingPositionSpec(
@@ -190,7 +189,7 @@ const LetterUnitManifest taaTManifest = LetterUnitManifest(
         displayForm: 'ـط',
         exampleWord: 'ضَابِط',
         exampleEmoji: '👮',
-        audioPath: '${_coreAudio}taa_t_pos_end.mp3',
+        audioPath: 'audio/letters/core/taa_t_name.mp3',
         imagePath: '${_dir}taa_t_trace_end.webp',
       ),
     ],
@@ -242,7 +241,6 @@ const LetterUnitManifest taaTManifest = LetterUnitManifest(
   ),
 
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingPromptAudio: '${_gamesAudio}fishing/taa_t/taa_t_fishing_prompt.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/taa_t/taa_t_beehive_prompt.mp3',

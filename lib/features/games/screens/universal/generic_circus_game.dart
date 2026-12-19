@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:confetti/confetti.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
+import 'package:faseeh_kids/features/games/widgets/game_scene_helpers.dart';
 import 'package:faseeh_kids/features/games/widgets/universal_game_bottom_bar.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 
@@ -72,34 +74,21 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
     super.dispose();
   }
 
-  Future<void> _say(String path, {int maxMs = 4500}) async {
-    if (!mounted || _gameOver) return;
+  Future<void> _say(
+    String path, {
+    bool interruptCurrent = true,
+    AudioChannel channel = AudioChannel.voice,
+  }) async {
+    if (!mounted || _gameOver || path.isEmpty) return;
     try {
-      await AudioService.instance.stop();
-      if (!mounted || _gameOver) return;
-      await AudioService.instance.playAsset(path, channel: AudioChannel.voice);
-      if (!mounted || _gameOver) return;
-      final done = AudioService.instance.onPlayerComplete(AudioChannel.voice);
-      if (done != null) {
-        final c = Completer<void>();
-        late final Timer timer;
-        StreamSubscription<void>? sub;
-        timer = Timer(Duration(milliseconds: maxMs), () {
-          _timers.remove(timer);
-          if (!c.isCompleted) c.complete();
-        });
-        _timers.add(timer);
-        sub = done.listen((_) {
-          _timers.remove(timer);
-          timer.cancel();
-          if (!c.isCompleted) c.complete();
-        });
-        await c.future;
-        await sub.cancel();
-      } else {
-        await _waitMs(maxMs);
-      }
-    } catch (_) {}
+      await AudioService.instance.playAssetAndWait(
+        path,
+        channel: channel,
+        interruptCurrent: interruptCurrent,
+      );
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'circus_say');
+    }
   }
 
   Future<void> _playInstruction() async {
@@ -107,7 +96,7 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
     ++_token;
     final prompt = _games.circusPromptAudio;
     if (prompt != null && prompt.isNotEmpty) {
-      await _say(prompt, maxMs: 6500);
+      await _say(prompt);
     }
   }
 
@@ -152,7 +141,6 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
     if (_roundDone || _showCorrectAnswer || _rounds.isEmpty) return;
     HapticFeedback.lightImpact();
     final t = ++_token;
-    AudioService.instance.stop();
     final rd = _rounds[_round];
     final zones = _effectiveZones(rd);
     final zone = zones[idx];
@@ -165,13 +153,16 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
       });
       _confetti.play();
       final praise = rd.praiseAudio ?? 'audio/common/encourage_1.mp3';
-      await _say(praise, maxMs: 2500);
-      if (!mounted || t != _token) return;
       final wordAudio = zone.wordAudio ?? rd.audioPath;
-      if (wordAudio.isNotEmpty) {
-        await _say(wordAudio, maxMs: 2800);
-        if (!mounted || t != _token) return;
+      try {
+        await AudioService.instance.playSequenceAndWait([
+          AudioClipSpec(praise),
+          if (wordAudio.isNotEmpty) AudioClipSpec(wordAudio),
+        ]);
+      } catch (e, stack) {
+        AppErrorReporter.reportNonFatal(e, stack, reason: 'circus_correct_seq');
       }
+      if (!mounted || t != _token) return;
       await _waitMs(350);
       if (!mounted || t != _token) return;
       _advance();
@@ -181,7 +172,7 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
         _wrongAttempts++;
       });
       final wrong = _games.circusWrongAudio ?? 'audio/feedback/try_again.mp3';
-      await _say(wrong, maxMs: 2500);
+      await _say(wrong);
       if (!mounted || t != _token) return;
 
       if (_wrongAttempts >= 2) {
@@ -189,7 +180,7 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
         final correctZone = zones.firstWhere((z) => z.isCorrect, orElse: () => zones.first);
         final wordAudio = correctZone.wordAudio ?? rd.audioPath;
         if (wordAudio.isNotEmpty) {
-          await _say(wordAudio, maxMs: 2800);
+          await _say(wordAudio);
           if (!mounted || t != _token) return;
         }
         await _waitMs(450);
@@ -209,8 +200,10 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
       if (_score >= _rounds.length / 2) _confetti.play();
       final fin = _games.praiseFinishAudio ?? 'audio/feedback/correct.mp3';
       try {
-        AudioService.instance.playAsset(fin, channel: AudioChannel.voice);
-      } catch (_) {}
+        AudioService.instance.playExclusive(fin, channel: AudioChannel.voice);
+      } catch (e, stack) {
+        AppErrorReporter.reportNonFatal(e, stack, reason: 'circus_game_over');
+      }
     } else {
       setState(() {
         _round++;
@@ -262,87 +255,86 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
       children: [
         LayoutBuilder(
           builder: (ctx, c) {
-            final sw = c.maxWidth, sh = c.maxHeight;
-            final ia = rd.imgW / rd.imgH, sa = sw / sh;
-            double dW, dH, ox, oy;
-            if (sa < ia) {
-              dW = sw;
-              dH = sw / ia;
-              ox = 0;
-              oy = (sh - dH) / 2;
-            } else {
-              dH = sh;
-              dW = sh * ia;
-              ox = (sw - dW) / 2;
-              oy = 0;
-            }
-            final sx = dW / rd.imgW, sy = dH / rd.imgH;
+            final layout = TrimmedSceneLayout.compute(
+              containerW: c.maxWidth,
+              containerH: c.maxHeight,
+              imgW: rd.imgW,
+              imgH: rd.imgH,
+              sourceTrim: rd.sourceTrim,
+            );
+            final sx = layout.scaleX;
+            final isTablet = c.maxWidth >= 600;
 
             return Stack(
               children: [
-                Positioned.fill(child: Image.asset(rd.imagePath, fit: BoxFit.contain)),
-                ...List.generate(zones.length, (i) {
-                  final z = zones[i];
-                  final cx = ox + z.px * sx;
-                  final cy = oy + z.py * sy;
-                  final r = 72.0 * sx * (rd.imgW / 800.0);
+                layout.buildClippedImage(
+                  imagePath: rd.imagePath,
+                  imgW: rd.imgW,
+                  imgH: rd.imgH,
+                  borderRadius: isTablet ? 14 : 0,
+                  overlays: List.generate(zones.length, (i) {
+                    final z = zones[i];
+                    final cx = layout.x(z.px);
+                    final cy = layout.y(z.py);
+                    final r = 72.0 * sx * (rd.imgW / 800.0);
 
-                  Color fill = Colors.transparent;
-                  Color ring = Colors.transparent;
-                  String? badge;
-                  if (_showCorrectAnswer && z.isCorrect) {
-                    fill = Colors.green.withValues(alpha: 0.34);
-                    ring = Colors.greenAccent;
-                    badge = '✅';
-                  } else if (_tapped == i) {
-                    fill = (z.isCorrect ? Colors.green : Colors.red).withValues(alpha: 0.34);
-                    ring = z.isCorrect ? Colors.greenAccent : Colors.redAccent;
-                    badge = z.isCorrect ? '✅' : '❌';
-                  }
+                    Color fill = Colors.transparent;
+                    Color ring = Colors.transparent;
+                    bool? isBadgeCorrect;
+                    if (_showCorrectAnswer && z.isCorrect) {
+                      fill = Colors.green.withValues(alpha: 0.22);
+                      ring = const Color(0xFF16A34A);
+                      isBadgeCorrect = true;
+                    } else if (_tapped == i) {
+                      fill = (z.isCorrect ? Colors.green : Colors.red).withValues(alpha: 0.24);
+                      ring = z.isCorrect ? const Color(0xFF16A34A) : const Color(0xFFDC2626);
+                      isBadgeCorrect = z.isCorrect;
+                    }
 
-                  return Positioned(
-                    left: cx - r,
-                    top: cy - r,
-                    width: r * 2,
-                    height: r * 2,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => _onTap(i),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 180),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: fill,
-                          border: Border.all(color: ring, width: ring == Colors.transparent ? 0 : 3),
+                    return Positioned(
+                      left: cx - r,
+                      top: cy - r,
+                      width: r * 2,
+                      height: r * 2,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _onTap(i),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: fill,
+                            border: Border.all(
+                              color: ring,
+                              width: ring == Colors.transparent ? 0 : 3.5,
+                            ),
+                          ),
+                          child: isBadgeCorrect != null
+                              ? Align(
+                                  alignment: Alignment.topRight,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(6),
+                                    child: GameResultBadge(
+                                      isCorrect: isBadgeCorrect,
+                                      size: (r * 0.34).clamp(24.0, 34.0),
+                                    ),
+                                  ),
+                                )
+                              : null,
                         ),
-                        child: badge != null
-                            ? Center(child: Text(badge, style: const TextStyle(fontSize: 32)))
-                            : null,
                       ),
-                    ),
-                  );
-                }),
+                    );
+                  }),
+                ),
                 Positioned(
-                  top: 8,
+                  top: gameScoreBadgeTop(layout.offsetY),
                   left: 0,
                   right: 0,
-                  child: Center(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.55),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        '🎪 الجولة ${_round + 1} / ${_rounds.length}  •  ⭐ $_score',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontFamily: 'NotoNaskhArabic',
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ),
+                  child: GameRoundScoreBadge(
+                    gameIcon: Icons.attractions_rounded,
+                    roundIndex: _round,
+                    totalRounds: _rounds.length,
+                    score: _score,
                   ),
                 ),
               ],
@@ -406,9 +398,10 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
                 label: const Text('العب مجدداً', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
               ),
               if (widget.onExit != null)
-                OutlinedButton(
+                OutlinedButton.icon(
                   onPressed: widget.onExit,
-                  child: const Text('قائمة الألعاب', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
+                  icon: const Icon(Icons.grid_view_rounded, size: 18),
+                  label: const Text('قائمة الألعاب', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
                 ),
             ],
           ),

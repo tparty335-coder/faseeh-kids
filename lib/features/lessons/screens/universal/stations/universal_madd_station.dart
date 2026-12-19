@@ -7,6 +7,7 @@ import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/features/lessons/screens/sequence_widgets/long_vowels_sequence_widget.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 /// محطة المدود التفاعلية الحديثة — بتصميم مونتيسوري نظيف وموحّد
 /// - شرح تفاعلي لمفهوم المد وحروفه الثلاثة (ا، و، ي) مع صوت الاستوديو الكامل بلا انقطاع
@@ -60,7 +61,6 @@ class _ManifestMaddViewState extends State<_ManifestMaddView> {
   int _selected = 0; // 0 = شرح المد، 1..N = أمثلة المدود (ألف، واو، ياء)
   int _token = 0;
   String? _playingTag;
-  Timer? _followUpTimer;
   Timer? _indicatorTimer;
   final Set<int> _visitedTabs = {0};
 
@@ -127,7 +127,6 @@ class _ManifestMaddViewState extends State<_ManifestMaddView> {
 
   @override
   void dispose() {
-    _followUpTimer?.cancel();
     _indicatorTimer?.cancel();
     _token++;
     AudioService.instance.stop();
@@ -163,35 +162,44 @@ class _ManifestMaddViewState extends State<_ManifestMaddView> {
   }
 
   Future<void> _play(String path, {String tag = 'clip'}) async {
-    _followUpTimer?.cancel();
     final tk = ++_token;
     final dur = AudioService.instance.getAssetDuration(path);
-    _setPlaying(tag, dur + const Duration(milliseconds: 300));
+    _setPlaying(tag, dur + const Duration(milliseconds: 2500));
     try {
-      await AudioService.instance.stop();
-      if (!mounted || tk != _token) return;
-      await AudioService.instance.playAsset(path, channel: AudioChannel.voice);
-    } catch (_) {}
+      await AudioService.instance.playExclusiveAndWait(
+        path,
+        channel: AudioChannel.voice,
+      );
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'universal_madd_audio');
+    }
+    if (mounted && tk == _token && _playingTag == tag) {
+      _indicatorTimer?.cancel();
+      setState(() => _playingTag = null);
+    }
   }
 
-  /// يشغّل التعريف الصوتي الكامل للمد (12.5ث) ثم يليه تعداد أنواعه الثلاثة (6.5ث) بلا أي تقطيع
+  /// يشغّل التعريف الصوتي الكامل للمد ثم يليه تعداد أنواعه الثلاثة تسلسلياً بلا أي تقطيع أو تداخل
   Future<void> _playIntro() async {
-    _followUpTimer?.cancel();
     final tk = ++_token;
     final defDur = AudioService.instance.getAssetDuration(_maddDefAudio);
     final typesDur = AudioService.instance.getAssetDuration(_maddTypesAudio);
-    _setPlaying('intro', defDur + typesDur + const Duration(milliseconds: 600));
+    _setPlaying('intro', defDur + typesDur + const Duration(milliseconds: 3000));
     try {
-      await AudioService.instance.stop();
-      if (!mounted || tk != _token) return;
-      await AudioService.instance.playAsset(_maddDefAudio, channel: AudioChannel.voice);
-      _followUpTimer = Timer(defDur + const Duration(milliseconds: 300), () async {
-        if (!mounted || tk != _token) return;
-        try {
-          await AudioService.instance.playAsset(_maddTypesAudio, channel: AudioChannel.voice);
-        } catch (_) {}
-      });
-    } catch (_) {}
+      await AudioService.instance.playSequenceAndWait(
+        const [
+          AudioClipSpec(_maddDefAudio),
+          AudioClipSpec(_maddTypesAudio),
+        ],
+        interruptCurrent: true,
+      );
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'universal_madd_audio');
+    }
+    if (mounted && tk == _token && _playingTag == 'intro') {
+      _indicatorTimer?.cancel();
+      setState(() => _playingTag = null);
+    }
   }
 
   void _selectTab(int tabIndex) {
@@ -213,7 +221,7 @@ class _ManifestMaddViewState extends State<_ManifestMaddView> {
     if (_selected < totalTabs - 1) {
       _selectTab(_selected + 1);
     } else {
-      _followUpTimer?.cancel();
+      _token++;
       AudioService.instance.stop();
       widget.onNext();
     }
@@ -223,7 +231,7 @@ class _ManifestMaddViewState extends State<_ManifestMaddView> {
     if (_selected > 0) {
       _selectTab(_selected - 1);
     } else {
-      _followUpTimer?.cancel();
+      _token++;
       AudioService.instance.stop();
       widget.onPrevious();
     }
@@ -1266,7 +1274,7 @@ class _ManifestMaddViewState extends State<_ManifestMaddView> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.arrow_forward_ios_rounded, size: 15),
+                      Icon(Icons.arrow_back_ios_rounded, size: 15),
                       SizedBox(width: 5),
                       Text(
                         'السَّابِقُ',
@@ -1311,13 +1319,13 @@ class _ManifestMaddViewState extends State<_ManifestMaddView> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.arrow_back_ios_rounded, size: 15),
-                      const SizedBox(width: 5),
                       Text(
                         nextLabel,
                         maxLines: 1,
                         style: const TextStyle(fontFamily: 'NotoNaskhArabic', fontWeight: FontWeight.bold),
                       ),
+                      const SizedBox(width: 5),
+                      const Icon(Icons.arrow_forward_ios_rounded, size: 15),
                     ],
                   ),
                 ),

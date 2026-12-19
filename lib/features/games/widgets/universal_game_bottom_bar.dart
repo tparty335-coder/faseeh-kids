@@ -52,15 +52,15 @@ class UniversalGameBottomBar extends StatelessWidget {
           child: Row(
             textDirection: TextDirection.rtl,
             children: [
-              // ── السابق (يمين في RTL) ───────────────────────────────────
+              // ── السابق (يمين في RTL — سهم يشير لليمين → عبر arrow_back_rounded المعكوس تلقائياً) ──
               Flexible(
                 flex: 3,
                 child: _PillActionButton(
                   label: 'السابق',
-                  icon: Icons.arrow_forward_rounded,
+                  icon: Icons.arrow_back_rounded,
                   iconLeading: true,
                   enabled: onPrevious != null,
-                  backgroundColor: const Color(0xFF1E88E5),
+                  backgroundColor: const Color(0xFF1565C0),
                   disabledBackgroundColor: const Color(0xFFECEFF1),
                   disabledForegroundColor: const Color(0xFF546E7A),
                   disabledBorderColor: const Color(0xFFB0BEC5),
@@ -75,7 +75,7 @@ class UniversalGameBottomBar extends StatelessWidget {
               ),
               SizedBox(width: gap),
 
-              // ── قائمة الألعاب (بارز في المنتصف) ──────────────────────────
+              // ── قائمة الألعاب (المكان الوحيد القياسي في منطقة إبهام الطفل) ──
               if (onGamesMenu != null) ...[
                 Flexible(
                   flex: 4,
@@ -85,10 +85,10 @@ class UniversalGameBottomBar extends StatelessWidget {
                     iconLeading: true,
                     enabled: true,
                     gradientColors: const [
+                      Color(0xFF1B5E20),
                       Color(0xFF2E7D32),
-                      Color(0xFF43A047),
                     ],
-                    backgroundColor: const Color(0xFF2E7D32),
+                    backgroundColor: const Color(0xFF1B5E20),
                     compact: compact,
                     onTap: () {
                       HapticFeedback.lightImpact();
@@ -100,26 +100,30 @@ class UniversalGameBottomBar extends StatelessWidget {
               ],
 
               // ── إعادة الصوت ─────────────────────────────────────────────
-              Tooltip(
-                message: 'إعادة الصوت',
-                child: Material(
-                  color: const Color(0xFFFB8C00),
-                  shape: const CircleBorder(),
-                  elevation: 3,
-                  shadowColor: const Color(0xFFFB8C00).withValues(alpha: 0.45),
-                  child: InkWell(
-                    customBorder: const CircleBorder(),
-                    onTap: () {
-                      HapticFeedback.lightImpact();
-                      onReplayAudio();
-                    },
-                    child: const SizedBox(
-                      width: 46,
-                      height: 46,
-                      child: Icon(
-                        Icons.volume_up_rounded,
-                        color: Colors.white,
-                        size: 24,
+              Semantics(
+                button: true,
+                label: 'إعادة الصوت',
+                child: Tooltip(
+                  message: 'إعادة الصوت',
+                  child: Material(
+                    color: const Color(0xFFC2410C),
+                    shape: const CircleBorder(),
+                    elevation: 3,
+                    shadowColor: const Color(0xFFC2410C).withValues(alpha: 0.40),
+                    child: InkWell(
+                      customBorder: const CircleBorder(),
+                      onTap: () {
+                        HapticFeedback.lightImpact();
+                        onReplayAudio();
+                      },
+                      child: const SizedBox(
+                        width: 46,
+                        height: 46,
+                        child: Icon(
+                          Icons.volume_up_rounded,
+                          color: Colors.white,
+                          size: 24,
+                        ),
                       ),
                     ),
                   ),
@@ -127,15 +131,15 @@ class UniversalGameBottomBar extends StatelessWidget {
               ),
               SizedBox(width: gap),
 
-              // ── التالي (يسار في RTL) ─────────────────────────────────────
+              // ── التالي (يسار في RTL — سهم يشير لليسار ← عبر arrow_forward_rounded المعكوس تلقائياً) ──
               Flexible(
                 flex: 3,
                 child: _PillActionButton(
                   label: 'التالي',
-                  icon: Icons.arrow_back_rounded,
+                  icon: Icons.arrow_forward_rounded,
                   iconLeading: false,
                   enabled: true,
-                  backgroundColor: const Color(0xFFE53935),
+                  backgroundColor: const Color(0xFFC62828),
                   compact: compact,
                   onTap: () {
                     HapticFeedback.lightImpact();

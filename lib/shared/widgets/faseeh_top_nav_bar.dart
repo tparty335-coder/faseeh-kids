@@ -18,7 +18,9 @@ class FaseehNavigation {
     HapticFeedback.lightImpact();
     try {
       AudioService.instance.stop();
-    } catch (_) {}
+    } catch (_) {
+      // Best-effort cleanup during stop/dispose.
+    }
 
     final nav = Navigator.of(context);
     if (nav.canPop()) {
@@ -41,7 +43,9 @@ class FaseehNavigation {
     HapticFeedback.lightImpact();
     try {
       AudioService.instance.stop();
-    } catch (_) {}
+    } catch (_) {
+      // Best-effort cleanup during stop/dispose.
+    }
 
     final router = GoRouter.maybeOf(context);
     final nav = Navigator.of(context);
@@ -74,6 +78,7 @@ class FaseehTopNavBar extends StatelessWidget {
   final bool showHomeButton;
   final String backLabel;
   final String homeLabel;
+  final bool forceRtl;
   final VoidCallback? onBack;
   final VoidCallback? onHome;
   final String fallbackBackRoute;
@@ -94,6 +99,7 @@ class FaseehTopNavBar extends StatelessWidget {
     this.showHomeButton = true,
     this.backLabel = 'رُجُوعٌ',
     this.homeLabel = 'الرَّئِيسِيَّةُ',
+    this.forceRtl = true,
     this.onBack,
     this.onHome,
     this.fallbackBackRoute = AppRouter.homeMap,
@@ -104,9 +110,11 @@ class FaseehTopNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenW = MediaQuery.sizeOf(context).width;
+    final textScale = MediaQuery.textScalerOf(context).scale(1.0);
+    final effectiveW = screenW / textScale.clamp(1.0, 2.0);
     final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
-    final isUltraCompact = screenW < 350;
-    final isCompact = screenW < 420;
+    final isUltraCompact = effectiveW < 350;
+    final isCompact = effectiveW < 420;
 
     final resolvedPadding = padding ??
         EdgeInsets.symmetric(
@@ -187,7 +195,7 @@ class FaseehTopNavBar extends StatelessWidget {
         : barRow;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: forceRtl ? TextDirection.rtl : Directionality.of(context),
       child: Container(
         width: double.infinity,
         padding: resolvedPadding,

@@ -98,9 +98,11 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen> {
     final cardW = context.screenWidth / context.gridColumns;
     final avatarSize = (cardW * 0.48).clamp(60.0, 115.0);
 
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(
         body: Container(
           width: double.infinity,
           height: double.infinity,
@@ -156,24 +158,28 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen> {
 
                 const SizedBox(height: 16),
 
-                // ─── Avatar Grid ───
+                // ─── Avatar Grid (balanced centered Wrap — no orphaned card) ───
                 Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 18),
-                    child: GridView.builder(
+                  child: Center(
+                    child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: context.gridColumns,
-                        crossAxisSpacing: 12 * context.screenScale,
-                        mainAxisSpacing: 12 * context.screenScale,
-                        childAspectRatio: context.gridAspectRatio,
-                      ),
-                      itemCount: _avatars.length,
-                      itemBuilder: (context, index) {
-                        final avatar = _avatars[index];
-                        final isSelected = _selectedIndex == index;
+                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        runAlignment: WrapAlignment.center,
+                        spacing: 14 * context.screenScale,
+                        runSpacing: 14 * context.screenScale,
+                        children: List.generate(_avatars.length, (index) {
+                          final avatar = _avatars[index];
+                          final isSelected = _selectedIndex == index;
+                          final cardSize = isTablet
+                              ? ((size.width - 100) / 3).clamp(150.0, 210.0)
+                              : ((size.width - 56) / 2).clamp(130.0, 170.0);
 
-                        return GestureDetector(
+                          return SizedBox(
+                            width: cardSize,
+                            height: cardSize * 1.18,
+                            child: GestureDetector(
                           onTap: () {
                             HapticFeedback.selectionClick();
                             setState(() => _selectedIndex = index);
@@ -305,8 +311,10 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen> {
                         )
                         .animate(delay: Duration(milliseconds: index * 50))
                         .fadeIn(duration: 300.ms)
-                        .scale(begin: const Offset(0.8, 0.8));
-                      },
+                        .scale(begin: const Offset(0.8, 0.8)),
+                          );
+                        }),
+                      ),
                     ),
                   ),
                 ),
@@ -324,12 +332,12 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen> {
                         height: (58 * context.screenScale).clamp(50.0, 72.0),
                         decoration: BoxDecoration(
                           gradient: const LinearGradient(
-                            colors: [Color(0xFFFFD54F), Color(0xFFFF8F00)],
+                            colors: [Color(0xFF92400E), Color(0xFFB45309)],
                           ),
                           borderRadius: BorderRadius.circular(22),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFFFF8F00).withValues(alpha: 0.5),
+                              color: const Color(0xFF92400E).withValues(alpha: 0.40),
                               blurRadius: 16,
                               offset: const Offset(0, 6),
                             ),
@@ -359,6 +367,7 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen> {
             ),
           ),
         ),
+      ),
       ),
     );
   }

@@ -93,7 +93,7 @@ const LetterUnitManifest zaayManifest = LetterUnitManifest(
   // ── الكتابة ────────────────────────────────────────────────────────────────
   tracing: TracingSpec(
     letterChar: 'ز',
-    audioIntroPath: 'audio/lessons/raa/final/raa_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/zaay_name.mp3',
     stepImagePaths: [
       '${_dir}zaay_write_step_1.webp',
       '${_dir}zaay_write_step_2.webp',
@@ -365,7 +365,6 @@ const LetterUnitManifest zaayManifest = LetterUnitManifest(
 
   // ── الألعاب ──
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/5_khalea2.mp3',
     beehiveWrongAudio: 'audio/feedback/try_again.mp3',

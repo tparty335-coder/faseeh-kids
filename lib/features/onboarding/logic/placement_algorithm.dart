@@ -47,11 +47,9 @@ class PlacementAlgorithm {
 
   /// Map normalized score to starting unit
   static String _determineUnit(double normalized, AgeGroup ageGroup) {
-    // For preschool, always start from the beginning regardless of score
+    // لفئة ما قبل المدرسة (3–5 سنوات) دائماً تبدأ الرحلة من حرف الألف
     if (ageGroup == AgeGroup.preschool3to5) {
-      if (normalized < 0.3) return 'unit_01_alif';
-      if (normalized < 0.6) return 'unit_02_baa_taa';
-      return 'unit_03_thaa_jeem';
+      return 'unit_01_alif';
     }
 
     // For older kids, allow skipping ahead

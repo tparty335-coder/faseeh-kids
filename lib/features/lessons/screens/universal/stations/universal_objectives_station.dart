@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 /// ═══════════════════════════════════════════════════════════════════════
 /// محطة أهداف الوحدة — عامة ومدفوعة بالبيانات (ObjectivesSpec)
@@ -51,8 +52,11 @@ class _UniversalObjectivesStationState
     WidgetsBinding.instance.addPostFrameCallback((_) => _playAudio());
   }
 
+  int _audioToken = 0;
+
   @override
   void dispose() {
+    _audioToken++;
     _bobController.dispose();
     AudioService.instance.stop();
     super.dispose();
@@ -60,20 +64,22 @@ class _UniversalObjectivesStationState
 
   Future<void> _playAudio() async {
     if (!mounted) return;
+    final tk = ++_audioToken;
     setState(() => _isPlaying = true);
     try {
-      await AudioService.instance.stop();
-      await AudioService.instance.playAsset(
-        'audio/sfx/celebration.mp3',
-        channel: AudioChannel.sfx,
+      await AudioService.instance.playSequenceAndWait(
+        [
+          const AudioClipSpec('audio/sfx/celebration.mp3', channel: AudioChannel.sfx),
+          AudioClipSpec(widget.spec.audioPath),
+        ],
+        interruptCurrent: true,
       );
-      await AudioService.instance.playAsset(widget.spec.audioPath);
-      final done = AudioService.instance.onPlayerComplete(AudioChannel.voice);
-      if (done != null) {
-        await done.first.timeout(const Duration(seconds: 10), onTimeout: () {});
-      }
-    } catch (_) {}
-    if (mounted) setState(() => _isPlaying = false);
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'universal_objectives_audio');
+    }
+    if (mounted && tk == _audioToken) {
+      setState(() => _isPlaying = false);
+    }
   }
 
   @override
@@ -200,7 +206,7 @@ class _UniversalObjectivesStationState
                       AudioService.instance.stop();
                       Navigator.of(context).maybePop();
                     },
-                    icon: const Icon(Icons.arrow_forward_ios_rounded, size: 18),
+                    icon: const Icon(Icons.arrow_back_ios_rounded, size: 17),
                     label: const FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
@@ -214,7 +220,7 @@ class _UniversalObjectivesStationState
                       ),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryDay,
+                      backgroundColor: const Color(0xFF1565C0),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
                       shape: RoundedRectangleBorder(
@@ -226,29 +232,35 @@ class _UniversalObjectivesStationState
                 ),
                 const SizedBox(width: 8),
                 Flexible(
-                  child: ElevatedButton.icon(
+                  child: ElevatedButton(
                     onPressed: widget.onNext,
-                    icon: const Icon(Icons.arrow_back_ios_rounded, size: 18),
-                    label: const FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        'ابْدَأِ الدَّرْسَ (قِصَّةُ الْحَرْفِ)',
-                        maxLines: 1,
-                        style: TextStyle(
-                          fontFamily: 'NotoNaskhArabic',
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.oasisGreen,
+                      backgroundColor: const Color(0xFF2E7D32),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(18),
                       ),
                       elevation: 6,
+                    ),
+                    child: const FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'ابْدَأِ الدَّرْسَ (قِصَّةُ الْحَرْفِ)',
+                            maxLines: 1,
+                            style: TextStyle(
+                              fontFamily: 'NotoNaskhArabic',
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(width: 6),
+                          Icon(Icons.arrow_forward_ios_rounded, size: 17),
+                        ],
+                      ),
                     ),
                   ).animate(delay: 400.ms).shimmer(duration: 2.seconds),
                 ),

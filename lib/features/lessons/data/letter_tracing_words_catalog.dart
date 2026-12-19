@@ -295,7 +295,7 @@ class LetterTracingWordsCatalog {
         TracingWordIllustration(
           word: 'إِبْرَةٌ',
           imagePath: 'assets/images/games/words/baa_words_round_4.webp',
-          audioPath: 'audio/stories/alif_word_ibra.mp3',
+          audioPath: 'audio/lessons/baa/words/p2_ibra.mp3',
           cropRect: cropRectForImage('assets/images/games/words/baa_words_round_4.webp'),
         ),
       ];
@@ -304,19 +304,19 @@ class LetterTracingWordsCatalog {
         TracingWordIllustration(
           word: 'بَقَرَةٌ',
           imagePath: 'assets/images/games/words/baa_words_round_1.webp',
-          audioPath: 'audio/games/fishing/ba52.mp3',
+          audioPath: 'audio/lessons/baa/words/p1_baqara.mp3',
           cropRect: cropRectForImage('assets/images/games/words/baa_words_round_1.webp'),
         ),
         TracingWordIllustration(
           word: 'بَابٌ',
           imagePath: 'assets/images/games/words/baa_words_round_2.webp',
-          audioPath: 'audio/letters/long_vowels/baa_madd_alif.mp3',
+          audioPath: 'audio/lessons/baa/words/p1_bab.mp3',
           cropRect: cropRectForImage('assets/images/games/words/baa_words_round_2.webp'),
         ),
         TracingWordIllustration(
           word: 'بِطِّيخٌ',
           imagePath: 'assets/images/games/words/baa_words_round_3.webp',
-          audioPath: 'audio/lessons/baa/sounds/word_betteekh.mp3',
+          audioPath: 'audio/lessons/baa/words/p1_betteekh.mp3',
           cropRect: cropRectForImage('assets/images/games/words/baa_words_round_3.webp'),
         ),
         TracingWordIllustration(
@@ -352,17 +352,9 @@ class LetterTracingWordsCatalog {
       words = _alifWords();
     }
 
-    // 2. صوت مقدمة الكتابة
-    final String introAudio;
-    if (tracingSpec != null && tracingSpec.audioIntroPath.isNotEmpty) {
-      introAudio = tracingSpec.audioIntroPath;
-    } else if (manifest != null && manifest.tracing.audioIntroPath.isNotEmpty) {
-      introAudio = manifest.tracing.audioIntroPath;
-    } else if (letter == 'ب') {
-      introAudio = 'audio/lessons/baa/writing/baa_write_w8.mp3';
-    } else {
-      introAudio = 'audio/instructions/alif_trace_step_01.mp3';
-    }
+    // 2. صوت مقدمة الكتابة والمواضع — نستخدم دائماً ملف اسم الحرف الأصيل الفريد (100% مطابق للحرف بلا أي تداخل بين الحروف)
+    final String cleanLetterNameAudio = 'audio/letters/core/${coreKey}_name.mp3';
+    final String introAudio = cleanLetterNameAudio;
 
     // 3. المواضع الـ 4 الموحّدة (منفصل، أول الكلمة، وسط الكلمة، آخر الكلمة)
     final specPositions = tracingSpec?.positions ?? manifest?.tracing.positions;
@@ -392,27 +384,21 @@ class LetterTracingWordsCatalog {
         position: 'isolated',
         shortLabel: 'مُنْفَصِلٌ',
         displayForm: forms[0],
-        audioPath: (isoSpec != null && isoSpec.audioPath.isNotEmpty)
-            ? isoSpec.audioPath
-            : 'audio/letters/core/${coreKey}_name.mp3',
+        audioPath: cleanLetterNameAudio,
         exampleWord: isoSpec?.exampleWord ?? defaultWord0,
       ),
       TracingPositionItem(
         position: 'start',
         shortLabel: 'أَوَّلُ الْكَلِمَةِ',
         displayForm: forms[1],
-        audioPath: (startSpec != null && startSpec.audioPath.isNotEmpty)
-            ? startSpec.audioPath
-            : 'audio/letters/core/${coreKey}_pos_start.mp3',
+        audioPath: cleanLetterNameAudio,
         exampleWord: startSpec?.exampleWord ?? defaultWord1,
       ),
       TracingPositionItem(
         position: 'middle',
         shortLabel: 'وَسَطُ الْكَلِمَةِ',
         displayForm: forms[2],
-        audioPath: (midSpec != null && midSpec.audioPath.isNotEmpty)
-            ? midSpec.audioPath
-            : 'audio/letters/core/${coreKey}_pos_middle.mp3',
+        audioPath: cleanLetterNameAudio,
         exampleWord: midSpec?.exampleWord ?? defaultWord2,
         primaryVariantLabel: 'مُتَّصِلٌ بِمَا قَبْلَهُ',
         altPosition: 'mid_disconnected',
@@ -424,9 +410,7 @@ class LetterTracingWordsCatalog {
         position: 'end',
         shortLabel: 'آخِرُ الْكَلِمَةِ',
         displayForm: forms[3],
-        audioPath: (endSpec != null && endSpec.audioPath.isNotEmpty)
-            ? endSpec.audioPath
-            : 'audio/letters/core/${coreKey}_pos_end.mp3',
+        audioPath: cleanLetterNameAudio,
         exampleWord: endConnWord,
         primaryVariantLabel: 'مُتَّصِلٌ',
         altPosition: 'end_disconnected',

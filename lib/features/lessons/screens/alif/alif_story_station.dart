@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:confetti/confetti.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 /// ═══════════════════════════════════════════════════════════════════
 /// محطة قصة حرف الألف — نسخة مرآة من BaaStoryStation بمشاهد الأسطوانة الأصلية
@@ -182,7 +183,9 @@ class _AlifStoryStationState extends State<AlifStoryStation> {
     await AudioService.instance.stop();
     try {
       await AudioService.instance.playAsset('audio/stories/alif_correct.mp3');
-    } catch (_) {}
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'alif_story_audio');
+    }
   }
 
   @override

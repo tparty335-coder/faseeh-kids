@@ -4,6 +4,7 @@ import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:faseeh_kids/features/lessons/screens/baa/baa_story_station.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 class StorySequenceWidget extends StatefulWidget {
   final VoidCallback onNext;
@@ -177,7 +178,9 @@ class _StorySequenceWidgetState extends State<StorySequenceWidget> {
     await AudioService.instance.stop();
     try {
       await AudioService.instance.playAsset('audio/stories/alif_correct.mp3');
-    } catch (_) {}
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'story_sequence_audio');
+    }
   }
 
   @override

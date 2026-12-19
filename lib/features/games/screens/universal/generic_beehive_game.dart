@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:confetti/confetti.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
+import 'package:faseeh_kids/features/games/widgets/game_scene_helpers.dart';
 import 'package:faseeh_kids/features/games/widgets/universal_game_bottom_bar.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 
@@ -72,49 +74,41 @@ class _GenericBeehiveGameState extends State<GenericBeehiveGame> {
     super.dispose();
   }
 
-  Future<void> _say(String path, {int maxMs = 4500}) async {
-    if (!mounted || _gameOver) return;
+  Future<void> _say(
+    String path, {
+    bool interruptCurrent = true,
+    AudioChannel channel = AudioChannel.voice,
+  }) async {
+    if (!mounted || _gameOver || path.isEmpty) return;
     try {
-      await AudioService.instance.stop();
-      if (!mounted || _gameOver) return;
-      await AudioService.instance.playAsset(path, channel: AudioChannel.voice);
-      if (!mounted || _gameOver) return;
-      final done = AudioService.instance.onPlayerComplete(AudioChannel.voice);
-      if (done != null) {
-        final c = Completer<void>();
-        late final Timer timer;
-        StreamSubscription<void>? sub;
-        timer = Timer(Duration(milliseconds: maxMs), () {
-          _timers.remove(timer);
-          if (!c.isCompleted) c.complete();
-        });
-        _timers.add(timer);
-        sub = done.listen((_) {
-          _timers.remove(timer);
-          timer.cancel();
-          if (!c.isCompleted) c.complete();
-        });
-        await c.future;
-        await sub.cancel();
-      } else {
-        await _waitMs(maxMs);
-      }
-    } catch (_) {}
+      await AudioService.instance.playAssetAndWait(
+        path,
+        channel: channel,
+        interruptCurrent: interruptCurrent,
+      );
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'beehive_say');
+    }
   }
 
   Future<void> _playInstruction() async {
     if (!mounted || _gameOver || _rounds.isEmpty) return;
-    final t = ++_token;
+    ++_token;
     final prompt = _games.beehivePromptAudio ?? 'audio/games/beehive/5_khalea2.mp3';
-    await _say(prompt, maxMs: 7500);
-    if (!mounted || _gameOver || t != _token) return;
-    await _say(_rounds[_round].audioPath, maxMs: 2800);
+    try {
+      await AudioService.instance.playSequenceAndWait([
+        AudioClipSpec(prompt),
+        AudioClipSpec(_rounds[_round].audioPath),
+      ]);
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'beehive_instruction');
+    }
   }
 
   Future<void> _playCurrentWordOnly() async {
     if (!mounted || _gameOver || _rounds.isEmpty) return;
     ++_token;
-    await _say(_rounds[_round].audioPath, maxMs: 2800);
+    await _say(_rounds[_round].audioPath);
   }
 
   int _detectCorrectCellIndex(String word, String letter) {
@@ -151,7 +145,6 @@ class _GenericBeehiveGameState extends State<GenericBeehiveGame> {
     if (_roundDone || _showCorrectAnswer || _rounds.isEmpty) return;
     HapticFeedback.lightImpact();
     final t = ++_token;
-    AudioService.instance.stop();
     final rd = _rounds[_round];
     final cells = _effectiveCells(rd);
     final cell = cells[idx];
@@ -164,9 +157,14 @@ class _GenericBeehiveGameState extends State<GenericBeehiveGame> {
       });
       _confetti.play();
       final praise = rd.praiseAudio ?? 'audio/common/encourage_1.mp3';
-      await _say(praise, maxMs: 2500);
-      if (!mounted || t != _token) return;
-      await _say(rd.audioPath, maxMs: 2800);
+      try {
+        await AudioService.instance.playSequenceAndWait([
+          AudioClipSpec(praise),
+          AudioClipSpec(rd.audioPath),
+        ]);
+      } catch (e, stack) {
+        AppErrorReporter.reportNonFatal(e, stack, reason: 'beehive_correct_seq');
+      }
       if (!mounted || t != _token) return;
       await _waitMs(350);
       if (!mounted || t != _token) return;
@@ -177,14 +175,19 @@ class _GenericBeehiveGameState extends State<GenericBeehiveGame> {
         _wrongAttempts++;
       });
       final wrong = _games.beehiveWrongAudio ?? 'audio/feedback/try_again.mp3';
-      await _say(wrong, maxMs: 2500);
+      await _say(wrong);
       if (!mounted || t != _token) return;
 
       if (_wrongAttempts >= 2) {
         setState(() => _showCorrectAnswer = true);
-        await _say('audio/feedback/smart.mp3', maxMs: 2500);
-        if (!mounted || t != _token) return;
-        await _say(rd.audioPath, maxMs: 2800);
+        try {
+          await AudioService.instance.playSequenceAndWait([
+            const AudioClipSpec('audio/feedback/smart.mp3'),
+            AudioClipSpec(rd.audioPath),
+          ]);
+        } catch (e, stack) {
+          AppErrorReporter.reportNonFatal(e, stack, reason: 'beehive_reveal_seq');
+        }
         if (!mounted || t != _token) return;
         await _waitMs(450);
         if (!mounted || t != _token) return;
@@ -203,8 +206,10 @@ class _GenericBeehiveGameState extends State<GenericBeehiveGame> {
       if (_score >= _rounds.length / 2) _confetti.play();
       final fin = _games.praiseFinishAudio ?? 'audio/feedback/correct.mp3';
       try {
-        AudioService.instance.playAsset(fin, channel: AudioChannel.voice);
-      } catch (_) {}
+        AudioService.instance.playExclusive(fin, channel: AudioChannel.voice);
+      } catch (e, stack) {
+        AppErrorReporter.reportNonFatal(e, stack, reason: 'beehive_game_over');
+      }
     } else {
       setState(() {
         _round++;
@@ -256,99 +261,97 @@ class _GenericBeehiveGameState extends State<GenericBeehiveGame> {
       children: [
         LayoutBuilder(
           builder: (ctx, c) {
-            final sw = c.maxWidth, sh = c.maxHeight;
-            final ia = rd.imgW / rd.imgH, sa = sw / sh;
-            double dW, dH, ox, oy;
-            if (sa < ia) {
-              dW = sw;
-              dH = sw / ia;
-              ox = 0;
-              oy = (sh - dH) / 2;
-            } else {
-              dH = sh;
-              dW = sh * ia;
-              ox = (sw - dW) / 2;
-              oy = 0;
-            }
-            final sx = dW / rd.imgW, sy = dH / rd.imgH;
+            final layout = TrimmedSceneLayout.compute(
+              containerW: c.maxWidth,
+              containerH: c.maxHeight,
+              imgW: rd.imgW,
+              imgH: rd.imgH,
+              sourceTrim: rd.sourceTrim,
+            );
+            final sx = layout.scaleX, sy = layout.scaleY;
             final ref = rd.imgW / 800.0;
+            final isTablet = c.maxWidth >= 600;
 
             return Stack(
               children: [
-                Positioned.fill(child: Image.asset(rd.imagePath, fit: BoxFit.contain)),
-                Positioned(
-                  left: ox + rd.speakerPx * sx - 32 * sx * ref,
-                  top: oy + rd.speakerPy * sy - 32 * sy * ref,
-                  width: 64 * sx * ref,
-                  height: 64 * sy * ref,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: _playCurrentWordOnly,
-                    child: const SizedBox.expand(),
-                  ),
-                ),
-                ...List.generate(cells.length, (i) {
-                  final cell = cells[i];
-                  final r = 42.0 * sx * ref;
-                  final cx = ox + cell.px * sx;
-                  final cy = oy + cell.py * sy;
-
-                  Color fill = Colors.transparent;
-                  Color ring = Colors.transparent;
-                  String? badge;
-                  if (_showCorrectAnswer && cell.isCorrect) {
-                    fill = Colors.green.withValues(alpha: 0.32);
-                    ring = Colors.greenAccent;
-                    badge = '✅';
-                  } else if (_tapped == i) {
-                    fill = (cell.isCorrect ? Colors.green : Colors.red).withValues(alpha: 0.34);
-                    ring = cell.isCorrect ? Colors.greenAccent : Colors.redAccent;
-                    badge = cell.isCorrect ? '✅' : '❌';
-                  }
-
-                  return Positioned(
-                    left: cx - r,
-                    top: cy - r,
-                    width: r * 2,
-                    height: r * 2,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => _onCellTap(i),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 180),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: fill,
-                          border: Border.all(color: ring, width: ring == Colors.transparent ? 0 : 3),
-                        ),
-                        child: badge != null
-                            ? Center(child: Text(badge, style: const TextStyle(fontSize: 28)))
-                            : null,
+                layout.buildClippedImage(
+                  imagePath: rd.imagePath,
+                  imgW: rd.imgW,
+                  imgH: rd.imgH,
+                  borderRadius: isTablet ? 14 : 0,
+                  overlays: [
+                    Positioned(
+                      left: layout.x(rd.speakerPx) - 32 * sx * ref,
+                      top: layout.y(rd.speakerPy) - 32 * sy * ref,
+                      width: 64 * sx * ref,
+                      height: 64 * sy * ref,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: _playCurrentWordOnly,
+                        child: const SizedBox.expand(),
                       ),
                     ),
-                  );
-                }),
+                    ...List.generate(cells.length, (i) {
+                      final cell = cells[i];
+                      final r = 42.0 * sx * ref;
+                      final cx = layout.x(cell.px);
+                      final cy = layout.y(cell.py);
+
+                      Color fill = Colors.transparent;
+                      Color ring = Colors.transparent;
+                      bool? isBadgeCorrect;
+                      if (_showCorrectAnswer && cell.isCorrect) {
+                        fill = Colors.green.withValues(alpha: 0.22);
+                        ring = const Color(0xFF16A34A);
+                        isBadgeCorrect = true;
+                      } else if (_tapped == i) {
+                        fill = (cell.isCorrect ? Colors.green : Colors.red).withValues(alpha: 0.24);
+                        ring = cell.isCorrect ? const Color(0xFF16A34A) : const Color(0xFFDC2626);
+                        isBadgeCorrect = cell.isCorrect;
+                      }
+
+                      return Positioned(
+                        left: cx - r,
+                        top: cy - r,
+                        width: r * 2,
+                        height: r * 2,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () => _onCellTap(i),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 180),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: fill,
+                              border: Border.all(
+                                color: ring,
+                                width: ring == Colors.transparent ? 0 : 3.5,
+                              ),
+                            ),
+                            child: isBadgeCorrect != null
+                                ? Align(
+                                    alignment: Alignment.topRight,
+                                    child: GameResultBadge(
+                                      isCorrect: isBadgeCorrect,
+                                      size: (r * 0.52).clamp(20.0, 28.0),
+                                    ),
+                                  )
+                                : null,
+                          ),
+                        ),
+                      );
+                    }),
+                  ],
+                ),
                 Positioned(
-                  top: 8,
+                  top: gameScoreBadgeTop(layout.offsetY),
                   left: 0,
                   right: 0,
-                  child: Center(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.55),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        '🍯 الجولة ${_round + 1} / ${_rounds.length}  •  ⭐ $_score',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontFamily: 'NotoNaskhArabic',
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ),
+                  child: GameRoundScoreBadge(
+                    gameIcon: Icons.hexagon_rounded,
+                    roundIndex: _round,
+                    totalRounds: _rounds.length,
+                    score: _score,
                   ),
                 ),
               ],
@@ -412,9 +415,10 @@ class _GenericBeehiveGameState extends State<GenericBeehiveGame> {
                 label: const Text('العب مجدداً', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
               ),
               if (widget.onExit != null)
-                OutlinedButton(
+                OutlinedButton.icon(
                   onPressed: widget.onExit,
-                  child: const Text('قائمة الألعاب', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
+                  icon: const Icon(Icons.grid_view_rounded, size: 18),
+                  label: const Text('قائمة الألعاب', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
                 ),
             ],
           ),

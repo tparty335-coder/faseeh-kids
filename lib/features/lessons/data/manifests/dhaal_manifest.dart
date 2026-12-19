@@ -16,7 +16,7 @@ const String _gamesAudio = 'audio/games/';
 const LetterUnitManifest dhaalManifest = LetterUnitManifest(
   letter: 'ذ',
   unitTitle: 'الْوَحْدَةُ التَّاسِعَةُ | حَرْفُ الذَّالِ (ذ)',
-  topBarColor: Color(0xFFE65100), // عنبري ذهبي داكن
+  topBarColor: Color(0xFFC2410C), // عنبري ذهبي داكن (WCAG AA 5.18:1)
   highlightColor: Color(0xFFFFB74D), // عنبري فاتح
   mascotEmoji: '🐺', // ذئب
   unitIndex: 9,
@@ -105,7 +105,7 @@ const LetterUnitManifest dhaalManifest = LetterUnitManifest(
   // ── الكتابة ────────────────────────────────────────────────────────────────
   tracing: TracingSpec(
     letterChar: 'ذ',
-    audioIntroPath: '${_audio}dhaal_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/dhaal_name.mp3',
     stepImagePaths: [
       '${_dir}dhaal_write_step_1.webp',
       '${_dir}dhaal_write_step_2.webp',
@@ -377,7 +377,6 @@ const LetterUnitManifest dhaalManifest = LetterUnitManifest(
 
   // ── الألعاب ────────────────────────────────────────────────────────────────
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/5_khalea2.mp3',
     beehiveWrongAudio: 'audio/feedback/try_again.mp3',

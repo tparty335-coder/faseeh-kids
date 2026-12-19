@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:confetti/confetti.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
+import 'package:faseeh_kids/features/games/widgets/game_scene_helpers.dart';
 import 'package:faseeh_kids/features/games/widgets/universal_game_bottom_bar.dart';
 import 'package:faseeh_kids/features/games/widgets/word_coloring_canvas.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
@@ -123,49 +125,40 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
     }
   }
 
-  Future<void> _say(String path, {int maxMs = 4500, AudioChannel channel = AudioChannel.voice}) async {
-    if (!mounted || _gameOver) return;
+  Future<void> _say(
+    String path, {
+    bool interruptCurrent = true,
+    AudioChannel channel = AudioChannel.voice,
+  }) async {
+    if (!mounted || _gameOver || path.isEmpty) return;
     try {
-      await AudioService.instance.stop();
-      if (!mounted || _gameOver) return;
-      await AudioService.instance.playAsset(path, channel: channel);
-      if (!mounted || _gameOver) return;
-      final done = AudioService.instance.onPlayerComplete(channel);
-      if (done != null) {
-        final c = Completer<void>();
-        late final Timer timer;
-        StreamSubscription<void>? sub;
-        timer = Timer(Duration(milliseconds: maxMs), () {
-          _timers.remove(timer);
-          if (!c.isCompleted) c.complete();
-        });
-        _timers.add(timer);
-        sub = done.listen((_) {
-          _timers.remove(timer);
-          timer.cancel();
-          if (!c.isCompleted) c.complete();
-        });
-        await c.future;
-        unawaited(sub.cancel());
-      } else {
-        await _waitMs(maxMs);
-      }
-    } catch (_) {}
+      await AudioService.instance.playAssetAndWait(
+        path,
+        channel: channel,
+        interruptCurrent: interruptCurrent,
+      );
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'coloring_say');
+    }
   }
 
   Future<void> _playRoundIntro({bool isFirstRound = false}) async {
     if (!mounted || _gameOver || _rounds.isEmpty) return;
-    final tk = ++_token;
+    ++_token;
     if (!_isWordSelected) {
-      if (isFirstRound && _games.coloringIntroAudio != null) {
-        await _say(_games.coloringIntroAudio!, maxMs: 2500);
-        if (!_alive(tk) || _isWordSelected) return;
-      }
+      final intro = isFirstRound ? _games.coloringIntroAudio : null;
       final step1 = _games.coloringStep1Audio ?? 'audio/instructions/alif_paint_explain.mp3';
-      await _say(step1, maxMs: 4500);
+      try {
+        await AudioService.instance.playSequenceAndWait([
+          if (intro != null && intro.isNotEmpty) AudioClipSpec(intro),
+          AudioClipSpec(step1),
+        ]);
+      } catch (e, stack) {
+        AppErrorReporter.reportNonFatal(e, stack, reason: 'coloring_intro');
+      }
     } else {
       final step2 = _games.coloringStep2Audio ?? 'audio/games/coloring/2_qu3.mp3';
-      await _say(step2, maxMs: 6000);
+      await _say(step2);
     }
   }
 
@@ -193,9 +186,6 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
     HapticFeedback.lightImpact();
 
     final tk = ++_token;
-    try {
-      AudioService.instance.stop();
-    } catch (_) {}
     final rd = _rounds[_round];
     final opts = _effectiveOptions(rd);
     final opt = opts[idx];
@@ -213,10 +203,15 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
           _isProcessing = false;
         });
         _confetti.play();
-        await _say(rd.revealAudioPath, maxMs: 3800);
-        if (!_alive(tk)) return;
         final step2 = _games.coloringStep2Audio ?? 'audio/games/coloring/2_qu3.mp3';
-        await _say(step2, maxMs: 5500);
+        try {
+          await AudioService.instance.playSequenceAndWait([
+            AudioClipSpec(rd.revealAudioPath),
+            AudioClipSpec(step2),
+          ]);
+        } catch (e, stack) {
+          AppErrorReporter.reportNonFatal(e, stack, reason: 'coloring_correct_seq');
+        }
         return;
       }
 
@@ -224,7 +219,7 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
       final wrongIdxs = [for (int i = 0; i < opts.length; i++) if (!opts[i].isCorrect) i];
       if (wrongIdxs.isNotEmpty && wrongIdxs.every(_wrongPressed.contains)) {
         final revealWrong = rd.wrongRevealAudioPath ?? rd.revealAudioPath;
-        await _say(revealWrong, maxMs: 6500);
+        await _say(revealWrong);
         if (!_alive(tk)) return;
         setState(() {
           _selectedOption = opts.indexWhere((o) => o.isCorrect);
@@ -232,14 +227,18 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
           _isProcessing = false;
         });
         final step2 = _games.coloringStep2Audio ?? 'audio/games/coloring/2_qu3.mp3';
-        await _say(step2, maxMs: 5500);
+        await _say(step2, interruptCurrent: false);
       } else {
         // السماح للطفل بمحاولة بطاقة أخرى فوراً دون تجميد الواجهة طوال مدة الصوت
         if (mounted && tk == _token) {
           setState(() => _isProcessing = false);
         }
         final wrong = _games.coloringWrongAudio ?? 'audio/games/coloring/5_al23.mp3';
-        await _say(wrong, maxMs: 2200);
+        try {
+          await AudioService.instance.playExclusiveAndWait(wrong);
+        } catch (e, stack) {
+          AppErrorReporter.reportNonFatal(e, stack, reason: 'coloring_wrong_audio');
+        }
         if (!_alive(tk)) return;
         setState(() {
           if (_selectedOption == idx) _selectedOption = null;
@@ -261,8 +260,14 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
 
     if (!_sliceColors.every((c) => c != null)) {
       try {
-        AudioService.instance.playAsset('audio/sfx/tap.mp3', channel: AudioChannel.sfx);
-      } catch (_) {}
+        AudioService.instance.playAsset(
+          'audio/sfx/tap.mp3',
+          channel: AudioChannel.sfx,
+          skipIfBusy: true,
+        );
+      } catch (e, stack) {
+        AppErrorReporter.reportNonFatal(e, stack, reason: 'coloring_tap_sfx');
+      }
       return;
     }
 
@@ -272,13 +277,24 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
     final rd = _rounds[_round];
     final wordAudio = rd.wordAudioPath ?? rd.introAudioPath;
     final praise = _games.praiseFinishAudio ?? 'audio/feedback/correct.mp3';
-    await _say('audio/sfx/tap.mp3', maxMs: 450, channel: AudioChannel.sfx);
+    try {
+      await AudioService.instance.playSequenceAndWait(
+        [
+          const AudioClipSpec(
+            'audio/sfx/tap.mp3',
+            channel: AudioChannel.sfx,
+            pauseAfter: Duration(milliseconds: 80),
+          ),
+          AudioClipSpec(praise),
+          if (wordAudio.isNotEmpty) AudioClipSpec(wordAudio),
+        ],
+        interruptCurrent: true,
+      );
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'coloring_finish_seq');
+    }
     if (!_alive(tk)) return;
-    await _say(praise, maxMs: 2500);
-    if (!_alive(tk)) return;
-    await _say(wordAudio, maxMs: 2800);
-    if (!_alive(tk)) return;
-    await _waitMs(400);
+    await _waitMs(250);
     if (!_alive(tk)) return;
     _advance();
   }
@@ -300,8 +316,10 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
       _confetti.play();
       final fin = _games.praiseFinishAudio ?? 'audio/feedback/correct.mp3';
       try {
-        AudioService.instance.playAsset(fin, channel: AudioChannel.voice);
-      } catch (_) {}
+        AudioService.instance.playExclusive(fin, channel: AudioChannel.voice);
+      } catch (e, stack) {
+        AppErrorReporter.reportNonFatal(e, stack, reason: 'coloring_game_over');
+      }
     } else {
       setState(() {
         _round++;
@@ -367,7 +385,7 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
               children: [
                 Positioned.fill(child: Image.asset(rd.bgImagePath, fit: BoxFit.contain)),
 
-                // بطاقات الخطوة 1 (مناطق ضغط شفافة تماماً تحافظ على الخط الأصلي)
+                // بطاقات الخطوة 1 (نصوص متجهية موحدة التباين والوضوح تماماً على خلفية بيضاء نقية)
                 ...List.generate(opts.length, (i) {
                   final opt = opts[i];
                   final cw = rd.cardW * sx, ch = rd.cardH * sy;
@@ -384,8 +402,34 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: () => _onOptionTap(i),
-                      child: isSel
-                          ? Stack(
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          Center(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: (8 * sx).clamp(4.0, 12.0),
+                                vertical: (6 * sy).clamp(3.0, 10.0),
+                              ),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  opt.label,
+                                  textDirection: TextDirection.rtl,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontFamily: 'NotoNaskhArabic',
+                                    fontSize: (ch * 0.38).clamp(18.0, 42.0),
+                                    fontWeight: FontWeight.w900,
+                                    height: 1.25,
+                                    color: const Color(0xFF1B2A4A),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          if (isSel)
+                            Stack(
                               children: [
                                 Container(
                                   decoration: BoxDecoration(
@@ -410,14 +454,15 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
                                 ),
                               ],
                             ).animate().shake(duration: isWrong ? 380.ms : 0.ms)
-                          : (isWrongDimmed
-                              ? Container(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(14),
-                                    color: Colors.black.withValues(alpha: 0.14),
-                                  ),
-                                )
-                              : const SizedBox.expand()),
+                          else if (isWrongDimmed)
+                            Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(14),
+                                color: Colors.black.withValues(alpha: 0.14),
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
                   );
                 }),
@@ -480,26 +525,14 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
                   }(),
 
                 Positioned(
-                  top: 8,
+                  top: gameScoreBadgeTop(oy),
                   left: 0,
                   right: 0,
-                  child: Center(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.55),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        '🎨 الجولة ${_round + 1} / ${_rounds.length}  •  ⭐ $_score',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontFamily: 'NotoNaskhArabic',
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ),
+                  child: GameRoundScoreBadge(
+                    gameIcon: Icons.palette_rounded,
+                    roundIndex: _round,
+                    totalRounds: _rounds.length,
+                    score: _score,
                   ),
                 ),
               ],
@@ -651,9 +684,10 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
                 label: const Text('العب مجدداً', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
               ),
               if (widget.onExit != null)
-                OutlinedButton(
+                OutlinedButton.icon(
                   onPressed: widget.onExit,
-                  child: const Text('قائمة الألعاب', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
+                  icon: const Icon(Icons.grid_view_rounded, size: 18),
+                  label: const Text('قائمة الألعاب', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
                 ),
             ],
           ),

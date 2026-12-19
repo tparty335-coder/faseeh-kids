@@ -38,7 +38,7 @@ const LetterUnitManifest khaManifest = LetterUnitManifest(
   // ── القصة (6 مشاهد + النشيد) ──────────────────────────────────────────────
   story: StorySpec(
     scenes: [
-      StoryScene(imagePath: '${_dir}kha_cd_story_1.webp', audioPath: 'audio/lessons/dal/final/dal_story_2.mp3'),
+      StoryScene(imagePath: '${_dir}kha_cd_story_1.webp', audioPath: '${_audio}kha_letter.mp3'),
       StoryScene(imagePath: '${_dir}kha_cd_story_2.webp', audioPath: '${_audio}kha_story_2.mp3'),
       StoryScene(imagePath: '${_dir}kha_cd_story_3.webp', audioPath: '${_audio}kha_story_3.mp3'),
       StoryScene(imagePath: '${_dir}kha_cd_story_4.webp', audioPath: '${_audio}kha_story_4.mp3'),
@@ -74,7 +74,7 @@ const LetterUnitManifest khaManifest = LetterUnitManifest(
   // ── الكتابة ────────────────────────────────────────────────────────────────
   tracing: TracingSpec(
     letterChar: 'خ',
-    audioIntroPath: '${_audio}kha_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/khaa_name.mp3',
     stepImagePaths: [
       '${_dir}kha_write_step_1.webp',
       '${_dir}kha_write_step_2.webp',
@@ -546,10 +546,10 @@ const LetterUnitManifest khaManifest = LetterUnitManifest(
         wordY: 175,
         wordW: 384,
         wordH: 125,
-        cardCx: 68,
-        cardCyList: [94, 219, 347],
-        cardW: 114,
-        cardH: 92,
+        cardCx: 64,
+        cardCyList: [107, 230, 357],
+        cardW: 108,
+        cardH: 96,
         options: [
           GameZoneChoice(label: 'خَسّ', isCorrect: false),
           GameZoneChoice(label: 'مَطْبَخ', isCorrect: false),
@@ -574,10 +574,10 @@ const LetterUnitManifest khaManifest = LetterUnitManifest(
         wordY: 175,
         wordW: 384,
         wordH: 125,
-        cardCx: 68,
-        cardCyList: [94, 219, 347],
-        cardW: 114,
-        cardH: 92,
+        cardCx: 64,
+        cardCyList: [107, 230, 357],
+        cardW: 108,
+        cardH: 96,
         options: [
           GameZoneChoice(label: 'صَرَخَ', isCorrect: false),
           GameZoneChoice(label: 'نَخِيل', isCorrect: true),
@@ -602,10 +602,10 @@ const LetterUnitManifest khaManifest = LetterUnitManifest(
         wordY: 175,
         wordW: 384,
         wordH: 125,
-        cardCx: 68,
-        cardCyList: [94, 219, 347],
-        cardW: 114,
-        cardH: 92,
+        cardCx: 64,
+        cardCyList: [107, 230, 357],
+        cardW: 108,
+        cardH: 96,
         options: [
           GameZoneChoice(label: 'خُوفُو', isCorrect: true),
           GameZoneChoice(label: 'خَشَب', isCorrect: false),

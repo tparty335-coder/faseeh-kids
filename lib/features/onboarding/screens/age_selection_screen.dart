@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
+import 'package:faseeh_kids/core/services/analytics_service.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/utils/age_group.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
@@ -25,6 +27,10 @@ class _AgeSelectionScreenState extends State<AgeSelectionScreen> {
 
   void _proceed() {
     if (_selected == null) return;
+    AnalyticsService.log(
+      AnalyticsEvent.onboardingAge,
+      params: {'group': _selected!.name},
+    );
     context.go(AppRouter.avatarSelection, extra: _selected);
   }
 
@@ -96,7 +102,7 @@ class _AgeSelectionScreenState extends State<AgeSelectionScreen> {
                                 context: context,
                                 group: AgeGroup.preschool3to5,
                                 emoji: '🧒',
-                                color: const Color(0xFFFF9800),
+                                color: AppSemanticColors.orangeDeep,
                                 delay: 0,
                                 compact: isCompact,
                               ),
@@ -105,7 +111,7 @@ class _AgeSelectionScreenState extends State<AgeSelectionScreen> {
                                 context: context,
                                 group: AgeGroup.emerging6to8,
                                 emoji: '👦',
-                                color: const Color(0xFF2196F3),
+                                color: AppSemanticColors.blueDeep,
                                 delay: 100,
                                 compact: isCompact,
                               ),
@@ -114,7 +120,7 @@ class _AgeSelectionScreenState extends State<AgeSelectionScreen> {
                                 context: context,
                                 group: AgeGroup.independent9to10,
                                 emoji: '🧑',
-                                color: const Color(0xFF4CAF50),
+                                color: AppSemanticColors.greenDeep,
                                 delay: 200,
                                 compact: isCompact,
                               ),
@@ -135,7 +141,7 @@ class _AgeSelectionScreenState extends State<AgeSelectionScreen> {
                     child: ElevatedButton(
                       onPressed: _selected != null ? _proceed : null,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primaryDay,
+                        backgroundColor: AppSemanticColors.amberDeep,
                         foregroundColor: Colors.white,
                         disabledBackgroundColor: AppColors.disabledDay,
                         shape: RoundedRectangleBorder(
@@ -173,7 +179,12 @@ class _AgeSelectionScreenState extends State<AgeSelectionScreen> {
     final isSelected = _selected == group;
     final boxSize = compact ? 48.0 : 58.0;
 
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      excludeSemantics: true,
+      label: '${group.labelAr}، ${group.ageRange} سنوات',
+      child: GestureDetector(
       onTap: () => _selectAgeGroup(group),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
@@ -253,6 +264,7 @@ class _AgeSelectionScreenState extends State<AgeSelectionScreen> {
           ),
         ),
       ).animate(delay: Duration(milliseconds: delay)).fadeIn(duration: 400.ms).slideX(begin: 0.08, end: 0),
+    ),
     );
   }
 }

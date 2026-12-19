@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 // ─── WordMaskHitTester ───────────────────────────────────────────────────────
 // يفكّ تشفير قنوات alpha لصور الشرائح مرة واحدة عند تحميل الجولة لتحديد الشريحة
@@ -56,7 +57,9 @@ class WordMaskHitTester {
         } finally {
           img.dispose();
         }
-      } catch (_) {}
+      } catch (_) {
+      // Best-effort image disposal.
+    }
       if (gen != _loadGen) return;
     }
 
@@ -206,7 +209,9 @@ class _WordColoringCanvasState extends State<WordColoringCanvas> {
           return;
         }
         newImages[i] = frame.image;
-      } catch (_) {}
+      } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'coloring_canvas');
+    }
     }
     if (mounted && gen == _loadGen) {
       final old = _images;

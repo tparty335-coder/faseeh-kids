@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:confetti/confetti.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
+import 'package:faseeh_kids/features/games/widgets/game_scene_helpers.dart';
 import 'package:faseeh_kids/features/games/widgets/universal_game_bottom_bar.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 
@@ -75,50 +77,34 @@ class _GenericWordFishingGameState extends State<GenericWordFishingGame> {
   Future<void> _say(
     String path, {
     AudioChannel channel = AudioChannel.voice,
-    int maxMs = 4500,
+    bool interruptCurrent = true,
   }) async {
-    if (!mounted || _gameOver) return;
+    if (!mounted || _gameOver || path.isEmpty) return;
     try {
-      await AudioService.instance.stop();
-      if (!mounted || _gameOver) return;
-      await AudioService.instance.playAsset(path, channel: channel);
-      if (!mounted || _gameOver) return;
-      final done = AudioService.instance.onPlayerComplete(channel);
-      if (done != null) {
-        final c = Completer<void>();
-        late final Timer timer;
-        StreamSubscription<void>? sub;
-        timer = Timer(Duration(milliseconds: maxMs), () {
-          _timers.remove(timer);
-          if (!c.isCompleted) c.complete();
-        });
-        _timers.add(timer);
-        sub = done.listen((_) {
-          _timers.remove(timer);
-          timer.cancel();
-          if (!c.isCompleted) c.complete();
-        });
-        await c.future;
-        await sub.cancel();
-      } else {
-        await _waitMs(maxMs);
-      }
-    } catch (_) {}
+      await AudioService.instance.playAssetAndWait(
+        path,
+        channel: channel,
+        interruptCurrent: interruptCurrent,
+      );
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'fishing_say');
+    }
   }
 
   Future<void> _startRound({bool isFirstRound = false}) async {
     if (!mounted || _gameOver) return;
-    final t = ++_token;
-    if (isFirstRound) {
-      final intro = _games.fishingIntroAudio;
-      if (intro != null && intro.isNotEmpty) {
-        await _say(intro, maxMs: 2800);
-        if (!mounted || _gameOver || t != _token) return;
-      }
-    }
+    ++_token;
+    final intro = isFirstRound ? _games.fishingIntroAudio : null;
     final prompt = _games.fishingPromptAudio;
-    if (prompt != null && prompt.isNotEmpty) {
-      await _say(prompt, maxMs: 4800);
+    final clips = <AudioClipSpec>[
+      if (intro != null && intro.isNotEmpty) AudioClipSpec(intro),
+      if (prompt != null && prompt.isNotEmpty) AudioClipSpec(prompt),
+    ];
+    if (clips.isEmpty) return;
+    try {
+      await AudioService.instance.playSequenceAndWait(clips);
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'fishing_start_round');
     }
   }
 
@@ -168,9 +154,6 @@ class _GenericWordFishingGameState extends State<GenericWordFishingGame> {
     HapticFeedback.lightImpact();
 
     final t = ++_token;
-    try {
-      AudioService.instance.stop();
-    } catch (_) {}
     final rd = _rounds[_round];
     final zones = _effectiveZones(rd);
     final zone = zones[idx];
@@ -183,18 +166,23 @@ class _GenericWordFishingGameState extends State<GenericWordFishingGame> {
       });
       _confetti.play();
 
-      if (rd.correctPraiseAudio != null && rd.correctPraiseAudio!.isNotEmpty) {
-        await _say(rd.correctPraiseAudio!, maxMs: 2500);
-        if (!mounted || t != _token) return;
+      final clips = <AudioClipSpec>[
+        if (rd.correctPraiseAudio != null && rd.correctPraiseAudio!.isNotEmpty)
+          AudioClipSpec(rd.correctPraiseAudio!),
+        if (rd.audioPath.isNotEmpty) AudioClipSpec(rd.audioPath),
+        const AudioClipSpec(
+          'audio/games/fishing/fish.mp3',
+          channel: AudioChannel.sfx,
+        ),
+        if (rd.roundEndPraiseAudio != null && rd.roundEndPraiseAudio!.isNotEmpty)
+          AudioClipSpec(rd.roundEndPraiseAudio!),
+      ];
+      try {
+        await AudioService.instance.playSequenceAndWait(clips);
+      } catch (e, stack) {
+        AppErrorReporter.reportNonFatal(e, stack, reason: 'fishing_correct_seq');
       }
-      await _say(rd.audioPath, maxMs: 2800);
       if (!mounted || t != _token) return;
-      await _say('audio/games/fishing/fish.mp3', channel: AudioChannel.sfx, maxMs: 1200);
-      if (!mounted || t != _token) return;
-      if (rd.roundEndPraiseAudio != null && rd.roundEndPraiseAudio!.isNotEmpty) {
-        await _say(rd.roundEndPraiseAudio!, maxMs: 2500);
-        if (!mounted || t != _token) return;
-      }
       await _waitMs(280);
       if (!mounted || t != _token) return;
       _advanceRound();
@@ -204,12 +192,12 @@ class _GenericWordFishingGameState extends State<GenericWordFishingGame> {
         _wrongAttempts++;
       });
       final wrongAudio = _games.fishingWrongAudio ?? 'audio/feedback/try_again.mp3';
-      await _say(wrongAudio, maxMs: 2500);
+      await _say(wrongAudio);
       if (!mounted || t != _token) return;
 
       if (_wrongAttempts >= 2) {
         setState(() => _showCorrectAnswer = true);
-        await _say(rd.audioPath, maxMs: 2800);
+        await _say(rd.audioPath);
         if (!mounted || t != _token) return;
         await _waitMs(450);
         if (!mounted || t != _token) return;
@@ -228,8 +216,10 @@ class _GenericWordFishingGameState extends State<GenericWordFishingGame> {
       if (_score >= _rounds.length / 2) _confetti.play();
       final fin = _games.praiseFinishAudio ?? 'audio/feedback/correct.mp3';
       try {
-        AudioService.instance.playAsset(fin, channel: AudioChannel.voice);
-      } catch (_) {}
+        AudioService.instance.playExclusive(fin, channel: AudioChannel.voice);
+      } catch (e, stack) {
+        AppErrorReporter.reportNonFatal(e, stack, reason: 'fishing_game_over');
+      }
     } else {
       setState(() {
         _round++;
@@ -281,70 +271,89 @@ class _GenericWordFishingGameState extends State<GenericWordFishingGame> {
       children: [
         LayoutBuilder(
           builder: (ctx, c) {
-            final sw = c.maxWidth, sh = c.maxHeight;
-            final ia = rd.imgW / rd.imgH, sa = sw / sh;
-            double dW, dH, ox, oy;
-            if (sa < ia) {
-              dW = sw;
-              dH = sw / ia;
-              ox = 0;
-              oy = (sh - dH) / 2;
-            } else {
-              dH = sh;
-              dW = sh * ia;
-              ox = (sw - dW) / 2;
-              oy = 0;
-            }
-            final sx = dW / rd.imgW, sy = dH / rd.imgH;
+            final layout = TrimmedSceneLayout.compute(
+              containerW: c.maxWidth,
+              containerH: c.maxHeight,
+              imgW: rd.imgW,
+              imgH: rd.imgH,
+              sourceTrim: rd.sourceTrim,
+            );
+            final sx = layout.scaleX, sy = layout.scaleY;
+            final isTablet = c.maxWidth >= 600;
 
             return Stack(
               children: [
-                Positioned.fill(child: Image.asset(rd.imagePath, fit: BoxFit.contain)),
-                ...List.generate(zones.length, (i) {
-                  final z = zones[i];
-                  final zw = z.w * sx, zh = z.h * sy;
-                  final left = ox + z.px * sx - zw / 2;
-                  final top = oy + z.py * sy - zh / 2;
+                layout.buildClippedImage(
+                  imagePath: rd.imagePath,
+                  imgW: rd.imgW,
+                  imgH: rd.imgH,
+                  borderRadius: isTablet ? 14 : 0,
+                  overlays: List.generate(zones.length, (i) {
+                    final z = zones[i];
+                    final zw = z.w * sx, zh = z.h * sy;
+                    final left = layout.x(z.px) - zw / 2;
+                    final top = layout.y(z.py) - zh / 2;
 
-                  Color fill = Colors.transparent;
-                  Color ring = Colors.transparent;
-                  String? badge;
-                  if (_showCorrectAnswer && z.isCorrect) {
-                    fill = Colors.green.withValues(alpha: 0.30);
-                    ring = Colors.greenAccent;
-                    badge = '✅';
-                  } else if (_tappedZoneIndex == i) {
-                    fill = (z.isCorrect ? Colors.green : Colors.red).withValues(alpha: 0.32);
-                    ring = z.isCorrect ? Colors.greenAccent : Colors.redAccent;
-                    badge = z.isCorrect ? '✅' : '❌';
-                  }
+                    Color fill = Colors.transparent;
+                    Color ring = Colors.transparent;
+                    bool? isBadgeCorrect;
+                    if (_showCorrectAnswer && z.isCorrect) {
+                      fill = Colors.green.withValues(alpha: 0.22);
+                      ring = const Color(0xFF16A34A);
+                      isBadgeCorrect = true;
+                    } else if (_tappedZoneIndex == i) {
+                      fill = (z.isCorrect ? Colors.green : Colors.red).withValues(alpha: 0.24);
+                      ring = z.isCorrect ? const Color(0xFF16A34A) : const Color(0xFFDC2626);
+                      isBadgeCorrect = z.isCorrect;
+                    }
 
-                  return Positioned(
-                    left: left,
-                    top: top,
-                    width: zw,
-                    height: zh,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => _onZoneTap(i),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 180),
-                        decoration: BoxDecoration(
-                          color: fill,
-                          borderRadius: BorderRadius.circular(zh / 2),
-                          border: Border.all(
-                            color: ring,
-                            width: ring == Colors.transparent ? 0 : 3.5,
+                    return Positioned(
+                      left: left,
+                      top: top,
+                      width: zw,
+                      height: zh,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _onZoneTap(i),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          decoration: BoxDecoration(
+                            color: fill,
+                            borderRadius: BorderRadius.circular(zh / 2),
+                            border: Border.all(
+                              color: ring,
+                              width: ring == Colors.transparent ? 0 : 3.5,
+                            ),
                           ),
+                          // وضع الشارة في الزاوية حتى تظل الكلمة العربية واضحة تماماً دون حجب
+                          child: isBadgeCorrect != null
+                              ? Align(
+                                  alignment: Alignment.topRight,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(top: 4, right: 8),
+                                    child: GameResultBadge(
+                                      isCorrect: isBadgeCorrect,
+                                      size: (zh * 0.30).clamp(22.0, 32.0),
+                                    ),
+                                  ),
+                                )
+                              : null,
                         ),
-                        child: badge != null
-                            ? Center(child: Text(badge, style: const TextStyle(fontSize: 32)))
-                            : null,
                       ),
-                    ),
-                  );
-                }),
-                Positioned(top: 8, left: 0, right: 0, child: _topScoreBar()),
+                    );
+                  }),
+                ),
+                Positioned(
+                  top: gameScoreBadgeTop(layout.offsetY),
+                  left: 0,
+                  right: 0,
+                  child: GameRoundScoreBadge(
+                    gameIcon: Icons.phishing_rounded,
+                    roundIndex: _round,
+                    totalRounds: _rounds.length,
+                    score: _score,
+                  ),
+                ),
               ],
             );
           },
@@ -358,27 +367,6 @@ class _GenericWordFishingGameState extends State<GenericWordFishingGame> {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _topScoreBar() {
-    return Center(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.55),
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Text(
-          '🎣 الجولة ${_round + 1} / ${_rounds.length}  •  ⭐ $_score',
-          style: const TextStyle(
-            color: Colors.white,
-            fontFamily: 'NotoNaskhArabic',
-            fontWeight: FontWeight.bold,
-            fontSize: 13,
-          ),
-        ),
-      ),
     );
   }
 
@@ -427,9 +415,10 @@ class _GenericWordFishingGameState extends State<GenericWordFishingGame> {
                 label: const Text('العب مجدداً', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
               ),
               if (widget.onExit != null)
-                OutlinedButton(
+                OutlinedButton.icon(
                   onPressed: widget.onExit,
-                  child: const Text('قائمة الألعاب', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
+                  icon: const Icon(Icons.grid_view_rounded, size: 18),
+                  label: const Text('قائمة الألعاب', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
                 ),
             ],
           ),

@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 import 'package:faseeh_kids/features/stories/data/stories_data.dart';
 import 'package:faseeh_kids/features/stories/logic/story_provider.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/shared/widgets/arabic_text.dart';
 import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 import 'package:faseeh_kids/shared/widgets/mascot_widget.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 class StoryReaderScreen extends ConsumerStatefulWidget {
   final String storyId;
@@ -22,6 +24,7 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
   bool _isFinished = false;
+  int _audioToken = 0;
   late Story _story;
 
   @override
@@ -37,6 +40,7 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
   }
 
   void _selectStory(Story s) {
+    _audioToken++;
     AudioService.instance.stop();
     setState(() {
       _story = s;
@@ -66,18 +70,22 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
   Future<void> _playCurrentPageAudio() async {
     if (!mounted || _isFinished) return;
     if (_currentPage < _story.pageAudios.length && _story.pageAudios[_currentPage].isNotEmpty) {
+      final tk = ++_audioToken;
       try {
-        await AudioService.instance.stop();
-        await AudioService.instance.playAsset(
+        await AudioService.instance.playExclusive(
           _story.pageAudios[_currentPage],
           channel: AudioChannel.voice,
         );
-      } catch (_) {}
+        if (!mounted || tk != _audioToken) return;
+      } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'story_reader_audio');
+    }
     }
   }
 
   @override
   void dispose() {
+    _audioToken++;
     AudioService.instance.stop();
     _pageController.dispose();
     super.dispose();
@@ -98,8 +106,11 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      AudioService.instance.stop();
-      AudioService.instance.playAsset('audio/sfx/celebration.mp3', channel: AudioChannel.sfx);
+      _audioToken++;
+      AudioService.instance.playExclusive(
+        'audio/sfx/celebration.mp3',
+        channel: AudioChannel.sfx,
+      );
       setState(() {
         _isFinished = true;
       });
@@ -128,7 +139,7 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
                 FaseehTopNavBar(
                   titleAr: _story.title,
                   emoji: '📖',
-                  accentColor: AppColors.oasisGreen,
+                  accentColor: AppSemanticColors.greenDeep,
                   onColoredBackground: false,
                 ),
                 Expanded(
@@ -144,7 +155,8 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
                         ElevatedButton(
                           onPressed: () => Navigator.of(context).pop(),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.oasisGreen,
+                            backgroundColor: AppSemanticColors.greenDeep,
+                            foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
                           ),
@@ -170,12 +182,16 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
             children: [
               FaseehTopNavBar(
                 titleAr: _story.title,
-                accentColor: AppColors.oasisGreen,
+                accentColor: const Color(0xFF2E7D32),
                 onColoredBackground: false,
-                trailingWidget: Tooltip(
+                trailingWidget: Semantics(
+                  button: true,
+                  excludeSemantics: true,
+                  label: 'سماع المشهد بصوت بشري',
+                  child: Tooltip(
                   message: 'سماع المشهد بصوت بشري',
                   child: Material(
-                    color: AppColors.skyBlue.withValues(alpha: 0.14),
+                    color: AppSemanticColors.skyDeep.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(14),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(14),
@@ -184,12 +200,13 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
                         padding: EdgeInsets.all(10),
                         child: Icon(
                           Icons.volume_up_rounded,
-                          color: AppColors.skyBlue,
+                          color: AppSemanticColors.skyDeep,
                           size: 22,
                         ),
                       ),
                     ),
                   ),
+                ),
                 ),
               ),
               const SizedBox(height: 4),
@@ -215,7 +232,7 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
                       ),
                     ),
                     selected: selected,
-                    selectedColor: AppColors.oasisGreen,
+                    selectedColor: AppSemanticColors.greenDeep,
                     backgroundColor: Colors.white,
                     onSelected: (_) => _selectStory(s),
                   );
@@ -272,10 +289,13 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   IconButton(
-                    onPressed: _currentPage < _story.pages.length - 1
-                        ? _nextPage
-                        : () => setState(() => _isFinished = true),
-                    icon: const Icon(Icons.arrow_back_ios_rounded, size: 32, color: AppColors.primaryDay),
+                    tooltip: 'الصفحة السابقة',
+                    onPressed: _currentPage > 0 ? _previousPage : null,
+                    icon: Icon(
+                      Icons.arrow_back_ios_rounded,
+                      size: 30,
+                      color: _currentPage > 0 ? const Color(0xFFB45309) : Colors.grey.shade500,
+                    ),
                   ),
                   Row(
                     children: List.generate(_story.pages.length, (index) {
@@ -286,18 +306,21 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: _currentPage == index
-                              ? AppColors.gold
-                              : AppColors.gold.withValues(alpha: 0.3),
+                              ? const Color(0xFFB45309)
+                              : const Color(0xFFB45309).withValues(alpha: 0.28),
                         ),
                       );
-                    }).reversed.toList(),
+                    }),
                   ),
                   IconButton(
-                    onPressed: _currentPage > 0 ? _previousPage : null,
-                    icon: Icon(
+                    tooltip: 'الصفحة التالية',
+                    onPressed: _currentPage < _story.pages.length - 1
+                        ? _nextPage
+                        : () => setState(() => _isFinished = true),
+                    icon: const Icon(
                       Icons.arrow_forward_ios_rounded,
-                      size: 32,
-                      color: _currentPage > 0 ? AppColors.primaryDay : Colors.grey,
+                      size: 30,
+                      color: Color(0xFFB45309),
                     ),
                   ),
                 ],

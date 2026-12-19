@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 // ─── محطة «كلمات الحرف» لحرف الباء (٤ صفحات × ٤ كلمات = ١٦ كلمة) ─────────────
 // مطابقة تماماً لشاشات وأصوات الأسطوانة الأصلية (ka1b.swf .. ka4b.swf):
@@ -275,7 +276,9 @@ class _BaaWordsStationState extends State<BaaWordsStation> {
       } else {
         await Future.delayed(Duration(milliseconds: maxMs));
       }
-    } catch (_) {}
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'baa_words_audio');
+    }
   }
 
   Future<void> _playIntro() async {

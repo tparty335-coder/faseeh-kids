@@ -346,6 +346,7 @@ class FishingRound {
   final List<GameZoneChoice>? zones;
   final double imgW;
   final double imgH;
+  final EdgeInsets sourceTrim;
   const FishingRound({
     required this.word,
     required this.imagePath,
@@ -356,6 +357,7 @@ class FishingRound {
     this.zones,
     this.imgW = 800,
     this.imgH = 490,
+    this.sourceTrim = EdgeInsets.zero,
   });
 }
 
@@ -370,6 +372,7 @@ class BeehiveRound {
   final double imgH;
   final double speakerPx;
   final double speakerPy;
+  final EdgeInsets sourceTrim;
   const BeehiveRound({
     required this.word,
     required this.imagePath,
@@ -380,6 +383,7 @@ class BeehiveRound {
     this.imgH = 440,
     this.speakerPx = 502,
     this.speakerPy = 138,
+    this.sourceTrim = EdgeInsets.zero,
   });
 }
 
@@ -392,6 +396,7 @@ class CircusRound {
   final List<GameZoneChoice>? zones;
   final double imgW;
   final double imgH;
+  final EdgeInsets sourceTrim;
   const CircusRound({
     required this.word,
     required this.imagePath,
@@ -400,6 +405,7 @@ class CircusRound {
     this.zones,
     this.imgW = 800,
     this.imgH = 456,
+    this.sourceTrim = EdgeInsets.zero,
   });
 }
 
@@ -416,6 +422,7 @@ class WordsMatchPair {
   final List<double> cardPyList;
   final double dropPx;
   final double dropPy;
+  final EdgeInsets sourceTrim;
   const WordsMatchPair({
     required this.word,
     required this.imagePath,
@@ -428,6 +435,7 @@ class WordsMatchPair {
     this.cardPyList = const [128, 236, 353],
     this.dropPx = 550,
     this.dropPy = 420,
+    this.sourceTrim = EdgeInsets.zero,
   });
 }
 
@@ -478,10 +486,10 @@ class ColoringRound {
     this.wordY = 175,
     this.wordW = 384,
     this.wordH = 125,
-    this.cardCx = 68,
-    this.cardCyList = const [94, 219, 347],
-    this.cardW = 114,
-    this.cardH = 92,
+    this.cardCx = 64,
+    this.cardCyList = const [107, 230, 357],
+    this.cardW = 108,
+    this.cardH = 96,
   });
 }
 

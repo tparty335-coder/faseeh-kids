@@ -499,29 +499,35 @@ class _StationPlaceholder extends StatelessWidget {
               if (onPrevious != null) ...[
                 ElevatedButton.icon(
                   onPressed: onPrevious,
-                  icon: const Icon(Icons.arrow_forward_rounded),
+                  icon: const Icon(Icons.arrow_back_rounded),
                   label: const Text('السَّابِقُ',
                       style: TextStyle(fontFamily: 'NotoNaskhArabic')),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primaryDay,
+                    backgroundColor: const Color(0xFF1565C0),
                     foregroundColor: Colors.white,
                     elevation: 4,
                   ),
                 ),
                 const SizedBox(width: 16),
               ],
-              ElevatedButton.icon(
+              ElevatedButton(
                 onPressed: onNext,
-                icon: Icon(isLast
-                    ? Icons.check_circle_rounded
-                    : Icons.arrow_back_rounded),
-                label: Text(
-                  isLast ? 'إِنْهَاءُ الدَّرْسِ 🎉' : 'التَّالِي',
-                  style: const TextStyle(fontFamily: 'NotoNaskhArabic'),
-                ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.oasisGreen,
+                  backgroundColor: const Color(0xFF2E7D32),
                   foregroundColor: Colors.white,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      isLast ? 'إِنْهَاءُ الدَّرْسِ' : 'التَّالِي',
+                      style: const TextStyle(fontFamily: 'NotoNaskhArabic'),
+                    ),
+                    const SizedBox(width: 6),
+                    Icon(isLast
+                        ? Icons.check_circle_rounded
+                        : Icons.arrow_forward_rounded),
+                  ],
                 ),
               ),
             ],

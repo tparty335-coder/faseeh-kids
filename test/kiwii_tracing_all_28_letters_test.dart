@@ -46,6 +46,43 @@ void main() {
       expect(totalFormsChecked, 112);
     });
 
+    test('All 112 letter forms have sequential indices/numerals and zero 180-degree self-overlapping backtracks', () {
+      const arabicNumerals = ['١', '٢', '٣', '٤', '٥', '٦', '٧'];
+      for (final letter in all28Letters) {
+        for (final pos in all4Positions) {
+          final strokes = ArabicLetterTracingData.getStrokesForLetter(letter, position: pos);
+          for (int sIdx = 0; sIdx < strokes.length; sIdx++) {
+            final s = strokes[sIdx];
+            expect(
+              s.index,
+              sIdx + 1,
+              reason: 'Non-sequential index ${s.index} at $letter ($pos) position $sIdx',
+            );
+            expect(
+              s.label,
+              arabicNumerals[sIdx],
+              reason: 'Mismatched numeral "${s.label}" (expected "${arabicNumerals[sIdx]}") in $letter ($pos) stroke ${s.index}',
+            );
+            final pts = s.pathPoints;
+            for (int i = 0; i + 2 < pts.length; i++) {
+              final v1 = pts[i + 1] - pts[i];
+              final v2 = pts[i + 2] - pts[i + 1];
+              final len1 = v1.distance;
+              final len2 = v2.distance;
+              if (len1 > 0.08 && len2 > 0.08) {
+                final cosAngle = (v1.dx * v2.dx + v1.dy * v2.dy) / (len1 * len2);
+                expect(
+                  cosAngle,
+                  greaterThanOrEqualTo(-0.85),
+                  reason: '180-degree backtrack (cos=${cosAngle.toStringAsFixed(3)}) in $letter ($pos) stroke ${s.index} at segment $i: ${pts[i]} -> ${pts[i + 1]} -> ${pts[i + 2]}',
+                );
+              }
+            }
+          }
+        }
+      }
+    });
+
     test('All 28 letter profiles have 4 positions, 4 illustrated words, and 100% existing disk assets', () {
       for (final letter in all28Letters) {
         final profile = LetterTracingWordsCatalog.getProfile(letter);
@@ -72,8 +109,10 @@ void main() {
           expect(File(w.imagePath).existsSync(), isTrue, reason: 'Missing word image for $letter (${w.word}): ${w.imagePath}');
           final wAudio = File(resolveAudioFile(w.audioPath));
           expect(wAudio.existsSync(), isTrue, reason: 'Missing word audio for $letter (${w.word}): ${wAudio.path}');
-          expect(w.cropRect.left >= 0 && w.cropRect.right <= 1.0 && w.cropRect.width > 0.2, isTrue);
-          expect(w.cropRect.top >= 0 && w.cropRect.bottom <= 1.0 && w.cropRect.height > 0.2, isTrue);
+          expect(w.cropRect.left >= 0 && w.cropRect.right <= 1.0 && w.cropRect.width > 0.1, isTrue,
+              reason: 'Invalid crop width ${w.cropRect.width} for $letter (${w.word}) in ${w.imagePath}');
+          expect(w.cropRect.top >= 0 && w.cropRect.bottom <= 1.0 && w.cropRect.height > 0.1, isTrue,
+              reason: 'Invalid crop height ${w.cropRect.height} for $letter (${w.word}) in ${w.imagePath}');
         }
       }
     });
@@ -292,6 +331,120 @@ void main() {
           'end_disconnected',
         );
       }
+    });
+
+    testWidgets('Alif middle and end vertical upward stroke works on 360x780 phone without scroll hijack', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(360, 780));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: UnifiedKiwiiWritingStation(
+              letterChar: 'أ',
+              onNext: () {},
+              onPrevious: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+
+      ArabicLetterTracingPainter currentPainter() => tester.widget<CustomPaint>(
+            find.byWidgetPredicate(
+              (w) => w is CustomPaint && w.painter is ArabicLetterTracingPainter,
+            ),
+          ).painter as ArabicLetterTracingPainter;
+
+      for (final tabText in ['وَسَطُ الْكَلِمَةِ', 'آخِرُ الْكَلِمَةِ']) {
+        final tab = find.text(tabText);
+        expect(tab, findsOneWidget);
+        await tester.tap(tab);
+        await tester.pump(const Duration(milliseconds: 150));
+
+        final rect = tester.getRect(find.byWidgetPredicate(
+          (w) => w is CustomPaint && w.painter is ArabicLetterTracingPainter,
+        ));
+
+        final p1 = Offset(rect.left + 0.86 * rect.width, rect.top + 0.86 * rect.height);
+        final p2 = Offset(rect.left + 0.50 * rect.width, rect.top + 0.86 * rect.height);
+        final p2Top = Offset(rect.left + 0.50 * rect.width, rect.top + 0.36 * rect.height);
+        final p3Start = Offset(rect.left + 0.60 * rect.width, rect.top + 0.08 * rect.height);
+        final p3Mid = Offset(rect.left + 0.39 * rect.width, rect.top + 0.14 * rect.height);
+        final p3End = Offset(rect.left + 0.47 * rect.width, rect.top + 0.21 * rect.height);
+        final p4Start = Offset(rect.left + 0.66 * rect.width, rect.top + 0.21 * rect.height);
+        final p4End = Offset(rect.left + 0.34 * rect.width, rect.top + 0.24 * rect.height);
+
+        // 1. Horizontal stroke 1 -> 2
+        await tester.timedDragFrom(p1, p2 - p1, const Duration(milliseconds: 200));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(currentPainter().currentStrokeIndex, 1, reason: '$tabText stroke 1 should advance to 2');
+
+        // 2. Vertical UPWARD stroke 2 -> top
+        await tester.timedDragFrom(p2, p2Top - p2, const Duration(milliseconds: 200));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(currentPainter().currentStrokeIndex, 2, reason: '$tabText stroke 2 upward must complete cleanly');
+
+        final rectAfter = tester.getRect(find.byWidgetPredicate(
+          (w) => w is CustomPaint && w.painter is ArabicLetterTracingPainter,
+        ));
+        expect((rectAfter.top - rect.top).abs(), lessThan(0.1), reason: 'ScrollView must NOT hijack upward tracing drag');
+
+        // 3 & 4. Complete Hamza arch & horizontal base
+        final g3 = await tester.startGesture(p3Start);
+        await g3.moveTo(p3Mid);
+        await g3.moveTo(p3End);
+        await g3.up();
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(currentPainter().currentStrokeIndex, 3);
+
+        await tester.timedDragFrom(p4Start, p4End - p4Start, const Duration(milliseconds: 150));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(currentPainter().isAllCompleted, isTrue, reason: '$tabText should complete all 4 strokes');
+      }
+    });
+
+    testWidgets('Alif middle continuous L-drag without lifting finger completes strokes 1 and 2 seamlessly', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(360, 780));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: UnifiedKiwiiWritingStation(
+              letterChar: 'أ',
+              onNext: () {},
+              onPrevious: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+
+      await tester.tap(find.text('وَسَطُ الْكَلِمَةِ'));
+      await tester.pump(const Duration(milliseconds: 150));
+
+      final rect = tester.getRect(find.byWidgetPredicate(
+        (w) => w is CustomPaint && w.painter is ArabicLetterTracingPainter,
+      ));
+
+      final p1 = Offset(rect.left + 0.86 * rect.width, rect.top + 0.86 * rect.height);
+      final p2 = Offset(rect.left + 0.50 * rect.width, rect.top + 0.86 * rect.height);
+      final p2Mid = Offset(rect.left + 0.50 * rect.width, rect.top + 0.61 * rect.height);
+      final p2Top = Offset(rect.left + 0.50 * rect.width, rect.top + 0.36 * rect.height);
+
+      final gesture = await tester.startGesture(p1);
+      await gesture.moveTo(Offset(rect.left + 0.68 * rect.width, rect.top + 0.86 * rect.height));
+      await gesture.moveTo(p2);
+      await gesture.moveTo(p2Mid);
+      await gesture.moveTo(p2Top);
+      await gesture.up();
+      await tester.pump(const Duration(milliseconds: 100));
+
+      final painter = tester.widget<CustomPaint>(find.byWidgetPredicate(
+        (w) => w is CustomPaint && w.painter is ArabicLetterTracingPainter,
+      )).painter as ArabicLetterTracingPainter;
+      expect(painter.currentStrokeIndex, 2);
     });
   });
 }

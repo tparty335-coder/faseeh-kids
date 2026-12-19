@@ -14,7 +14,7 @@ const String _gamesAudio = 'audio/games/';
 const LetterUnitManifest haaManifest = LetterUnitManifest(
   letter: 'ه',
   unitTitle: 'الوَحْدَةُ السَّادِسَةُ وَالْعِشْرُونَ | حَرْفُ الْهَاءِ (هـ)',
-  topBarColor: Color(0xFF43A047),
+  topBarColor: Color(0xFF2E7D32),
   highlightColor: Color(0xFFC8E6C9),
   mascotEmoji: '🦅',
   unitIndex: 26,
@@ -154,7 +154,7 @@ const LetterUnitManifest haaManifest = LetterUnitManifest(
 
   tracing: TracingSpec(
     letterChar: 'ه',
-    audioIntroPath: '${_coreAudio}haa_name.mp3',
+    audioIntroPath: 'audio/letters/core/haa_name.mp3',
     stepImagePaths: [
       '${_dir}haa_end_write_step_1.webp',
       'assets/images/lessons/haa_end/haa_end_trace_start.webp',
@@ -177,7 +177,7 @@ const LetterUnitManifest haaManifest = LetterUnitManifest(
         displayForm: 'هـ',
         exampleWord: 'هِلَال',
         exampleEmoji: '🌙',
-        audioPath: '${_coreAudio}haa_pos_start.mp3',
+        audioPath: 'audio/letters/core/haa_name.mp3',
         imagePath: '${_dir}haa_end_trace_start.webp',
       ),
       TracingPositionSpec(
@@ -186,7 +186,7 @@ const LetterUnitManifest haaManifest = LetterUnitManifest(
         displayForm: 'ـهـ',
         exampleWord: 'فَهْد',
         exampleEmoji: '🐆',
-        audioPath: '${_coreAudio}haa_pos_middle.mp3',
+        audioPath: 'audio/letters/core/haa_name.mp3',
         imagePath: '${_dir}haa_end_trace_middle.webp',
       ),
       TracingPositionSpec(
@@ -195,7 +195,7 @@ const LetterUnitManifest haaManifest = LetterUnitManifest(
         displayForm: 'ـه',
         exampleWord: 'وَجْه',
         exampleEmoji: '😊',
-        audioPath: '${_coreAudio}haa_pos_end.mp3',
+        audioPath: 'audio/letters/core/haa_name.mp3',
         imagePath: '${_dir}haa_end_trace_end.webp',
       ),
     ],
@@ -247,7 +247,6 @@ const LetterUnitManifest haaManifest = LetterUnitManifest(
   ),
 
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingPromptAudio: '${_gamesAudio}fishing/haa_end/haa_end_fishing_prompt.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/haa_end/haa_end_beehive_prompt.mp3',

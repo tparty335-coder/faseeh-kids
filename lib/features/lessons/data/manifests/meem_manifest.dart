@@ -7,14 +7,13 @@ const String _audio = 'audio/lessons/meem/final/';
 const String _soundsAudio = 'audio/lessons/meem/sounds/';
 const String _vowelsAudio = 'audio/letters/short_vowels/';
 const String _maddAudio = 'audio/letters/long_vowels/';
-const String _coreAudio = 'audio/letters/core/';
 const String _gamesDir = 'assets/images/games/';
 const String _gamesAudio = 'audio/games/';
 
 const LetterUnitManifest meemManifest = LetterUnitManifest(
   letter: 'م',
   unitTitle: 'الوَحْدَةُ الرَّابِعَةُ وَالْعِشْرُونَ | حَرْفُ الْمِيمِ (م)',
-  topBarColor: Color(0xFFF9A825),
+  topBarColor: Color(0xFFB45309),
   highlightColor: Color(0xFFFFF9C4),
   mascotEmoji: '🍌',
   unitIndex: 24,
@@ -164,7 +163,7 @@ const LetterUnitManifest meemManifest = LetterUnitManifest(
 
   tracing: TracingSpec(
     letterChar: 'م',
-    audioIntroPath: 'audio/lessons/faa/final/faa_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/meem_name.mp3',
     stepImagePaths: [
       '${_dir}meem_write_step_1.webp',
       'assets/images/lessons/meem/meem_trace_start.webp',
@@ -178,7 +177,7 @@ const LetterUnitManifest meemManifest = LetterUnitManifest(
         displayForm: 'م',
         exampleWord: 'ثُوم',
         exampleEmoji: '🧄',
-        audioPath: '${_audio}meem_trace_isolated.mp3',
+        audioPath: 'audio/letters/core/meem_name.mp3',
         imagePath: 'assets/images/lessons/meem/meem_write_step_1.webp',
       ),
       TracingPositionSpec(
@@ -187,7 +186,7 @@ const LetterUnitManifest meemManifest = LetterUnitManifest(
         displayForm: 'مـ',
         exampleWord: 'مَوْز',
         exampleEmoji: '🍌',
-        audioPath: '${_coreAudio}meem_pos_start.mp3',
+        audioPath: 'audio/letters/core/meem_name.mp3',
         imagePath: '${_dir}meem_trace_start.webp',
       ),
       TracingPositionSpec(
@@ -196,7 +195,7 @@ const LetterUnitManifest meemManifest = LetterUnitManifest(
         displayForm: 'ـمـ',
         exampleWord: 'عَظْمَة',
         exampleEmoji: '🦴',
-        audioPath: '${_coreAudio}meem_pos_middle.mp3',
+        audioPath: 'audio/letters/core/meem_name.mp3',
         imagePath: '${_dir}meem_trace_middle.webp',
       ),
       TracingPositionSpec(
@@ -205,7 +204,7 @@ const LetterUnitManifest meemManifest = LetterUnitManifest(
         displayForm: 'ـم',
         exampleWord: 'قَلَم',
         exampleEmoji: '✏️',
-        audioPath: '${_coreAudio}meem_pos_end.mp3',
+        audioPath: 'audio/letters/core/meem_name.mp3',
         imagePath: '${_dir}meem_trace_end.webp',
       ),
     ],
@@ -257,7 +256,6 @@ const LetterUnitManifest meemManifest = LetterUnitManifest(
   ),
 
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingPromptAudio: '${_gamesAudio}fishing/meem/meem_fishing_prompt.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/meem/meem_beehive_prompt.mp3',

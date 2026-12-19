@@ -99,7 +99,7 @@
 <div class="container">
 
   <p style="margin-top:24px;color:#555;">
-    <strong>آخر تحديث / Last Updated:</strong> نوفمبر 2026 — November 2026
+    <strong>آخر تحديث / Last Updated:</strong> ديسمبر 2026 — December 2026
   </p>
 
   <div class="highlight">
@@ -116,7 +116,7 @@
     <li>تقدّم التعلم (الحروف المُتقنة، النجوم المكتسبة)</li>
     <li>إعدادات التطبيق (الصوت، الوضع)</li>
   </ul>
-  <p>لا يتم رفع هذه البيانات إلى أي خادم خارجي.</p>
+  <p>لا يتم رفع بيانات تعلم الطفل إلى خوادمنا الخاصة. تُعالَج فقط بيانات الاشتراك المجهولة والتقارير التقنية كما هو موضح في البندين ٢ و٣ أدناه.</p>
 
   <!-- 2 -->
   <h2>٢. Firebase Crashlytics</h2>
@@ -129,15 +129,31 @@
   </p>
 
   <!-- 3 -->
-  <h2>٣. صلاحيات الجهاز</h2>
+  <h2>٣. إدارة الاشتراكات — RevenueCat &amp; Google Play</h2>
+  <p>
+    لإدارة الاشتراكات واستعادة المشتريات، يستخدم التطبيق خدمة
+    <strong>RevenueCat (<code>purchases_flutter</code>)</strong> المرتبطة بنظام الدفع الرسمي في
+    Google Play. تُعالَج فقط:
+  </p>
+  <ul>
+    <li>معرّف مستخدم تطبيق مجهول الهوية (Anonymous App User ID)</li>
+    <li>رموز وإيصالات الشراء (Purchase Tokens) للتحقق من صلاحية الاشتراك أو استعادته</li>
+  </ul>
+  <p>
+    لا تُستخدم هذه البيانات للإعلانات أو التتبع السلوكي أو بيع البيانات لأي طرف ثالث، وتخضع لـ
+    <a href="https://www.revenuecat.com/privacy" target="_blank">سياسة خصوصية RevenueCat</a>.
+  </p>
+
+  <!-- 4 -->
+  <h2>٤. صلاحيات الجهاز</h2>
   <ul>
     <li>🔊 <strong>الصوت:</strong> لتشغيل أصوات الحروف والأناشيد التعليمية — لا تسجيل.</li>
-    <li>🌐 <strong>الإنترنت:</strong> لتقارير الأعطال عبر Crashlytics فقط.</li>
+    <li>🌐 <strong>الإنترنت:</strong> لتقارير الأعطال عبر Crashlytics والتحقق من حالة الاشتراك وإدارة المشتريات عبر RevenueCat / Google Play فقط.</li>
   </ul>
   <p>التطبيق <strong>لا يطلب</strong> إذن الميكروفون أو الكاميرا أو الموقع الجغرافي.</p>
 
-  <!-- 4 -->
-  <h2>٤. خصوصية الأطفال — COPPA &amp; Google Play Families</h2>
+  <!-- 5 -->
+  <h2>٥. خصوصية الأطفال — COPPA &amp; Google Play Families</h2>
   <div class="highlight">
     <span class="badge">✅ COPPA Compliant</span>
     <span class="badge">✅ Google Play Families</span>
@@ -152,30 +168,30 @@
     <li>لا يوجد تتبع سلوكي أو SDK إعلانية (Google AdMob, Facebook, إلخ).</li>
   </ul>
 
-  <!-- 5 -->
-  <h2>٥. بوابة الآباء (Parent Gate)</h2>
+  <!-- 6 -->
+  <h2>٦. بوابة الآباء (Parent Gate)</h2>
   <p>
     جميع إعدادات الاشتراك وشاشات الإعدادات الأبوية واستعادة المشتريات محمية خلف
     <strong>بوابة الآباء الحسابية</strong> لمنع الأطفال من إجراء أي تغييرات دون إشراف ولي الأمر.
   </p>
 
-  <!-- 6 -->
-  <h2>٦. الاحتفاظ بالبيانات وحذفها</h2>
+  <!-- 7 -->
+  <h2>٧. الاحتفاظ بالبيانات وحذفها</h2>
   <p>
     جميع البيانات مُخزَّنة على الجهاز فقط. يمكن حذفها في أي وقت عبر:
     <strong>لوحة تحكم الآباء ← حذف الحساب</strong> داخل التطبيق،
     أو عبر: <strong>إعدادات الجهاز ← التطبيقات ← فصيح كيدز ← مسح البيانات</strong>.
   </p>
 
-  <!-- 7 -->
-  <h2>٧. التغييرات على هذه السياسة</h2>
+  <!-- 8 -->
+  <h2>٨. التغييرات على هذه السياسة</h2>
   <p>
     في حال تحديث هذه السياسة، سيتم إعلام المستخدمين عبر تحديث التطبيق.
     تاريخ آخر تعديل مذكور أعلى الصفحة.
   </p>
 
-  <!-- 8 -->
-  <h2>٨. التواصل معنا</h2>
+  <!-- 9 -->
+  <h2>٩. التواصل معنا</h2>
   <p>
     لأي استفسار متعلق بالخصوصية، تواصل معنا عبر:<br />
     📧 <strong>lingobanana0@gmail.com</strong>
@@ -191,8 +207,9 @@
       We are fully committed to protecting children's privacy:
     </p>
     <ul>
-      <li>All user data (child nickname, age group, learning progress) is stored <strong>locally on device only</strong> — never uploaded to any server.</li>
-      <li>We use <strong>Firebase Crashlytics</strong> for anonymous crash reporting only — no personal data is included.</li>
+      <li>All learning data (child nickname, age group, learning progress) is stored <strong>locally on device only</strong> — never uploaded to our servers.</li>
+      <li>We use <strong>Firebase Crashlytics</strong> for anonymous crash reporting only — no personal child data is included.</li>
+      <li>We use <strong>RevenueCat (<code>purchases_flutter</code>)</strong> strictly to validate subscriptions and restore purchases via Google Play using an anonymous app user ID and purchase tokens — never for ads, behavioral profiling, or data resale.</li>
       <li>No microphone, camera, or location permissions are requested.</li>
       <li>No third-party ads, analytics SDKs, or behavioral tracking of any kind.</li>
       <li>All subscription and parental settings are protected behind an adult-level <strong>Parental Gate</strong>.</li>

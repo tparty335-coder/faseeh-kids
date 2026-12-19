@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:confetti/confetti.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 import 'package:faseeh_kids/features/lessons/logic/lesson_provider.dart';
 import 'package:faseeh_kids/features/home/logic/home_provider.dart';
 import 'package:faseeh_kids/features/lessons/data/arabic_letters_data.dart';
@@ -172,7 +173,7 @@ class _LessonSequenceScreenState extends ConsumerState<LessonSequenceScreen> {
                           ),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.oasisGreen,
+                          backgroundColor: AppSemanticColors.greenDeep,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                           elevation: 4,
@@ -201,8 +202,8 @@ class _LessonSequenceScreenState extends ConsumerState<LessonSequenceScreen> {
                         ),
                       ),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.primaryDay,
-                        side: const BorderSide(color: AppColors.primaryDay, width: 2),
+                        foregroundColor: AppSemanticColors.amberDark,
+                        side: const BorderSide(color: AppSemanticColors.amberDark, width: 2),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       ),
                     ),
@@ -251,7 +252,7 @@ class _LessonSequenceScreenState extends ConsumerState<LessonSequenceScreen> {
                 FaseehTopNavBar(
                   titleAr: 'الدَّرْسُ الْمُتَسَلْسِلُ: حَرْفُ ($letterChar)',
                   emoji: '📚',
-                  accentColor: AppColors.oasisGreen,
+                  accentColor: AppSemanticColors.greenDeep,
                   onColoredBackground: false,
                   trailingWidget: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),

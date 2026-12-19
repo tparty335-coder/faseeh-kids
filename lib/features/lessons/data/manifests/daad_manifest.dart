@@ -7,7 +7,6 @@ const String _audio = 'audio/lessons/daad/final/';
 const String _soundsAudio = 'audio/lessons/daad/sounds/';
 const String _vowelsAudio = 'audio/letters/short_vowels/';
 const String _maddAudio = 'audio/letters/long_vowels/';
-const String _coreAudio = 'audio/letters/core/';
 const String _gamesDir = 'assets/images/games/';
 const String _gamesAudio = 'audio/games/';
 
@@ -149,7 +148,7 @@ const LetterUnitManifest daadManifest = LetterUnitManifest(
 
   tracing: TracingSpec(
     letterChar: 'ض',
-    audioIntroPath: 'audio/lessons/faa/final/faa_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/daad_name.mp3',
     stepImagePaths: [
       '${_dir}daad_write_step_1.webp',
       'assets/images/lessons/daad/daad_trace_start.webp',
@@ -163,7 +162,7 @@ const LetterUnitManifest daadManifest = LetterUnitManifest(
         displayForm: 'ض',
         exampleWord: 'ضِرْس',
         exampleEmoji: '🦷',
-        audioPath: 'audio/lessons/faa/final/faa_trace_isolated.mp3',
+        audioPath: 'audio/letters/core/daad_name.mp3',
         imagePath: 'assets/images/lessons/daad/daad_write_step_1.webp',
       ),
       TracingPositionSpec(
@@ -172,7 +171,7 @@ const LetterUnitManifest daadManifest = LetterUnitManifest(
         displayForm: 'ضـ',
         exampleWord: 'ضِفْدَع',
         exampleEmoji: '🐸',
-        audioPath: '${_coreAudio}daad_pos_start.mp3',
+        audioPath: 'audio/letters/core/daad_name.mp3',
         imagePath: '${_dir}daad_trace_start.webp',
       ),
       TracingPositionSpec(
@@ -181,7 +180,7 @@ const LetterUnitManifest daadManifest = LetterUnitManifest(
         displayForm: 'ـضـ',
         exampleWord: 'خَضْرَاء',
         exampleEmoji: '🌿',
-        audioPath: '${_coreAudio}daad_pos_middle.mp3',
+        audioPath: 'audio/letters/core/daad_name.mp3',
         imagePath: '${_dir}daad_trace_middle.webp',
       ),
       TracingPositionSpec(
@@ -190,7 +189,7 @@ const LetterUnitManifest daadManifest = LetterUnitManifest(
         displayForm: 'ـض',
         exampleWord: 'بَيْض',
         exampleEmoji: '🥚',
-        audioPath: '${_coreAudio}daad_pos_end.mp3',
+        audioPath: 'audio/letters/core/daad_name.mp3',
         imagePath: '${_dir}daad_trace_end.webp',
       ),
     ],
@@ -242,7 +241,6 @@ const LetterUnitManifest daadManifest = LetterUnitManifest(
   ),
 
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingPromptAudio: '${_gamesAudio}fishing/daad/daad_fishing_prompt.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/daad/daad_beehive_prompt.mp3',

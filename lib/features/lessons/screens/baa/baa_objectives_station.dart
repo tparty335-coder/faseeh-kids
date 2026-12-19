@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 class BaaObjectivesStation extends StatefulWidget {
   final VoidCallback onNext;
@@ -68,7 +69,9 @@ class _BaaObjectivesStationState extends State<BaaObjectivesStation>
       if (done != null) {
         await done.first.timeout(const Duration(seconds: 10), onTimeout: () {});
       }
-    } catch (_) {}
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'baa_objectives_audio');
+    }
     if (mounted) setState(() => _isPlaying = false);
   }
 

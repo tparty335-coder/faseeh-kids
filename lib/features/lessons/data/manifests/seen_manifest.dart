@@ -181,7 +181,6 @@ const LetterUnitManifest seenManifest = LetterUnitManifest(
 
   // ── الألعاب ──
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/seen_fatha.mp3',
     fishingPromptAudio: '${_gamesAudio}fishing/seen/seen_fishing_prompt.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/seen/seen_beehive_prompt.mp3',

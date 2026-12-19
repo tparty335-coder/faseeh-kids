@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:faseeh_kids/core/services/daily_usage_tracker.dart';
+import 'package:faseeh_kids/features/assessment/logic/assessment_provider.dart';
 import 'package:faseeh_kids/features/home/logic/home_provider.dart';
 
 class BadgeModel {
@@ -31,9 +33,23 @@ class ProgressStats {
   });
 }
 
+/// Real mastered/completed letters derived from actual lesson completions and
+/// assessment accuracy (>= 80%), never from free-access unlock flags.
+final masteredLettersProvider = Provider<Set<String>>((ref) {
+  final completed = ref.watch(completedLettersProvider);
+  final diag = ref.watch(assessmentDiagnosticsProvider);
+
+  final mastered = <String>{...completed};
+  diag.letterStats.forEach((letter, stat) {
+    if (stat.attempts >= 1 && stat.accuracy >= 0.80) {
+      mastered.add(letter);
+    }
+  });
+  return mastered;
+});
+
 final progressStatsProvider = Provider<ProgressStats>((ref) {
-  final unlocked = ref.watch(unlockedUnitsProvider);
-  final count = unlocked.length;
+  final count = ref.watch(masteredLettersProvider).length;
   return ProgressStats(
     lettersMastered: count,
     completionPercentage: (count / 28.0).clamp(0.0, 1.0),
@@ -41,28 +57,35 @@ final progressStatsProvider = Provider<ProgressStats>((ref) {
 });
 
 final xpProvider = Provider<int>((ref) {
-  final unlocked = ref.watch(unlockedUnitsProvider);
-  return unlocked.length * 50;
+  final masteredCount = ref.watch(masteredLettersProvider).length;
+  final diag = ref.watch(assessmentDiagnosticsProvider);
+  int quizCorrect = 0;
+  for (final stat in diag.letterStats.values) {
+    quizCorrect += stat.correct;
+  }
+  return masteredCount * 50 + quizCorrect * 10;
 });
 
 final streakProvider = Provider<int>((ref) {
-  final unlocked = ref.watch(unlockedUnitsProvider);
-  return (unlocked.length / 2).ceil().clamp(1, 30);
+  final usage = ref.watch(dailyUsageProvider);
+  return usage.computeStreakDays();
 });
 
 final badgesProvider = Provider<List<BadgeModel>>((ref) {
-  final unlocked = ref.watch(unlockedUnitsProvider);
-  final count = unlocked.length;
+  final mastered = ref.watch(masteredLettersProvider);
+  final masteredCount = mastered.length;
+  final streakDays = ref.watch(streakProvider);
+  final hasQuiz = ref.watch(assessmentDiagnosticsProvider).unitResults.isNotEmpty;
 
   return [
     BadgeModel(
       id: 'explorer',
       icon: '🧭',
       name: 'المكتشف',
-      description: 'أكملت اختبار تحديد المستوى بنجاح!',
+      description: 'أكملت أول درس أو اختبار بنجاح!',
       category: 'إنجازات',
-      isEarned: count >= 1,
-      dateEarned: count >= 1 ? DateTime.now() : null,
+      isEarned: masteredCount >= 1 || hasQuiz,
+      dateEarned: (masteredCount >= 1 || hasQuiz) ? DateTime.now() : null,
     ),
     BadgeModel(
       id: 'alif_star',
@@ -70,8 +93,8 @@ final badgesProvider = Provider<List<BadgeModel>>((ref) {
       name: 'نجم الألف',
       description: 'أتقنت الحرف الأول',
       category: 'أحرف',
-      isEarned: unlocked.contains('أ'),
-      dateEarned: unlocked.contains('أ') ? DateTime.now() : null,
+      isEarned: mastered.contains('أ'),
+      dateEarned: mastered.contains('أ') ? DateTime.now() : null,
     ),
     BadgeModel(
       id: 'daily_flame',
@@ -79,8 +102,8 @@ final badgesProvider = Provider<List<BadgeModel>>((ref) {
       name: 'مشعل اليوم',
       description: 'تعلمت لـ 3 أيام متتالية',
       category: 'مثابرة',
-      isEarned: count >= 3,
-      dateEarned: count >= 3 ? DateTime.now() : null,
+      isEarned: streakDays >= 3,
+      dateEarned: streakDays >= 3 ? DateTime.now() : null,
     ),
     BadgeModel(
       id: 'weekly_champion',
@@ -88,8 +111,8 @@ final badgesProvider = Provider<List<BadgeModel>>((ref) {
       name: 'بطل الأسبوع',
       description: 'تعلمت لـ 7 أيام متتالية',
       category: 'مثابرة',
-      isEarned: count >= 7,
-      dateEarned: count >= 7 ? DateTime.now() : null,
+      isEarned: streakDays >= 7,
+      dateEarned: streakDays >= 7 ? DateTime.now() : null,
     ),
     BadgeModel(
       id: 'letter_expert',
@@ -97,8 +120,8 @@ final badgesProvider = Provider<List<BadgeModel>>((ref) {
       name: 'خبير الحروف',
       description: 'أتقنت 10 حروف',
       category: 'أحرف',
-      isEarned: count >= 10,
-      dateEarned: count >= 10 ? DateTime.now() : null,
+      isEarned: masteredCount >= 10,
+      dateEarned: masteredCount >= 10 ? DateTime.now() : null,
     ),
     BadgeModel(
       id: 'diamond',
@@ -106,8 +129,8 @@ final badgesProvider = Provider<List<BadgeModel>>((ref) {
       name: 'الماسي',
       description: 'أتقنت جميع الحروف الـ 28',
       category: 'أحرف',
-      isEarned: count >= 28,
-      dateEarned: count >= 28 ? DateTime.now() : null,
+      isEarned: masteredCount >= 28,
+      dateEarned: masteredCount >= 28 ? DateTime.now() : null,
     ),
   ];
 });

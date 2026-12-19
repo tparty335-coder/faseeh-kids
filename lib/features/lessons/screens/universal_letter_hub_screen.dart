@@ -33,7 +33,6 @@ class _UniversalLetterHubScreenState
   String? _activeAudioTag; // 'sound', 'name', 'fatha', 'damma', 'kasra'
   int _audioToken = 0;
   Timer? _initTimer;
-  Timer? _audioTimer;
 
   static const Map<String, String> _definiteNames = {
     'أ': 'الْأَلِفِ',
@@ -213,10 +212,11 @@ class _UniversalLetterHubScreenState
   void dispose() {
     _audioToken++;
     _initTimer?.cancel();
-    _audioTimer?.cancel();
     try {
       AudioService.instance.stop();
-    } catch (_) {}
+    } catch (_) {
+      // Best-effort cleanup during stop/dispose.
+    }
     super.dispose();
   }
 
@@ -246,27 +246,12 @@ class _UniversalLetterHubScreenState
 
     try {
       HapticFeedback.selectionClick();
-      await AudioManager.instance.playLetterAudio(key, variant);
-      if (!mounted || tk != _audioToken) return;
-      final done = AudioService.instance.onPlayerComplete(AudioChannel.voice);
-      final waitDone = Completer<void>();
-      StreamSubscription<void>? sub;
-      _audioTimer?.cancel();
-      _audioTimer = Timer(
-        Duration(milliseconds: done != null ? 2200 : 1200),
-        () {
-          if (!waitDone.isCompleted) waitDone.complete();
-        },
+      await AudioManager.instance.playLetterAudio(
+        key,
+        variant,
+        interruptCurrent: true,
+        waitForCompletion: true,
       );
-      if (done != null) {
-        sub = done.listen((_) {
-          _audioTimer?.cancel();
-          if (!waitDone.isCompleted) waitDone.complete();
-        });
-      }
-      await waitDone.future;
-      await sub?.cancel();
-      _audioTimer?.cancel();
     } catch (e) {
       debugPrint('Hub audio [$variant] error: $e');
     } finally {
@@ -281,7 +266,9 @@ class _UniversalLetterHubScreenState
     _audioToken++;
     try {
       AudioService.instance.stop();
-    } catch (_) {}
+    } catch (_) {
+      // Best-effort cleanup during stop/dispose.
+    }
 
     Navigator.of(context).push(
       MaterialPageRoute(
@@ -751,15 +738,19 @@ class _UniversalLetterHubScreenState
                         ),
                       ],
                     ),
-                    child: Center(
-                      child: Text(
-                        letter.letter == 'ه' ? 'هـ' : letter.letter,
-                        style: TextStyle(
-                          fontFamily: 'NotoNaskhArabic',
-                          fontSize: letterFontSize,
-                          fontWeight: FontWeight.w900,
-                          color: accentDark,
-                          height: 1.05,
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          letter.letter == 'ه' ? 'هـ' : letter.letter,
+                          style: TextStyle(
+                            fontFamily: 'NotoNaskhArabic',
+                            fontSize: letterFontSize * 0.84,
+                            fontWeight: FontWeight.w900,
+                            color: accentDark,
+                            height: 1.15,
+                          ),
                         ),
                       ),
                     ),
@@ -869,12 +860,16 @@ class _UniversalLetterHubScreenState
               return Expanded(
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: isTablet ? 7 : 4),
-                  child: Material(
-                    color: isActive
-                        ? v.color
-                        : v.color.withValues(alpha: 0.09),
-                    borderRadius: BorderRadius.circular(18),
-                    child: InkWell(
+                  child: Semantics(
+                    button: true,
+                    excludeSemantics: true,
+                    label: '${v.display} ${v.label}',
+                    child: Material(
+                      color: isActive
+                          ? v.color
+                          : v.color.withValues(alpha: 0.09),
+                      borderRadius: BorderRadius.circular(18),
+                      child: InkWell(
                       borderRadius: BorderRadius.circular(18),
                       onTap: () => _playVariant(v.variant),
                       child: AnimatedContainer(
@@ -941,6 +936,7 @@ class _UniversalLetterHubScreenState
                     ),
                   ),
                 ),
+                ),
               );
             }),
           ),
@@ -1001,7 +997,11 @@ class _UniversalLetterHubScreenState
             runSpacing: isTablet ? 10 : 7,
             alignment: WrapAlignment.center,
             children: _stations.map((st) {
-              return Material(
+              return Semantics(
+                button: true,
+                excludeSemantics: true,
+                label: 'محطة ${st.title}',
+                child: Material(
                 color: st.color.withValues(alpha: 0.10),
                 borderRadius: BorderRadius.circular(16),
                 child: InkWell(
@@ -1041,6 +1041,7 @@ class _UniversalLetterHubScreenState
                     ),
                   ),
                 ),
+              ),
               );
             }).toList(),
           ),
@@ -1153,7 +1154,11 @@ class _TactileActionButtonState extends State<_TactileActionButton> {
   @override
   Widget build(BuildContext context) {
     const lipDepth = 5.0;
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      excludeSemantics: true,
+      label: widget.label,
+      child: GestureDetector(
       onTapDown: (_) => setState(() => _pressed = true),
       onTapUp: (_) {
         setState(() => _pressed = false);
@@ -1212,6 +1217,7 @@ class _TactileActionButtonState extends State<_TactileActionButton> {
           ),
         ),
       ),
+    ),
     );
   }
 }

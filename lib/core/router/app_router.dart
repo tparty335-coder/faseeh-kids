@@ -33,6 +33,9 @@ import 'package:faseeh_kids/features/parent_dashboard/screens/progress_report_sc
 // ─── Stories ───
 import 'package:faseeh_kids/features/stories/screens/story_reader_screen.dart';
 
+// ─── Daily Mission (God Mode SM-2) ───
+import 'package:faseeh_kids/features/daily_mission/screens/daily_mission_screen.dart';
+
 // ─── Paywall ───
 import 'package:faseeh_kids/features/paywall/screens/paywall_screen.dart';
 import 'package:faseeh_kids/features/assessment/models/assessment_models.dart';
@@ -54,7 +57,7 @@ class PlacementTestArgs {
   final int avatarIndex;
   final String childName;
   const PlacementTestArgs({
-    this.ageGroup = AgeGroup.preschool3to5,
+    this.ageGroup = AgeGroup.emerging6to8,
     this.avatarIndex = 0,
     this.childName = 'طفل',
   });
@@ -97,6 +100,7 @@ class AppRouter {
   static const String storyReader = '/story/:storyId';
   static const String letterExplorer = '/letter/:letterId';
   static const String paywall = '/paywall';
+  static const String dailyMission = '/daily-mission';
   static const String assessmentHub = '/assessment';
   static const String assessmentSession = '/assessment/session';
 
@@ -359,6 +363,16 @@ class AppRouter {
             ),
           );
         },
+      ),
+
+      // ─── Daily Mission (Adaptive SM-2) ───
+      GoRoute(
+        path: dailyMission,
+        name: 'dailyMission',
+        pageBuilder: (context, state) => _slideTransition(
+          state: state,
+          child: const DailyMissionScreen(),
+        ),
       ),
 
       // ─── Paywall ───

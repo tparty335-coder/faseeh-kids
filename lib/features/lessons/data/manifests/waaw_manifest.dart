@@ -7,7 +7,6 @@ const String _audio = 'audio/lessons/waaw/final/';
 const String _soundsAudio = 'audio/lessons/waaw/sounds/';
 const String _vowelsAudio = 'audio/letters/short_vowels/';
 const String _maddAudio = 'audio/letters/long_vowels/';
-const String _coreAudio = 'audio/letters/core/';
 const String _gamesDir = 'assets/images/games/';
 const String _gamesAudio = 'audio/games/';
 
@@ -144,7 +143,7 @@ const LetterUnitManifest waawManifest = LetterUnitManifest(
 
   tracing: TracingSpec(
     letterChar: 'و',
-    audioIntroPath: 'audio/lessons/faa/final/faa_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/waaw_name.mp3',
     stepImagePaths: [
       '${_dir}waaw_write_step_1.webp',
       'assets/images/lessons/waaw/waaw_trace_start.webp',
@@ -158,7 +157,7 @@ const LetterUnitManifest waawManifest = LetterUnitManifest(
         displayForm: 'و',
         exampleWord: 'عَمْرُو',
         exampleEmoji: '🧑',
-        audioPath: 'audio/letters/core/faa_pos_end.mp3',
+        audioPath: 'audio/letters/core/waaw_name.mp3',
         imagePath: 'assets/images/lessons/waaw/waaw_write_step_1.webp',
       ),
       TracingPositionSpec(
@@ -167,7 +166,7 @@ const LetterUnitManifest waawManifest = LetterUnitManifest(
         displayForm: 'و',
         exampleWord: 'وَجْه',
         exampleEmoji: '😊',
-        audioPath: '${_coreAudio}waaw_pos_start.mp3',
+        audioPath: 'audio/letters/core/waaw_name.mp3',
         imagePath: '${_dir}waaw_trace_start.webp',
       ),
       TracingPositionSpec(
@@ -176,7 +175,7 @@ const LetterUnitManifest waawManifest = LetterUnitManifest(
         displayForm: 'ـو',
         exampleWord: 'صُنْدُوق',
         exampleEmoji: '📦',
-        audioPath: '${_coreAudio}waaw_pos_middle.mp3',
+        audioPath: 'audio/letters/core/waaw_name.mp3',
         imagePath: '${_dir}waaw_trace_middle.webp',
       ),
       TracingPositionSpec(
@@ -185,7 +184,7 @@ const LetterUnitManifest waawManifest = LetterUnitManifest(
         displayForm: 'ـو',
         exampleWord: 'طُيُور',
         exampleEmoji: '🐦',
-        audioPath: '${_coreAudio}waaw_pos_end.mp3',
+        audioPath: 'audio/letters/core/waaw_name.mp3',
         imagePath: '${_dir}waaw_trace_end.webp',
       ),
     ],
@@ -237,7 +236,6 @@ const LetterUnitManifest waawManifest = LetterUnitManifest(
   ),
 
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingPromptAudio: '${_gamesAudio}fishing/waaw/waaw_fishing_prompt.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/waaw/waaw_beehive_prompt.mp3',

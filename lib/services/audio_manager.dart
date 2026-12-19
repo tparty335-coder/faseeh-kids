@@ -45,12 +45,16 @@ class AudioManager {
     }
   }
 
-  /// Play audio by registry key on a specific channel
-  /// Falls back to TTS if asset is not found
+  /// Play audio by registry key on a specific channel.
+  /// Queues strictly on the shared foreground coordinator unless [interruptCurrent] is true.
+  /// Falls back to TTS if asset is not found.
   Future<void> playByKey(
     String key, {
     String? fallbackText,
     AudioChannel channel = AudioChannel.voice,
+    bool interruptCurrent = false,
+    bool skipIfBusy = false,
+    bool waitForCompletion = false,
   }) async {
     if (!_soundEnabled) return;
 
@@ -61,7 +65,21 @@ class AudioManager {
       if (exists) {
         // Strip 'assets/' prefix for audioplayers AssetSource
         final relativePath = assetPath.replaceFirst('assets/', '');
-        await _audioService.playAsset(relativePath, channel: channel);
+        if (waitForCompletion) {
+          await _audioService.playAssetAndWait(
+            relativePath,
+            channel: channel,
+            interruptCurrent: interruptCurrent,
+            skipIfBusy: skipIfBusy,
+          );
+        } else {
+          await _audioService.playAsset(
+            relativePath,
+            channel: channel,
+            interruptCurrent: interruptCurrent,
+            skipIfBusy: skipIfBusy,
+          );
+        }
         return;
       }
     }
@@ -69,7 +87,7 @@ class AudioManager {
     // Fall back to TTS (only for voice channel)
     if (channel == AudioChannel.voice && fallbackText != null && fallbackText.isNotEmpty) {
       debugPrint('AudioManager: Asset not found for "$key", using TTS');
-      await _ttsService.speak(fallbackText);
+      await _ttsService.speak(fallbackText, interruptCurrent: interruptCurrent);
     } else {
       debugPrint('AudioManager: No audio available for key "$key"');
     }
@@ -78,7 +96,12 @@ class AudioManager {
   /// Play a letter's audio variant (Voice Channel)
   /// [letterKey] e.g., 'alif', 'baa'
   /// [variant] e.g., 'name', 'sound', 'fatha', 'kasra', 'damma', 'word'
-  Future<void> playLetterAudio(String letterKey, String variant) async {
+  Future<void> playLetterAudio(
+    String letterKey,
+    String variant, {
+    bool interruptCurrent = false,
+    bool waitForCompletion = false,
+  }) async {
     final key = '${letterKey}_$variant';
 
     // Determine fallback text based on variant
@@ -107,11 +130,23 @@ class AudioManager {
         fallback = AudioRegistry.letterNamesArabic[letterKey];
     }
 
-    await playByKey(key, fallbackText: fallback, channel: AudioChannel.voice);
+    await playByKey(
+      key,
+      fallbackText: fallback,
+      channel: AudioChannel.voice,
+      interruptCurrent: interruptCurrent,
+      waitForCompletion: waitForCompletion,
+    );
   }
 
-  /// Play feedback audio (SFX Channel — no interruption of voice narration)
-  Future<void> playFeedback(String feedbackKey) async {
+  /// Play feedback audio through the unified foreground coordinator so it NEVER clashes
+  /// with letter pronunciation, prompts, or word narration.
+  Future<void> playFeedback(
+    String feedbackKey, {
+    bool interruptCurrent = false,
+    bool skipIfBusy = false,
+    bool waitForCompletion = false,
+  }) async {
     final key = 'feedback_$feedbackKey';
     final fallbacks = {
       'excellent': 'أحسنت!',
@@ -126,17 +161,33 @@ class AudioManager {
       'continue': 'هيا نكمل!',
       'smart': 'أنت ذكي!',
     };
-    await playByKey(key, fallbackText: fallbacks[feedbackKey], channel: AudioChannel.sfx);
+    await playByKey(
+      key,
+      fallbackText: fallbacks[feedbackKey],
+      channel: AudioChannel.sfx,
+      interruptCurrent: interruptCurrent,
+      skipIfBusy: skipIfBusy,
+      waitForCompletion: waitForCompletion,
+    );
   }
 
-  /// Play SFX (SFX Channel)
-  Future<void> playSfx(String sfxKey) async {
+  /// Play SFX (SFX Channel, serialized on the shared foreground bus)
+  Future<void> playSfx(
+    String sfxKey, {
+    bool interruptCurrent = false,
+    bool skipIfBusy = false,
+  }) async {
     if (!_soundEnabled) return;
     final key = 'sfx_$sfxKey';
     final assetPath = AudioRegistry.getPath(key);
     if (assetPath != null) {
       final relativePath = assetPath.replaceFirst('assets/', '');
-      await _audioService.playAsset(relativePath, channel: AudioChannel.sfx);
+      await _audioService.playAsset(
+        relativePath,
+        channel: AudioChannel.sfx,
+        interruptCurrent: interruptCurrent,
+        skipIfBusy: skipIfBusy,
+      );
     }
   }
 
@@ -184,11 +235,11 @@ class AudioManager {
     }
   }
 
-  /// Dispose all audio resources
+  /// Dispose all audio resources without killing the global AudioService singleton.
   Future<void> dispose() async {
     _existingAssets.clear();
     _missingAssets.clear();
-    _audioService.dispose();
+    await _audioService.stop();
     await _ttsService.dispose();
   }
 }

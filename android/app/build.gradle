@@ -59,13 +59,21 @@ android {
         }
     }
     lint {
-        abortOnError false
-        checkReleaseBuilds false
+        abortOnError true
+        checkReleaseBuilds true
+    }
+
+    if (project.findProperty('enablePad')?.toString() == 'true') {
+        assetPacks = [":units_6_to_28"]
     }
 }
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    implementation "com.google.android.play:asset-delivery:2.2.2"
 }
 
 gradle.taskGraph.whenReady { taskGraph ->

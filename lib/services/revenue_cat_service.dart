@@ -8,15 +8,29 @@
 //   PREMIUM: 28 حرفاً كاملاً + وضع الوالدين + أنشطة متقدمة
 //
 // الأسعار المقترحة:
-//   faseeh_monthly  → $2.99/شهر
-//   faseeh_yearly   → $14.99/سنة (وفر 58%)
-//   faseeh_lifetime → $29.99 مرة واحدة
+//   faseeh_monthly  → $0.99/شهر (تجربة مجانية 7 أيام)
+//   faseeh_yearly   → $4.99/سنة (وفر 58% + تجربة مجانية 14 يوماً)
+//   faseeh_lifetime → $9.99 مرة واحدة
 // ====================================================
 
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+
+enum PurchaseOutcome {
+  success,
+  cancelled,
+  networkError,
+  storeError,
+}
+
+enum RestoreOutcome {
+  restored,
+  noActiveSubscription,
+  error,
+}
 
 class RevenueCatService {
   static final RevenueCatService _instance = RevenueCatService._internal();
@@ -64,8 +78,8 @@ class RevenueCatService {
       await refreshPremiumStatus();
 
       debugPrint('RevenueCatService: ✅ Initialized. isPremium=$_isPremium');
-    } catch (e) {
-      debugPrint('RevenueCatService: ❌ Init error — $e');
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'revenuecat_init');
     }
   }
 
@@ -78,9 +92,9 @@ class RevenueCatService {
           .active
           .containsKey(premiumEntitlement);
       return _isPremium;
-    } catch (e) {
-      debugPrint('RevenueCatService: refreshPremiumStatus error — $e');
-      return false;
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'revenuecat_refresh');
+      return _isPremium;
     }
   }
 
@@ -88,45 +102,65 @@ class RevenueCatService {
   Future<Offerings?> getOfferings() async {
     try {
       return await Purchases.getOfferings();
-    } catch (e) {
-      debugPrint('RevenueCatService: getOfferings error — $e');
-      return null;
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'revenuecat_offerings');
+      rethrow;
+    }
+  }
+
+  // ─── Purchase a package with structured outcome ───
+  Future<PurchaseOutcome> purchaseWithOutcome(Package package) async {
+    try {
+      final result = await Purchases.purchase(PurchaseParams.package(package));
+      _customerInfo = result.customerInfo;
+      _isPremium = _customerInfo!.entitlements.active.containsKey(premiumEntitlement);
+      return _isPremium ? PurchaseOutcome.success : PurchaseOutcome.storeError;
+    } on PlatformException catch (e, stack) {
+      final errorCode = PurchasesErrorHelper.getErrorCode(e);
+      if (errorCode == PurchasesErrorCode.purchaseCancelledError) {
+        return PurchaseOutcome.cancelled;
+      }
+      AppErrorReporter.reportNonFatal(
+        e,
+        stack,
+        reason: 'revenuecat_purchase_$errorCode',
+      );
+      if (errorCode == PurchasesErrorCode.networkError ||
+          errorCode == PurchasesErrorCode.offlineConnectionError) {
+        return PurchaseOutcome.networkError;
+      }
+      return PurchaseOutcome.storeError;
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'revenuecat_purchase_unknown');
+      return PurchaseOutcome.storeError;
     }
   }
 
   // ─── Purchase a package ───
   Future<bool> purchase(Package package) async {
-    try {
-      final result = await Purchases.purchase(PurchaseParams.package(package));
-      _customerInfo = result.customerInfo;
-      _isPremium = _customerInfo!.entitlements.active.containsKey(premiumEntitlement);
-      return _isPremium;
-    } on PlatformException catch (e) {
-      final errorCode = PurchasesErrorHelper.getErrorCode(e);
-      if (errorCode == PurchasesErrorCode.purchaseCancelledError) {
-        debugPrint('RevenueCatService: User cancelled purchase');
-      } else {
-        debugPrint('RevenueCatService: Purchase error — $errorCode: ${e.message}');
-      }
-      return false;
-    } catch (e) {
-      debugPrint('RevenueCatService: Unexpected purchase error — $e');
-      return false;
-    }
+    final outcome = await purchaseWithOutcome(package);
+    return outcome == PurchaseOutcome.success;
   }
 
-
-  // ─── Restore purchases ───
-  Future<bool> restorePurchases() async {
+  // ─── Restore purchases with structured outcome ───
+  Future<RestoreOutcome> restorePurchasesWithOutcome() async {
     try {
       final info = await Purchases.restorePurchases();
       _customerInfo = info;
       _isPremium = info.entitlements.active.containsKey(premiumEntitlement);
-      return _isPremium;
-    } catch (e) {
-      debugPrint('RevenueCatService: Restore error — $e');
-      return false;
+      return _isPremium
+          ? RestoreOutcome.restored
+          : RestoreOutcome.noActiveSubscription;
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'revenuecat_restore');
+      return RestoreOutcome.error;
     }
+  }
+
+  // ─── Restore purchases ───
+  Future<bool> restorePurchases() async {
+    final outcome = await restorePurchasesWithOutcome();
+    return outcome == RestoreOutcome.restored;
   }
 
   // ─── Check if a specific letter index is accessible ───
@@ -142,8 +176,8 @@ class RevenueCatService {
     try {
       await Purchases.logIn(userId);
       await refreshPremiumStatus();
-    } catch (e) {
-      debugPrint('RevenueCatService: identifyUser error — $e');
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'revenuecat_identify');
     }
   }
 
@@ -153,8 +187,8 @@ class RevenueCatService {
       await Purchases.logOut();
       _isPremium = false;
       _customerInfo = null;
-    } catch (e) {
-      debugPrint('RevenueCatService: logout error — $e');
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'revenuecat_logout');
     }
   }
 }

@@ -73,7 +73,7 @@ const LetterUnitManifest haManifest = LetterUnitManifest(
   // ── الكتابة ────────────────────────────────────────────────────────────────
   tracing: TracingSpec(
     letterChar: 'ح',
-    audioIntroPath: '${_audio}ha_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/haa_h_name.mp3',
     stepImagePaths: [
       '${_dir}ha_write_step_1.webp',
       '${_dir}ha_write_step_2.webp',
@@ -82,54 +82,53 @@ const LetterUnitManifest haManifest = LetterUnitManifest(
     ],
   ),
 
-  // ── كلمات الحرف (5 صفحات × 4 كلمات) ─────────────────────────────────────
+  // ── كلمات الحرف (4 صفحات × 4 كلمات أصلية من ka1..ka4.swf) ─────────────────
   words: WordsSpec(
     pages: [
-      // صفحة 1: حَمَل، حَجَر، حَصَان، حَال
+      // صفحة 1: حَلْوَى (أحمر)، حُسَام (برتقالي)، حِصَانٌ (أخضر)، مِفْتَاح (أزرق)
       WordsPage(
         listImagePath: '${_dir}ha_words_p1_list.webp',
-        listImageHeight: 503,
+        listImageHeight: 474,
         words: [
-          WordItem(word: 'حَمَل',  cardImagePath: 'assets/images/lessons/ha/ha_word_hajar.webp', cardHeight: 380, audioPath: '${_audio}ha_word_p1_1.mp3', hotspot: WordHotspot(left: 0.04, top: 0.08, right: 0.50, bottom: 0.32), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
-          WordItem(word: 'حَجَر',  cardImagePath: 'assets/images/lessons/ha/ha_word_hulm.webp', cardHeight: 380, audioPath: '${_audio}ha_word_p1_2.mp3', hotspot: WordHotspot(left: 0.04, top: 0.33, right: 0.50, bottom: 0.57), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
-          WordItem(word: 'حَصَان', cardImagePath: 'assets/images/lessons/ha/ha_word_hisaan.webp', cardHeight: 380, audioPath: 'audio/lessons/ha/sounds/word_hawd.mp3', hotspot: WordHotspot(left: 0.04, top: 0.58, right: 0.50, bottom: 0.80), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
-          WordItem(word: 'حَال',   cardImagePath: '${_dir}ha_words_p1_card_4.webp', cardHeight: 380, audioPath: 'audio/lessons/ha/sounds/word_haal.mp3', hotspot: WordHotspot(left: 0.52, top: 0.08, right: 0.97, bottom: 0.32), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
+          WordItem(word: 'حَلْوَى',  cardImagePath: 'assets/images/lessons/ha/ha_word_hajar.webp', cardHeight: 474, audioPath: '${_audio}ha_word_p1_1.mp3', hotspot: WordHotspot(left: 0.500, top: 0.200, right: 0.930, bottom: 0.530), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
+          WordItem(word: 'حُسَام',  cardImagePath: 'assets/images/lessons/ha/ha_word_hulm.webp', cardHeight: 474, audioPath: '${_audio}ha_word_p1_2.mp3', hotspot: WordHotspot(left: 0.140, top: 0.250, right: 0.480, bottom: 0.530), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
+          WordItem(word: 'حِصَان', cardImagePath: 'assets/images/lessons/ha/ha_word_hisaan.webp', cardHeight: 474, audioPath: 'audio/games/match/ha/ha_match_2.mp3', hotspot: WordHotspot(left: 0.500, top: 0.550, right: 0.850, bottom: 0.720), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
+          WordItem(word: 'مِفْتَاح', cardImagePath: '${_dir}ha_words_p1_card_4.webp', cardHeight: 474, audioPath: 'audio/lessons/taa/final/taa_word_p4_4.mp3', hotspot: WordHotspot(left: 0.140, top: 0.720, right: 0.450, bottom: 0.900), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
         ],
       ),
-      // صفحة 2: حِمَار، حِصَان، حِجَاب، حِيلَة
+      // صفحة 2: حَوْضٌ (أحمر)، حُبُوب (برتقالي)، تِمْسَاحٌ (أخضر)، حَقِيبَةٌ (أزرق)
       WordsPage(
         listImagePath: '${_dir}ha_words_p2_list.webp',
-        listImageHeight: 503,
+        listImageHeight: 474,
         words: [
-          WordItem(word: 'مِفْتَاح', cardImagePath: 'assets/images/lessons/ha/ha_word_hujra.webp', cardHeight: 380, audioPath: 'audio/lessons/ha/sounds/word_hawd.mp3', hotspot: WordHotspot(left: 0.04, top: 0.08, right: 0.50, bottom: 0.32), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
-          WordItem(word: 'حِصَان', cardImagePath: 'assets/images/lessons/ha/ha_word_hubb.webp', cardHeight: 380, audioPath: '${_audio}ha_word_p2_2.mp3', hotspot: WordHotspot(left: 0.04, top: 0.33, right: 0.50, bottom: 0.57), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
-          WordItem(word: 'حِجَاب', cardImagePath: '${_dir}ha_words_p2_card_3.webp', cardHeight: 380, audioPath: '${_audio}ha_word_p2_3.mp3', hotspot: WordHotspot(left: 0.04, top: 0.58, right: 0.50, bottom: 0.80), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
-          WordItem(word: 'حِيلَة', cardImagePath: 'assets/images/lessons/ha/ha_word_hijaab.webp', cardHeight: 380, audioPath: '${_audio}ha_word_p2_4.mp3', hotspot: WordHotspot(left: 0.52, top: 0.08, right: 0.97, bottom: 0.32), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
+          WordItem(word: 'حَوْض', cardImagePath: 'assets/images/lessons/ha/ha_word_hujra.webp', cardHeight: 474, audioPath: 'audio/lessons/ha/sounds/word_hawd.mp3', hotspot: WordHotspot(left: 0.500, top: 0.200, right: 0.930, bottom: 0.530), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
+          WordItem(word: 'حُبُوب', cardImagePath: 'assets/images/lessons/ha/ha_word_hubb.webp', cardHeight: 474, audioPath: '${_audio}ha_word_p2_2.mp3', hotspot: WordHotspot(left: 0.140, top: 0.250, right: 0.480, bottom: 0.530), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
+          WordItem(word: 'تِمْسَاح', cardImagePath: '${_dir}ha_words_p2_card_3.webp', cardHeight: 474, audioPath: '${_audio}ha_word_p2_3.mp3', hotspot: WordHotspot(left: 0.500, top: 0.550, right: 0.850, bottom: 0.720), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
+          WordItem(word: 'حَقِيبَة', cardImagePath: 'assets/images/lessons/ha/ha_word_hijaab.webp', cardHeight: 474, audioPath: '${_audio}ha_word_p2_4.mp3', hotspot: WordHotspot(left: 0.140, top: 0.720, right: 0.450, bottom: 0.900), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
         ],
       ),
-      // صفحة 3: حُوت، حُجْرَة، حُبٌّ، حُلُم
+      // صفحة 3: حِمَار (أحمر)، بَلَح (برتقالي)، حَاتِم (أخضر)، تُفَّاحَة (أزرق)
       WordsPage(
         listImagePath: '${_dir}ha_words_p3_list.webp',
-        listImageHeight: 503,
+        listImageHeight: 474,
         words: [
-          WordItem(word: 'حُوت',   cardImagePath: 'assets/images/lessons/ha/ha_word_himaar.webp', cardHeight: 380, audioPath: '${_audio}ha_word_p3_1.mp3', hotspot: WordHotspot(left: 0.04, top: 0.08, right: 0.50, bottom: 0.32), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
-          WordItem(word: 'حُجْرَة', cardImagePath: '${_dir}ha_words_p3_card_2.webp', cardHeight: 380, audioPath: '${_audio}ha_word_p3_2.mp3', hotspot: WordHotspot(left: 0.04, top: 0.33, right: 0.50, bottom: 0.57), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
-          WordItem(word: 'حُبٌّ',   cardImagePath: 'assets/images/lessons/kha/kha_fatha_khatam.webp', cardHeight: 380, audioPath: '${_audio}ha_word_p3_3.mp3', hotspot: WordHotspot(left: 0.04, top: 0.58, right: 0.50, bottom: 0.80), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
-          WordItem(word: 'حُلُم',  cardImagePath: '${_dir}ha_words_p3_card_4.webp', cardHeight: 380, audioPath: '${_audio}ha_word_p3_4.mp3', hotspot: WordHotspot(left: 0.52, top: 0.08, right: 0.97, bottom: 0.32), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
+          WordItem(word: 'حِمَار',   cardImagePath: 'assets/images/lessons/ha/ha_word_himaar.webp', cardHeight: 474, audioPath: '${_audio}ha_word_p3_1.mp3', hotspot: WordHotspot(left: 0.500, top: 0.200, right: 0.930, bottom: 0.530), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
+          WordItem(word: 'بَلَح', cardImagePath: '${_dir}ha_words_p3_card_2.webp', cardHeight: 474, audioPath: '${_audio}ha_word_p3_2.mp3', hotspot: WordHotspot(left: 0.140, top: 0.250, right: 0.480, bottom: 0.530), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
+          WordItem(word: 'حَاتِم',   cardImagePath: 'assets/images/lessons/kha/kha_fatha_khatam.webp', cardHeight: 474, audioPath: '${_audio}ha_word_p3_3.mp3', hotspot: WordHotspot(left: 0.500, top: 0.550, right: 0.850, bottom: 0.720), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
+          WordItem(word: 'تُفَّاحَة',  cardImagePath: '${_dir}ha_words_p3_card_4.webp', cardHeight: 474, audioPath: '${_audio}ha_word_p3_4.mp3', hotspot: WordHotspot(left: 0.140, top: 0.720, right: 0.450, bottom: 0.900), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
         ],
       ),
-      // صفحة 4: نَحْل، بَحْر، فَرَح، صَحْن
+      // صفحة 4: لُحُوم (أحمر)، حَمَامَة (برتقالي)، حَدِيقَة (أخضر)، نَحِيف (أزرق)
       WordsPage(
         listImagePath: '${_dir}ha_words_p4_list.webp',
-        listImageHeight: 503,
+        listImageHeight: 474,
         words: [
-          WordItem(word: 'نَحْل',  cardImagePath: 'assets/images/lessons/ha/sounds/bahr.webp', cardHeight: 380, audioPath: '${_audio}ha_word_p4_1.mp3', hotspot: WordHotspot(left: 0.04, top: 0.08, right: 0.50, bottom: 0.32), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
-          WordItem(word: 'بَحْر',  cardImagePath: 'assets/images/lessons/ha/ha_word_haal2.webp', cardHeight: 380, audioPath: '${_audio}ha_word_p4_2.mp3', hotspot: WordHotspot(left: 0.04, top: 0.33, right: 0.50, bottom: 0.57), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
-          WordItem(word: 'فَرَح',  cardImagePath: 'assets/images/lessons/ha/ha_word_heela2.webp', cardHeight: 380, audioPath: 'audio/lessons/ha/sounds/word_farah.mp3', hotspot: WordHotspot(left: 0.04, top: 0.58, right: 0.50, bottom: 0.80), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
-          WordItem(word: 'صَحْن',  cardImagePath: '${_dir}ha_words_p4_card_4.webp', cardHeight: 380, audioPath: 'audio/lessons/ha/sounds/word_nahl.mp3', hotspot: WordHotspot(left: 0.52, top: 0.08, right: 0.97, bottom: 0.32), speakerOffset: Offset(0.15, 0.82), closeOffset: Offset(0.85, 0.08)),
+          WordItem(word: 'لُحُوم',  cardImagePath: 'assets/images/lessons/ha/sounds/bahr.webp', cardHeight: 474, audioPath: '${_audio}ha_word_p4_1.mp3', hotspot: WordHotspot(left: 0.500, top: 0.200, right: 0.930, bottom: 0.530), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
+          WordItem(word: 'حَمَامَة',  cardImagePath: 'assets/images/lessons/ha/ha_word_haal2.webp', cardHeight: 474, audioPath: '${_audio}ha_word_p4_2.mp3', hotspot: WordHotspot(left: 0.140, top: 0.250, right: 0.480, bottom: 0.530), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
+          WordItem(word: 'حَدِيقَة',  cardImagePath: 'assets/images/lessons/ha/ha_word_heela2.webp', cardHeight: 474, audioPath: 'audio/lessons/dal/final/dal_word_p2_2.mp3', hotspot: WordHotspot(left: 0.500, top: 0.550, right: 0.850, bottom: 0.720), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
+          WordItem(word: 'نَحِيف',  cardImagePath: '${_dir}ha_words_p4_card_4.webp', cardHeight: 474, audioPath: '${_gamesAudio}fishing/ha/ha_fishing_1.mp3', hotspot: WordHotspot(left: 0.140, top: 0.720, right: 0.450, bottom: 0.900), speakerOffset: Offset(0.163, 0.338), closeOffset: Offset(0.763, 0.338)),
         ],
       ),
-      
     ],
   ),
 
@@ -417,10 +416,10 @@ const LetterUnitManifest haManifest = LetterUnitManifest(
         wordY: 175,
         wordW: 384,
         wordH: 125,
-        cardCx: 68,
-        cardCyList: [94, 219, 347],
-        cardW: 114,
-        cardH: 92,
+        cardCx: 64,
+        cardCyList: [107, 230, 357],
+        cardW: 108,
+        cardH: 96,
         options: [
           GameZoneChoice(label: 'بَقَرَة', isCorrect: false),
           GameZoneChoice(label: 'خُبْز', isCorrect: false),
@@ -445,10 +444,10 @@ const LetterUnitManifest haManifest = LetterUnitManifest(
         wordY: 175,
         wordW: 384,
         wordH: 125,
-        cardCx: 68,
-        cardCyList: [94, 219, 347],
-        cardW: 114,
-        cardH: 92,
+        cardCx: 64,
+        cardCyList: [107, 230, 357],
+        cardW: 108,
+        cardH: 96,
         options: [
           GameZoneChoice(label: 'نَحِيف', isCorrect: true),
           GameZoneChoice(label: 'أَرْنَب', isCorrect: false),
@@ -473,10 +472,10 @@ const LetterUnitManifest haManifest = LetterUnitManifest(
         wordY: 175,
         wordW: 384,
         wordH: 125,
-        cardCx: 68,
-        cardCyList: [94, 219, 347],
-        cardW: 114,
-        cardH: 92,
+        cardCx: 64,
+        cardCyList: [107, 230, 357],
+        cardW: 108,
+        cardH: 96,
         options: [
           GameZoneChoice(label: 'بَطَّة', isCorrect: false),
           GameZoneChoice(label: 'بُرْج', isCorrect: false),

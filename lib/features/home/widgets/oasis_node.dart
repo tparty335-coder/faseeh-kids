@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 enum NodeStatus { locked, unlocked, current, completed }
 
@@ -25,8 +26,22 @@ class OasisNode extends StatelessWidget {
     final bool isCompleted = status == NodeStatus.completed;
 
     final double nodeSize = (MediaQuery.sizeOf(context).width * 0.18).clamp(64.0, 96.0);
+    final statusLabel = isLocked
+        ? 'مغلق'
+        : isPremiumLocked
+            ? 'يتطلب اشتراكاً'
+            : isCompleted
+                ? 'مكتمل'
+                : isCurrent
+                    ? 'الحرف الحالي'
+                    : 'متاح';
 
-    Widget node = GestureDetector(
+    Widget node = Semantics(
+      button: !isLocked,
+      enabled: !isLocked,
+      excludeSemantics: true,
+      label: 'حرف ${letter == 'ه' ? 'هـ' : letter}، $statusLabel',
+      child: GestureDetector(
       onTap: isLocked ? null : onTap,
       child: Container(
         width: nodeSize,
@@ -59,6 +74,7 @@ class OasisNode extends StatelessWidget {
         ),
         child: Stack(
           alignment: Alignment.center,
+          clipBehavior: Clip.none,
           children: [
             // Oasis background decoration (pool/sand)
             if (!isLocked)
@@ -86,7 +102,7 @@ class OasisNode extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.all(4),
                   decoration: const BoxDecoration(
-                    color: AppColors.success,
+                    color: AppSemanticColors.greenDeep,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(Icons.check, color: Colors.white, size: 16),
@@ -129,6 +145,7 @@ class OasisNode extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
 
     if (isCurrent) {

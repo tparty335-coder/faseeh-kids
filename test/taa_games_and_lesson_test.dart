@@ -120,7 +120,7 @@ void main() {
       await tester.tap(gestures.at(1));
       await tester.pump(const Duration(milliseconds: 50));
       expect(find.byIcon(Icons.cancel_rounded), findsOneWidget);
-      expect(find.textContaining('⭐ 0'), findsOneWidget);
+      expect(find.bySemanticsLabel('الجولة 1 من 3، النقاط 0'), findsOneWidget);
 
       // Drain pending wrong-audio timeout + rebuild
       await tester.pump(const Duration(seconds: 4));
@@ -130,7 +130,7 @@ void main() {
       await tester.tap(gestures.at(0));
       await tester.pump(const Duration(milliseconds: 50));
       expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
-      expect(find.textContaining('⭐ 1'), findsOneWidget);
+      expect(find.bySemanticsLabel('الجولة 1 من 3، النقاط 1'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 6));
@@ -159,7 +159,7 @@ void main() {
       // Tap cell index 2 (تْ) -> gesture index 3
       await tester.tap(gestures.at(3));
       await tester.pump(const Duration(milliseconds: 50));
-      expect(find.textContaining('⭐ 1'), findsOneWidget);
+      expect(find.bySemanticsLabel('الجولة 1 من 4، النقاط 1'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 8));
@@ -187,7 +187,7 @@ void main() {
       // Tap bottom circle (index 2 = تِمْسَاح)
       await tester.tap(gestures.at(2));
       await tester.pump(const Duration(milliseconds: 50));
-      expect(find.textContaining('⭐ 1'), findsOneWidget);
+      expect(find.bySemanticsLabel('الجولة 1 من 3، النقاط 1'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 8));

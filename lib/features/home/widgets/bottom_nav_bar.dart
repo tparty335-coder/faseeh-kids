@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
@@ -59,8 +60,8 @@ class OasisBottomNavBar extends StatelessWidget {
               backgroundColor: Colors.transparent,
               elevation: 0,
               type: BottomNavigationBarType.fixed,
-              selectedItemColor: AppColors.primary,
-              unselectedItemColor: Colors.grey.shade600,
+              selectedItemColor: AppSemanticColors.amberDeep,
+              unselectedItemColor: AppSemanticColors.slateMuted,
               selectedFontSize: labelSize,
               unselectedFontSize: (labelSize - 1).clamp(10.0, 14.0),
               selectedLabelStyle: const TextStyle(
@@ -92,6 +93,7 @@ class OasisBottomNavBar extends StatelessWidget {
                 return BottomNavigationBarItem(
                   icon: icon,
                   label: item['label'] as String,
+                  tooltip: item['label'] as String,
                 );
               }),
             ),

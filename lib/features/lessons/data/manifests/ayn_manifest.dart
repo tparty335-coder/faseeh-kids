@@ -7,7 +7,6 @@ const String _audio = 'audio/lessons/ayn/final/';
 const String _soundsAudio = 'audio/lessons/ayn/sounds/';
 const String _vowelsAudio = 'audio/letters/short_vowels/';
 const String _maddAudio = 'audio/letters/long_vowels/';
-const String _coreAudio = 'audio/letters/core/';
 const String _gamesDir = 'assets/images/games/';
 const String _gamesAudio = 'audio/games/';
 
@@ -139,7 +138,7 @@ const LetterUnitManifest aynManifest = LetterUnitManifest(
 
   tracing: TracingSpec(
     letterChar: 'ع',
-    audioIntroPath: '${_audio}ayn_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/ain_name.mp3',
     stepImagePaths: [
       '${_dir}ayn_write_step_1.webp',
       'assets/images/lessons/ayn/ayn_trace_start.webp',
@@ -153,7 +152,7 @@ const LetterUnitManifest aynManifest = LetterUnitManifest(
         displayForm: 'ع',
         exampleWord: 'ذِرَاع',
         exampleEmoji: '💪',
-        audioPath: '${_audio}ayn_trace_isolated.mp3',
+        audioPath: 'audio/letters/core/ain_name.mp3',
         imagePath: 'assets/images/lessons/ayn/ayn_write_step_1.webp',
       ),
       TracingPositionSpec(
@@ -162,7 +161,7 @@ const LetterUnitManifest aynManifest = LetterUnitManifest(
         displayForm: 'عـ',
         exampleWord: 'عُصْفُور',
         exampleEmoji: '🐦',
-        audioPath: '${_coreAudio}ain_pos_start.mp3',
+        audioPath: 'audio/letters/core/ain_name.mp3',
         imagePath: '${_dir}ayn_trace_start.webp',
       ),
       TracingPositionSpec(
@@ -171,7 +170,7 @@ const LetterUnitManifest aynManifest = LetterUnitManifest(
         displayForm: 'ـعـ',
         exampleWord: 'مَسْعُود',
         exampleEmoji: '👦',
-        audioPath: '${_coreAudio}ain_pos_middle.mp3',
+        audioPath: 'audio/letters/core/ain_name.mp3',
         imagePath: '${_dir}ayn_trace_middle.webp',
       ),
       TracingPositionSpec(
@@ -180,7 +179,7 @@ const LetterUnitManifest aynManifest = LetterUnitManifest(
         displayForm: 'ـع',
         exampleWord: 'ضِلْع',
         exampleEmoji: '🦴',
-        audioPath: '${_coreAudio}ain_pos_end.mp3',
+        audioPath: 'audio/letters/core/ain_name.mp3',
         imagePath: '${_dir}ayn_trace_end.webp',
       ),
     ],
@@ -232,7 +231,6 @@ const LetterUnitManifest aynManifest = LetterUnitManifest(
   ),
 
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingPromptAudio: '${_gamesAudio}fishing/ayn/ayn_fishing_prompt.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/ayn/ayn_beehive_prompt.mp3',
@@ -460,9 +458,9 @@ const LetterUnitManifest aynManifest = LetterUnitManifest(
         wrongRevealAudioPath: '${_gamesAudio}coloring/ayn/ayn_wrong_reveal_2.mp3',
         wordAudioPath: '${_gamesAudio}coloring/ayn/ayn_word_2.mp3',
         options: [
-          GameZoneChoice(label: 'يَبِيعُ', isCorrect: false),
+          GameZoneChoice(label: 'يَسْبَح', isCorrect: false),
           GameZoneChoice(label: 'مَسْعُود', isCorrect: true),
-          GameZoneChoice(label: 'مِسْمَار', isCorrect: false),
+          GameZoneChoice(label: 'مَسْعَد', isCorrect: false),
         ],
         slices: [
           ColoringSlice(maskImagePath: '${_gamesDir}coloring/ayn/ayn_coloring_round_2_slice_1.webp', color: Color(0xFF1565C0)),

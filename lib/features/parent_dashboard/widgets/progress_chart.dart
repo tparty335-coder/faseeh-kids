@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class ProgressChart extends StatefulWidget {
   final List<double> weeklyMinutes; // Length 7, Sat-Fri
+  final List<String>? dayLabels;
 
   const ProgressChart({
     super.key,
     required this.weeklyMinutes,
+    this.dayLabels,
   });
 
   @override
@@ -21,8 +22,9 @@ class _ProgressChartState extends State<ProgressChart> {
         ? 1.0
         : widget.weeklyMinutes.reduce((a, b) => a > b ? a : b);
     final chartMax = maxMinutes < 10 ? 10.0 : maxMinutes * 1.2;
-    
-    final days = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+
+    final days = widget.dayLabels ??
+        const ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
 
     return Container(
       height: 200,
@@ -39,38 +41,42 @@ class _ProgressChartState extends State<ProgressChart> {
         ],
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: List.generate(7, (index) {
           final minutes = index < widget.weeklyMinutes.length ? widget.weeklyMinutes[index] : 0.0;
           final heightFactor = minutes / chartMax;
-          
-          return Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Text(
-                '${minutes.toInt()}',
-                style: const TextStyle(fontSize: 10, color: Colors.grey),
-              ),
-              const SizedBox(height: 4),
-              Container(
-                width: 24,
-                height: 120 * heightFactor,
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(4),
+
+          return Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text(
+                  '${minutes.toInt()}',
+                  style: TextStyle(fontSize: 10, color: Colors.grey.shade700),
                 ),
-              ).animate().scaleY(
-                duration: 500.ms,
-                curve: Curves.easeOutBack,
-                alignment: Alignment.bottomCenter,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                days[index],
-                style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
-              ),
-            ],
+                const SizedBox(height: 4),
+                Container(
+                  width: 24,
+                  height: 120 * heightFactor,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFB45309),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ).animate().scaleY(
+                  duration: 500.ms,
+                  curve: Curves.easeOutBack,
+                  alignment: Alignment.bottomCenter,
+                ),
+                const SizedBox(height: 8),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    days[index],
+                    style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
+            ),
           );
         }),
       ),

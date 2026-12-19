@@ -414,6 +414,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         roundEndPraiseAudio: 'audio/feedback/wow.mp3',
         imgW: 1353,
         imgH: 800,
+        sourceTrim: EdgeInsets.fromLTRB(0, 36, 10, 26),
         zones: [
           GameZoneChoice(label: 'أَكَلَ', isCorrect: true, px: 185, py: 515, w: 320, h: 150),
           GameZoneChoice(label: 'بُرْجٌ', isCorrect: false, px: 525, py: 445, w: 320, h: 150),
@@ -429,6 +430,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         roundEndPraiseAudio: 'audio/feedback/wow.mp3',
         imgW: 1352,
         imgH: 799,
+        sourceTrim: EdgeInsets.fromLTRB(0, 36, 10, 26),
         zones: [
           GameZoneChoice(label: 'تِينٌ', isCorrect: false, px: 185, py: 515, w: 320, h: 150),
           GameZoneChoice(label: 'خَرَجَ', isCorrect: false, px: 525, py: 445, w: 320, h: 150),
@@ -444,6 +446,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         roundEndPraiseAudio: 'audio/feedback/wow.mp3',
         imgW: 1356,
         imgH: 798,
+        sourceTrim: EdgeInsets.fromLTRB(0, 36, 10, 26),
         zones: [
           GameZoneChoice(label: 'ذَيْلٌ', isCorrect: false, px: 185, py: 515, w: 320, h: 150),
           GameZoneChoice(label: 'رَأْسٌ', isCorrect: true, px: 525, py: 445, w: 320, h: 150),
@@ -459,6 +462,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         roundEndPraiseAudio: 'audio/feedback/wow.mp3',
         imgW: 1350,
         imgH: 796,
+        sourceTrim: EdgeInsets.fromLTRB(0, 36, 10, 26),
         zones: [
           GameZoneChoice(label: 'جَمَلٌ', isCorrect: false, px: 185, py: 515, w: 320, h: 150),
           GameZoneChoice(label: 'نَحْلَةٌ', isCorrect: false, px: 525, py: 445, w: 320, h: 150),
@@ -475,6 +479,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         praiseAudio: 'audio/stories/alif_correct.mp3',
         imgW: 1359,
         imgH: 802,
+        sourceTrim: EdgeInsets.fromLTRB(0, 60, 10, 28),
         speakerPx: 820,
         speakerPy: 230,
         cells: [
@@ -491,6 +496,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         praiseAudio: 'audio/feedback/great.mp3',
         imgW: 1358,
         imgH: 796,
+        sourceTrim: EdgeInsets.fromLTRB(0, 60, 10, 28),
         speakerPx: 820,
         speakerPy: 230,
         cells: [
@@ -507,6 +513,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         praiseAudio: 'audio/feedback/smart.mp3',
         imgW: 1356,
         imgH: 795,
+        sourceTrim: EdgeInsets.fromLTRB(0, 60, 10, 28),
         speakerPx: 820,
         speakerPy: 230,
         cells: [
@@ -523,6 +530,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         praiseAudio: 'audio/stories/alif_correct.mp3',
         imgW: 1358,
         imgH: 789,
+        sourceTrim: EdgeInsets.fromLTRB(0, 60, 10, 28),
         speakerPx: 820,
         speakerPy: 230,
         cells: [
@@ -542,6 +550,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         praiseAudio: 'audio/stories/alif_correct.mp3',
         imgW: 1350,
         imgH: 796,
+        sourceTrim: EdgeInsets.fromLTRB(0, 46, 8, 26),
         zones: [
           GameZoneChoice(label: 'بَقَرَةٌ', isCorrect: false, px: 225, py: 130),
           GameZoneChoice(label: 'كَلْبٌ', isCorrect: false, px: 472, py: 365),
@@ -561,6 +570,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         praiseAudio: 'audio/feedback/smart.mp3',
         imgW: 1353,
         imgH: 798,
+        sourceTrim: EdgeInsets.fromLTRB(0, 46, 8, 26),
         zones: [
           GameZoneChoice(label: 'دُبٌّ', isCorrect: false, px: 225, py: 130),
           GameZoneChoice(
@@ -580,6 +590,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         praiseAudio: 'audio/feedback/great.mp3',
         imgW: 1347,
         imgH: 791,
+        sourceTrim: EdgeInsets.fromLTRB(0, 46, 8, 26),
         zones: [
           GameZoneChoice(
             label: 'رَأْسٌ',
@@ -602,6 +613,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         praiseAudio: 'audio/stories/alif_correct.mp3',
         imgW: 1343,
         imgH: 797,
+        sourceTrim: EdgeInsets.fromLTRB(0, 0, 0, 24),
         cardPx: 288,
         cardPyList: [178, 360, 560],
         dropPx: 865,
@@ -619,6 +631,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         praiseAudio: 'audio/feedback/great.mp3',
         imgW: 1343,
         imgH: 793,
+        sourceTrim: EdgeInsets.fromLTRB(0, 0, 0, 24),
         cardPx: 288,
         cardPyList: [178, 360, 560],
         dropPx: 865,
@@ -636,6 +649,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         praiseAudio: 'audio/feedback/smart.mp3',
         imgW: 1343,
         imgH: 799,
+        sourceTrim: EdgeInsets.fromLTRB(0, 0, 0, 24),
         cardPx: 288,
         cardPyList: [178, 360, 560],
         dropPx: 865,
@@ -653,6 +667,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         praiseAudio: 'audio/stories/alif_correct.mp3',
         imgW: 1343,
         imgH: 792,
+        sourceTrim: EdgeInsets.fromLTRB(0, 0, 0, 24),
         cardPx: 288,
         cardPyList: [178, 360, 560],
         dropPx: 865,
@@ -670,6 +685,7 @@ const LetterUnitManifest alifManifest = LetterUnitManifest(
         praiseAudio: 'audio/feedback/great.mp3',
         imgW: 1346,
         imgH: 798,
+        sourceTrim: EdgeInsets.fromLTRB(0, 0, 0, 24),
         cardPx: 288,
         cardPyList: [178, 360, 560],
         dropPx: 865,

@@ -1,3 +1,6 @@
+import 'package:faseeh_kids/features/lessons/data/all_letter_manifests.dart';
+import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
+
 class Story {
   final String id;
   final String title;
@@ -18,9 +21,9 @@ class Story {
   });
 }
 
-/// مكتبة قصص فصيح المصورة والمنطوقة بصوت بشري أصيل من الأسطوانات التعليمية (صفر TTS)
-final List<Story> storiesData = [
-  const Story(
+/// القصص الست المميّزة ذات العناوين المحرّرة يدوياً بصوت بشري أصيل (صفر TTS).
+const List<Story> _featuredStories = [
+  Story(
     id: 'story_1',
     title: 'قصة حرف الألف — أَحْمَدُ وَالْأَرْنَبُ',
     letterTag: 'أ',
@@ -44,7 +47,7 @@ final List<Story> storiesData = [
       'audio/stories/alif_nasheed.mp3',
     ],
   ),
-  const Story(
+  Story(
     id: 'story_2',
     title: 'قصة حرف الباء — بَاسِمٌ وَالْبُحَيْرَةُ',
     letterTag: 'ب',
@@ -68,7 +71,7 @@ final List<Story> storiesData = [
       'audio/stories/baa_story_6.mp3',
     ],
   ),
-  const Story(
+  Story(
     id: 'story_3',
     title: 'قصة حرف الجيم — جَمَالٌ وَالْجَمَلُ',
     letterTag: 'ج',
@@ -92,7 +95,7 @@ final List<Story> storiesData = [
       'audio/lessons/jeem/final/jeem_nasheed.mp3',
     ],
   ),
-  const Story(
+  Story(
     id: 'story_taa',
     title: 'قصة حرف التاء — تَامِرٌ وَالتُّفَّاحُ',
     letterTag: 'ت',
@@ -113,7 +116,7 @@ final List<Story> storiesData = [
       'audio/lessons/taa/final/taa_nasheed.mp3',
     ],
   ),
-  const Story(
+  Story(
     id: 'story_ha',
     title: 'قصة حرف الحاء — حُسَامٌ وَالْحِصَانُ',
     letterTag: 'ح',
@@ -134,7 +137,7 @@ final List<Story> storiesData = [
       'audio/lessons/ha/final/ha_nasheed.mp3',
     ],
   ),
-  const Story(
+  Story(
     id: 'story_seen',
     title: 'قصة حرف السين — سَمِيرٌ وَالسَّمَكَةُ',
     letterTag: 'س',
@@ -156,3 +159,62 @@ final List<Story> storiesData = [
     ],
   ),
 ];
+
+Story _buildStoryFromManifest(LetterUnitManifest m, int orderIndex) {
+  final scenes = m.story.scenes;
+  final pages = <String>[];
+  final images = <String>[];
+  final audios = <String>[];
+
+  final letterHeading = m.unitTitle.split('|').last.trim();
+  for (int i = 0; i < scenes.length; i++) {
+    final scene = scenes[i];
+    if (scene.imagePath.isEmpty) continue;
+    images.add(scene.imagePath);
+    audios.add(scene.audioPath);
+    if (scene.captionText != null && scene.captionText!.trim().isNotEmpty) {
+      pages.add(scene.captionText!.trim());
+    } else if (scene.isNasheed) {
+      pages.add('نَشِيدُ $letterHeading — اسْتَمِعْ وَرَدِّدْ مَعَ الْأَصْدِقَاءِ.');
+    } else {
+      pages.add('الْمَشْهَدُ ${i + 1} مِنْ قِصَّةِ $letterHeading — اضْغَطْ عَلَى الصَّوْتِ لِلِاسْتِمَاعِ.');
+    }
+  }
+
+  final difficulty = orderIndex < 7 ? 1 : (orderIndex < 18 ? 2 : 3);
+  return Story(
+    id: 'story_letter_${m.letter}',
+    title: 'قصة $letterHeading',
+    letterTag: m.letter == 'ه' ? 'هـ' : m.letter,
+    difficultyLevel: difficulty,
+    pages: pages,
+    pageImages: images,
+    pageAudios: audios,
+  );
+}
+
+/// مكتبة القصص الكاملة (28 قصة بشرية مصوّرة ومنطوقة دون أي أصول مولَّدة):
+/// تبدأ بالقصص الـ 6 المميّزة وتضم تلقائياً قصص جميع الحروف الـ 28 من المانيفستات.
+final List<Story> storiesData = _buildAllStories();
+
+List<Story> _buildAllStories() {
+  final list = <Story>[..._featuredStories];
+  final existingLetters = _featuredStories
+      .map((s) => s.letterTag)
+      .whereType<String>()
+      .toSet();
+
+  for (int i = 0; i < allCurriculumManifests.length; i++) {
+    final m = allCurriculumManifests[i];
+    final tag = m.letter == 'ه' ? 'هـ' : m.letter;
+    if (existingLetters.contains(m.letter) || existingLetters.contains(tag)) {
+      continue;
+    }
+    if (m.story.scenes.isEmpty) continue;
+    final built = _buildStoryFromManifest(m, i);
+    if (built.pages.isNotEmpty) {
+      list.add(built);
+    }
+  }
+  return List<Story>.unmodifiable(list);
+}

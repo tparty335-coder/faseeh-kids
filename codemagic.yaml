@@ -1,0 +1,38 @@
+# Codemagic CI/CD blueprint for building & signing Faseeh Kids on macOS (iOS App Store).
+# Prerequisites before enabling:
+#   1. Apple Developer Program membership ($99/year) & App ID `com.faseeh.kids`
+#   2. Replace placeholder RevenueCat iOS key in lib/services/revenue_cat_service.dart
+#      (or pass --dart-define=REVENUECAT_IOS_KEY=appl_xxxx)
+#   3. Add App Store Connect API credentials inside Codemagic environment group `app_store`
+workflows:
+  ios-release:
+    name: Faseeh Kids iOS Release
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      groups:
+        - app_store
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.faseeh.kids
+    scripts:
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Analyze & run unit tests
+        script: |
+          flutter analyze --no-pub
+          flutter test --no-pub
+      - name: Build signed IPA
+        script: |
+          flutter build ipa --release \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

@@ -106,23 +106,45 @@ class _AssessmentSessionScreenState
     super.dispose();
   }
 
+  String? _currentAudioKind; // 'prompt' | 'choice'
+
   Future<void> _playAudio(String? path) async {
     if (path == null || path.isEmpty) return;
     final tk = ++_audioToken;
+    final currentPrompt = _currentIndex < _questions.length
+        ? _questions[_currentIndex].audioPath
+        : null;
+    _currentAudioKind = (path == currentPrompt) ? 'prompt' : 'choice';
     try {
-      await AudioService.instance.stop();
-      if (!mounted || tk != _audioToken) return;
-      await AudioService.instance.playAsset(path, channel: AudioChannel.voice);
-    } catch (_) {}
+      await AudioService.instance.playExclusiveAndWait(
+        path,
+        channel: AudioChannel.voice,
+      );
+      if (mounted && tk == _audioToken) {
+        _currentAudioKind = null;
+      }
+    } catch (_) {
+      // Best-effort cleanup during stop/dispose.
+    }
   }
 
   void _onAttempt({required bool isCorrect}) {
     _currentAttempts++;
+    // إذا كان الطفل قد ضغط على خيار له ملف صوتي الآن، يَصطَفّ التقييم بعد انتهاء صوت الكلمة؛
+    // أما إذا كان سؤال التوجيه القديم ما يزال يعمل بلا صوت خيار، فالتقييم يحل محله فوراً.
+    final shouldInterruptPrompt =
+        _currentAudioKind == 'prompt' && AudioService.instance.isForegroundBusy;
     if (isCorrect) {
-      AudioManager.instance.playFeedback('excellent');
+      AudioManager.instance.playFeedback(
+        'excellent',
+        interruptCurrent: shouldInterruptPrompt,
+      );
     } else {
       _currentHadWrong = true;
-      AudioManager.instance.playFeedback('try_again');
+      AudioManager.instance.playFeedback(
+        'try_again',
+        interruptCurrent: shouldInterruptPrompt,
+      );
       // في الجلسات العلاجية أو بعد أول خطأ، نُظهر التلميح التربوي تلقائياً لمساعدة الطفل
       if (mounted && !_showScaffoldHint) {
         setState(() => _showScaffoldHint = true);
@@ -729,7 +751,7 @@ class _AssessmentSessionScreenState
                               const SizedBox(width: 8),
                               Icon(
                                 _currentIndex < _questions.length - 1
-                                    ? Icons.arrow_back_rounded
+                                    ? Icons.arrow_forward_rounded
                                     : Icons.emoji_events_rounded,
                                 size: 24,
                               ),

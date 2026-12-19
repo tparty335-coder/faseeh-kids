@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/utils/age_group.dart';
 import 'package:faseeh_kids/core/utils/constants.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
+import 'package:faseeh_kids/features/home/logic/home_provider.dart';
 import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
-class NameInputScreen extends StatefulWidget {
+class NameInputScreen extends ConsumerStatefulWidget {
   final AgeGroup ageGroup;
   final int avatarIndex;
   const NameInputScreen({
@@ -19,10 +22,10 @@ class NameInputScreen extends StatefulWidget {
   });
 
   @override
-  State<NameInputScreen> createState() => _NameInputScreenState();
+  ConsumerState<NameInputScreen> createState() => _NameInputScreenState();
 }
 
-class _NameInputScreenState extends State<NameInputScreen> {
+class _NameInputScreenState extends ConsumerState<NameInputScreen> {
   final _controller = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   final _focusNode = FocusNode();
@@ -48,8 +51,27 @@ class _NameInputScreenState extends State<NameInputScreen> {
                 ? 4
                 : (widget.ageGroup == AgeGroup.emerging6to8 ? 7 : 9),
           );
+          box.put('age_group', widget.ageGroup.name);
         }
-      } catch (_) {}
+      } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'name_input_save');
+    }
+
+      // فئة ما قبل المدرسة (3–5 سنوات): يدخل الطفل مباشرة إلى حرف الألف دون اختبار تحديد مستوى
+      if (widget.ageGroup == AgeGroup.preschool3to5) {
+        ref.read(unlockedUnitsProvider.notifier).unlockUpTo(0);
+        context.go(
+          AppRouter.homeMap,
+          extra: {
+            'ageGroup': widget.ageGroup,
+            'avatarIndex': widget.avatarIndex,
+            'name': childName,
+            'startingUnit': 'unit_01_alif',
+            'isNewProfile': true,
+          },
+        );
+        return;
+      }
 
       context.go(
         AppRouter.placementTest,
@@ -78,9 +100,11 @@ class _NameInputScreenState extends State<NameInputScreen> {
         ? _avatarEmojis[widget.avatarIndex]
         : '🦅';
 
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(
         resizeToAvoidBottomInset: true,
         body: Container(
           width: double.infinity,
@@ -105,6 +129,7 @@ class _NameInputScreenState extends State<NameInputScreen> {
                       emoji: '✨',
                       accentColor: const Color(0xFF1A237E),
                       onColoredBackground: true,
+                      showHomeButton: false,
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       onBack: () {
                         if (context.canPop()) {
@@ -184,7 +209,7 @@ class _NameInputScreenState extends State<NameInputScreen> {
                         fontFamily: 'NotoNaskhArabic',
                       ),
                       decoration: InputDecoration(
-                        hintText: 'أكتب اسمك',
+                        hintText: 'اكتب اسمك',
                         hintStyle: TextStyle(
                           fontSize: isTablet ? 32 : 24,
                           color: Colors.grey.shade400,
@@ -231,12 +256,12 @@ class _NameInputScreenState extends State<NameInputScreen> {
                         height: isTablet ? 76 : 66,
                         decoration: BoxDecoration(
                           gradient: const LinearGradient(
-                            colors: [Color(0xFFFFD54F), Color(0xFFFF8F00)],
+                            colors: [Color(0xFF92400E), Color(0xFFB45309)],
                           ),
                           borderRadius: BorderRadius.circular(22),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFFFF8F00).withValues(alpha: 0.5),
+                              color: const Color(0xFF92400E).withValues(alpha: 0.40),
                               blurRadius: 16,
                               offset: const Offset(0, 6),
                             ),
@@ -246,7 +271,9 @@ class _NameInputScreenState extends State<NameInputScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              'التالي',
+                              widget.ageGroup == AgeGroup.preschool3to5
+                                  ? 'هيا نبدأ!'
+                                  : 'التالي',
                               style: TextStyle(
                                 fontSize: isTablet ? 28 : 24,
                                 fontWeight: FontWeight.w900,
@@ -268,6 +295,7 @@ class _NameInputScreenState extends State<NameInputScreen> {
             ),
           ),
         ),
+      ),
       ),
     );
   }

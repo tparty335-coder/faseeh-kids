@@ -1,0 +1,10 @@
+plugins {
+    id 'com.android.asset-pack'
+}
+
+assetPack {
+    packName = "units_6_to_28"
+    dynamicDelivery {
+        deliveryType = "fast-follow"
+    }
+}

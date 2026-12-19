@@ -1,0 +1,410 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+import 'package:faseeh_kids/core/utils/constants.dart';
+
+/// Supported languages for the Parent UI (curriculum stays 100% Arabic).
+enum ParentLocale {
+  ar('ar', 'العربية', true),
+  en('en', 'English', false),
+  fr('fr', 'Français', false);
+
+  final String code;
+  final String nativeLabel;
+  final bool isRtl;
+  const ParentLocale(this.code, this.nativeLabel, this.isRtl);
+
+  static ParentLocale fromCode(String? code) {
+    return ParentLocale.values.firstWhere(
+      (l) => l.code == code,
+      orElse: () => ParentLocale.ar,
+    );
+  }
+}
+
+class ParentLocaleNotifier extends Notifier<ParentLocale> {
+  static const String _storageKey = 'parent_locale_v1';
+
+  @override
+  ParentLocale build() {
+    try {
+      if (Hive.isBoxOpen(AppConstants.parentSettingsBox)) {
+        final saved = Hive.box(AppConstants.parentSettingsBox).get(_storageKey);
+        if (saved is String) {
+          return ParentLocale.fromCode(saved);
+        }
+      }
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'parent_locale_load');
+    }
+    return ParentLocale.ar;
+  }
+
+  void setLocale(ParentLocale next) {
+    if (state == next) return;
+    state = next;
+    try {
+      if (Hive.isBoxOpen(AppConstants.parentSettingsBox)) {
+        Hive.box(AppConstants.parentSettingsBox).put(_storageKey, next.code);
+      }
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'parent_locale_save');
+    }
+  }
+}
+
+final parentLocaleProvider =
+    NotifierProvider<ParentLocaleNotifier, ParentLocale>(
+  ParentLocaleNotifier.new,
+);
+
+/// Strongly typed AR / EN / FR strings for Parent Gate, Dashboard, and Progress Report.
+class ParentStrings {
+  final ParentLocale locale;
+  const ParentStrings(this.locale);
+
+  bool get isRtl => locale.isRtl;
+
+  String _pick(String ar, String en, String fr) {
+    switch (locale) {
+      case ParentLocale.ar:
+        return ar;
+      case ParentLocale.en:
+        return en;
+      case ParentLocale.fr:
+        return fr;
+    }
+  }
+
+  // Common
+  String get back => _pick('رُجُوعٌ', 'Back', 'Retour');
+  String get home => _pick('الرَّئِيسِيَّةُ', 'Home', 'Accueil');
+  String get cancel => _pick('إلغاء', 'Cancel', 'Annuler');
+  String get save => _pick('حفظ', 'Save', 'Enregistrer');
+  String get add => _pick('إضافة', 'Add', 'Ajouter');
+  String get delete => _pick('حذف', 'Delete', 'Supprimer');
+  String get childName => _pick('اسم الطفل', 'Child name', 'Prénom');
+  String get childAge => _pick('العمر', 'Age', 'Âge');
+  String get years => _pick('سنوات', 'years', 'ans');
+  String get nameTooShort => _pick(
+        'الرجاء إدخال اسم مكوّن من حرفين على الأقل',
+        'Please enter at least 2 characters',
+        'Veuillez saisir au moins 2 caractères',
+      );
+  String formatDays(int days) {
+    if (locale == ParentLocale.ar) {
+      if (days == 1) return 'يوم واحد';
+      if (days == 2) return 'يومان';
+      if (days >= 3 && days <= 10) return '$days أيام';
+      return '$days يوماً';
+    }
+    if (locale == ParentLocale.en) {
+      return days == 1 ? '1 day' : '$days days';
+    }
+    return days == 1 ? '1 jour' : '$days jours';
+  }
+
+  // Parent Gate
+  String get gateTitle => _pick('بَوَّابَةُ الْآبَاءِ', 'Parent Gate', 'Accès parents');
+  String get gateLockedTitle => _pick(
+        'تم قفل الشاشة مؤقتاً',
+        'Screen temporarily locked',
+        'Écran verrouillé temporairement',
+      );
+  String gateLockedWait(String sec) => _pick(
+        'يرجى المحاولة بعد $sec ثانية',
+        'Please try again in $sec seconds',
+        'Réessayez dans $sec secondes',
+      );
+  String get gateHeading => _pick(
+        'هذا القسم مخصص للآباء',
+        'For Parents Only',
+        'Espace réservé aux parents',
+      );
+  String get gateSubtitle => _pick(
+        'يرجى حل المسألة التالية للمتابعة:',
+        'Solve this problem to continue:',
+        'Résolvez ce calcul pour continuer :',
+      );
+  String get gateNoTimer => _pick(
+        'خذ وقتك — لا يوجد عدّاد زمني',
+        'Take your time — no countdown',
+        'Prenez votre temps — sans chrono',
+      );
+  String get gateWrongTry => _pick(
+        'إجابة غير صحيحة، حاول مرة أخرى',
+        'Incorrect answer, try again',
+        'Réponse incorrecte, réessayez',
+      );
+  String get gateBackspaceLabel => _pick('مسح الرقم', 'Delete digit', 'Effacer');
+
+  // Parent Dashboard
+  String get dashboardTitle => _pick(
+        'لَوْحَةُ تَحَكُّمِ الْآبَاءِ',
+        'Parent Dashboard',
+        'Tableau de bord parents',
+      );
+  String get detailedReportTooltip => _pick(
+        'التقرير التفصيلي',
+        'Detailed Report',
+        'Rapport détaillé',
+      );
+  String get activeChildLabel => _pick('الطفل النشط', 'Active child', 'Enfant actif');
+  String get progressReport => _pick('تقرير التقدم', 'Progress Report', 'Rapport de progrès');
+  String get lettersMastered => _pick('الحروف المتقنة', 'Letters mastered', 'Lettres maîtrisées');
+  String outOf28(int n) => _pick('$n من 28', '$n of 28', '$n sur 28');
+  String get timeToday => _pick('الوقت اليوم', 'Time today', 'Temps du jour');
+  String minutes(int m) => _pick('$m دقيقة', '$m min', '$m min');
+  String get accuracy => _pick('الدقة', 'Accuracy', 'Précision');
+  String get streak => _pick('الاستمرارية', 'Streak', 'Série');
+  String get assessmentTitle => _pick(
+        'مركز القياس والخطة العلاجية',
+        'Assessment & Practice Clinic',
+        'Évaluation & révision',
+      );
+  String assessmentSummaryHint({
+    required bool hasWeaknesses,
+    required bool hasQuestions,
+    required String fallbackAr,
+  }) {
+    if (locale == ParentLocale.ar) return fallbackAr;
+    if (!hasQuestions) {
+      return _pick(
+        fallbackAr,
+        'Start Unit 1 quiz to diagnose strengths, or open a guided clinic track below.',
+        'Lancez le quiz de l’unité 1 pour évaluer les acquis, ou ouvrez un atelier ciblé.',
+      );
+    }
+    if (!hasWeaknesses) {
+      return _pick(
+        fallbackAr,
+        'Great progress! No weak letters detected right now — keep practicing for fluency.',
+        'Excellent progrès ! Aucune lettre faible détectée pour le moment.',
+      );
+    }
+    return _pick(
+      fallbackAr,
+      'Personalized practice plan ready based on recent quiz answers.',
+      'Un plan de renforcement personnalisé est prêt d’après les derniers résultats.',
+    );
+  }
+  String get localStatsTitle => _pick(
+        'إحصاءات الاستخدام المحلية (آمنة بدون إعلانات)',
+        'Local Usage Summary (Offline & Ad-Free)',
+        'Résumé local (hors ligne, sans pub)',
+      );
+  String localStatsBody(int letters, int missions, int quizzes) => _pick(
+        'حروف مكتملة: $letters • مهام يومية: $missions • اختبارات تحديد مستوى: $quizzes',
+        'Lessons done: $letters • Daily missions: $missions • Placements: $quizzes',
+        'Leçons : $letters • Missions : $missions • Évaluations : $quizzes',
+      );
+  String get backupCopyBtn => _pick(
+        'نسخ نسخة احتياطية كاملة',
+        'Copy Full Backup',
+        'Copier la sauvegarde',
+      );
+  String get backupRestoreBtn => _pick(
+        'استعادة من الحافظة',
+        'Restore Backup',
+        'Restaurer',
+      );
+  String get backupCopiedSnack => _pick(
+        'تم نسخ النسخة الاحتياطية لجميع الأطفال إلى الحافظة بأمان.',
+        'Full family backup copied to clipboard.',
+        'Sauvegarde complète copiée dans le presse-papiers.',
+      );
+  String get backupRestoredSnack => _pick(
+        'تمت استعادة بيانات جميع الأطفال والإعدادات بنجاح.',
+        'Family profiles and progress restored successfully.',
+        'Profils et progrès restaurés avec succès.',
+      );
+  String get backupInvalidSnack => _pick(
+        'لم يُعثر على نسخة احتياطية صالحة أو أن الرمز غير متطابق.',
+        'No valid backup found or checksum mismatch.',
+        'Sauvegarde invalide ou somme de contrôle incorrecte.',
+      );
+  String unitsDone(int n) => _pick('$n / 4 وحدات', '$n / 4 units', '$n / 4 unités');
+  String get unitExams => _pick('اختبارات الوحدات', 'Unit Quizzes', 'Quiz d’unité');
+  String get remedialClinic => _pick(
+        'عيادة التقوية والإتقان',
+        'Mastery Clinic',
+        'Atelier de renforcement',
+      );
+  String get appSettings => _pick('إعدادات التطبيق', 'App Settings', 'Paramètres');
+  String get parentLanguageLabel => _pick(
+        'لغة واجهة ولي الأمر',
+        'Parent UI Language',
+        'Langue de l’espace parent',
+      );
+  String get parentLanguageHint => _pick(
+        'المنهج الدراسي للأطفال يبقى عربياً 100%',
+        'Children’s curriculum remains 100% Arabic',
+        'Le programme enfant reste 100% en arabe',
+      );
+  String dailyLimitTitle(int m) => _pick(
+        'وقت الاستخدام اليومي: $m دقيقة',
+        'Daily time limit: $m min',
+        'Limite quotidienne : $m min',
+      );
+  String usedToday(int used, int eff, int bonus) => _pick(
+        'المستخدم اليوم: $used من أصل $eff دقيقة${bonus > 0 ? ' (شامل +$bonus إضافية)' : ''}',
+        'Used today: $used of $eff min${bonus > 0 ? ' (incl. +$bonus bonus)' : ''}',
+        'Utilisé : $used sur $eff min${bonus > 0 ? ' (+$bonus bonus)' : ''}',
+      );
+  String get add15Min => _pick('+15 دقيقة اليوم', '+15 min today', '+15 min aujourd’hui');
+  String get added15Snack => _pick(
+        'تمت إضافة 15 دقيقة لليوم فقط.',
+        'Added 15 extra minutes for today.',
+        '15 minutes ajoutées pour aujourd’hui.',
+      );
+  String get resetTimer => _pick('تصفير العداد', 'Reset timer', 'Réinitialiser');
+  String get resetTimerSnack => _pick(
+        'تم تصفير عدّاد الاستخدام لهذا اليوم.',
+        'Today’s usage timer has been reset.',
+        'Le compteur du jour a été réinitialisé.',
+      );
+  String get sfxTitle => _pick('المؤثرات الصوتية', 'Sound Effects', 'Effets sonores');
+  String get sfxDesc => _pick(
+        'تشغيل أصوات التطبيق والتفاعلات',
+        'Play interaction sound effects',
+        'Activer les sons d’interaction',
+      );
+  String get musicTitle => _pick('الموسيقى الخلفية', 'Background Music', 'Musique de fond');
+  String get musicDesc => _pick(
+        'تشغيل الموسيقى الهادئة أثناء التعلم',
+        'Play calm music while learning',
+        'Jouer une musique douce',
+      );
+  String get nightTitle => _pick('الوضع الليلي', 'Dark Mode', 'Mode sombre');
+  String get nightDesc => _pick(
+        'تغيير ألوان التطبيق لتكون مريحة للعين',
+        'Use eye-friendly dark colors',
+        'Utiliser des couleurs reposantes',
+      );
+  String get unlockAllTitle => _pick(
+        'فتح جميع الحروف للمراجعة الحرة',
+        'Unlock all 28 letters',
+        'Débloquer les 28 lettres',
+      );
+  String get unlockAllDesc => _pick(
+        'السماح للطفل أو المعلم بتصفح جميع الحروف الـ 28 دون تقيد بالتسلسل',
+        'Allow browsing all 28 letters without sequence lock',
+        'Parcourir les 28 lettres librement',
+      );
+  String get accountsPrivacy => _pick(
+        'إدارة الحسابات والخصوصية',
+        'Profiles & Privacy',
+        'Profils et confidentialité',
+      );
+  String addChildCount(int count, int max) => _pick(
+        'إضافة طفل جديد ($count/$max)',
+        'Add new child ($count/$max)',
+        'Ajouter un enfant ($count/$max)',
+      );
+  String get maxChildrenReached => _pick(
+        'الحد الأقصى 5 أطفال لكل جهاز.',
+        'Maximum of 5 child profiles per device.',
+        'Maximum de 5 profils enfants par appareil.',
+      );
+  String get editChild => _pick('تعديل بيانات الطفل', 'Edit child profile', 'Modifier le profil');
+  String get deleteActiveChild => _pick(
+        'حذف ملف الطفل الحالي',
+        'Remove active child profile',
+        'Supprimer ce profil enfant',
+      );
+  String get retakePlacement => _pick(
+        'إعادة اختبار تحديد المستوى',
+        'Retake placement quiz',
+        'Refaire le test de niveau',
+      );
+  String get privacyPolicy => _pick('سياسة الخصوصية', 'Privacy Policy', 'Confidentialité');
+  String get termsOfUse => _pick('شروط الاستخدام', 'Terms of Use', 'Conditions');
+  String get deleteAccount => _pick(
+        'حذف جميع البيانات',
+        'Reset all data',
+        'Tout réinitialiser',
+      );
+  String get deleteDialogTitle => _pick(
+        'حذف الحساب وبيانات الأطفال',
+        'Delete all profiles and progress',
+        'Supprimer tous les profils',
+      );
+  String get deleteDialogBody => _pick(
+        'هل أنت متأكد من حذف جميع ملفات الأطفال وبيانات التقدم والنجوم نهائياً من هذا الجهاز؟ لا يمكن التراجع عن هذا الإجراء.',
+        'This permanently deletes all child profiles, progress, and stars on this device. This cannot be undone.',
+        'Tous les profils, progrès et étoiles seront définitivement supprimés de cet appareil.',
+      );
+  String get confirmDeleteAll => _pick(
+        'نعم، احذف جميع البيانات',
+        'Yes, delete everything',
+        'Oui, tout supprimer',
+      );
+  String get deletedAllSnack => _pick(
+        'تم حذف جميع بيانات الحساب بنجاح.',
+        'All account data has been deleted.',
+        'Toutes les données ont été supprimées.',
+      );
+  String switchedProfileSnack(String name) => _pick(
+        'تم التبديل إلى ملف: $name',
+        'Switched to: $name',
+        'Profil actif : $name',
+      );
+  String get addDialogTitle => _pick('إضافة طفل جديد', 'Add New Child', 'Nouvel enfant');
+  String get editDialogTitle => _pick('تعديل بيانات الطفل', 'Edit Child', 'Modifier l’enfant');
+  String get confirmDeleteOneTitle => _pick(
+        'حذف ملف الطفل',
+        'Remove child profile',
+        'Supprimer ce profil',
+      );
+  String confirmDeleteOneBody(String name) => _pick(
+        'سيتم حذف تقدّم "$name" فقط مع بقاء بقية الأطفال دون تغيير.',
+        'Only "$name"\'s progress will be removed. Other siblings are untouched.',
+        'Seuls les progrès de « $name » seront supprimés.',
+      );
+
+  // Progress Report
+  String get reportTitle => _pick(
+        'تَقْرِيرُ التَّقَدُّمِ التَّفْصِيلِيُّ',
+        'Detailed Progress Report',
+        'Rapport détaillé',
+      );
+  String get weeklyActivity => _pick(
+        'النشاط الأسبوعي (دقائق)',
+        'Weekly Activity (minutes)',
+        'Activité hebdomadaire (min)',
+      );
+  List<String> get weekDaysShort => locale == ParentLocale.en
+      ? const ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+      : locale == ParentLocale.fr
+          ? const ['Sam', 'Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven']
+          : const ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+  String get letterMastery => _pick('إتقان الحروف', 'Letter Mastery', 'Maîtrise des lettres');
+  String get strongPoints => _pick('نقاط القوة', 'Strengths', 'Points forts');
+  String get strongEmpty => _pick(
+        'أكمل درساً أو اختباراً بنسبة إتقان 85% لتظهر الحروف المتقنة هنا.',
+        'Complete a lesson or quiz at 85%+ to see mastered letters here.',
+        'Terminez une leçon ou un quiz à 85%+ pour voir les lettres maîtrisées.',
+      );
+  String get needsPractice => _pick('يحتاج إلى تمرين', 'Needs Practice', 'À pratiquer');
+  String get needsPracticeEmpty => _pick(
+        'لا توجد حروف تحتاج إلى تمرين حالياً.',
+        'No letters currently flagged for practice.',
+        'Aucune lettre à renforcer pour le moment.',
+      );
+  String get streakTitle => _pick('الاستمرارية', 'Streak', 'Série active');
+  String streakDesc(int days) => days > 0
+      ? _pick(
+          'تعلّم حقيقي لمدة ${formatDays(days)} متواصلة',
+          'Real learning for ${formatDays(days)} in a row',
+          'Apprentissage continu : ${formatDays(days)}',
+        )
+      : _pick(
+          'ابدأ دقيقة واحدة اليوم لتفعيل سلسلة الاستمرارية!',
+          'Practice 1 minute today to start your streak!',
+          'Pratiquez 1 minute aujourd’hui pour lancer la série !',
+        );
+}
+
+final parentStringsProvider = Provider<ParentStrings>((ref) {
+  return ParentStrings(ref.watch(parentLocaleProvider));
+});

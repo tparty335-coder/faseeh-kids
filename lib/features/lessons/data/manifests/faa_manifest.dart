@@ -7,7 +7,6 @@ const String _audio = 'audio/lessons/faa/final/';
 const String _soundsAudio = 'audio/lessons/faa/sounds/';
 const String _vowelsAudio = 'audio/letters/short_vowels/';
 const String _maddAudio = 'audio/letters/long_vowels/';
-const String _coreAudio = 'audio/letters/core/';
 const String _gamesDir = 'assets/images/games/';
 const String _gamesAudio = 'audio/games/';
 
@@ -149,7 +148,7 @@ const LetterUnitManifest faaManifest = LetterUnitManifest(
 
   tracing: TracingSpec(
     letterChar: 'ف',
-    audioIntroPath: '${_audio}faa_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/faa_name.mp3',
     stepImagePaths: [
       '${_dir}faa_write_step_1.webp',
       'assets/images/lessons/faa/faa_trace_start.webp',
@@ -163,7 +162,7 @@ const LetterUnitManifest faaManifest = LetterUnitManifest(
         displayForm: 'ف',
         exampleWord: 'خَرُوف',
         exampleEmoji: '🐑',
-        audioPath: '${_audio}faa_trace_isolated.mp3',
+        audioPath: 'audio/letters/core/faa_name.mp3',
         imagePath: 'assets/images/lessons/faa/faa_write_step_1.webp',
       ),
       TracingPositionSpec(
@@ -172,7 +171,7 @@ const LetterUnitManifest faaManifest = LetterUnitManifest(
         displayForm: 'فـ',
         exampleWord: 'فَرَاشَة',
         exampleEmoji: '🦋',
-        audioPath: '${_coreAudio}faa_pos_start.mp3',
+        audioPath: 'audio/letters/core/faa_name.mp3',
         imagePath: '${_dir}faa_trace_start.webp',
       ),
       TracingPositionSpec(
@@ -181,7 +180,7 @@ const LetterUnitManifest faaManifest = LetterUnitManifest(
         displayForm: 'ـفـ',
         exampleWord: 'تُفَّاح',
         exampleEmoji: '🍎',
-        audioPath: '${_coreAudio}faa_pos_middle.mp3',
+        audioPath: 'audio/letters/core/faa_name.mp3',
         imagePath: '${_dir}faa_trace_middle.webp',
       ),
       TracingPositionSpec(
@@ -190,7 +189,7 @@ const LetterUnitManifest faaManifest = LetterUnitManifest(
         displayForm: 'ـف',
         exampleWord: 'الضَّيْف',
         exampleEmoji: '🏠',
-        audioPath: '${_coreAudio}faa_pos_end.mp3',
+        audioPath: 'audio/letters/core/faa_name.mp3',
         imagePath: '${_dir}faa_trace_end.webp',
       ),
     ],
@@ -242,7 +241,6 @@ const LetterUnitManifest faaManifest = LetterUnitManifest(
   ),
 
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingPromptAudio: '${_gamesAudio}fishing/faa/faa_fishing_prompt.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/faa/faa_beehive_prompt.mp3',

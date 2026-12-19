@@ -27,3 +27,9 @@ plugins {
 }
 
 include ":app"
+
+// Opt-in Play Asset Delivery pack (`units_6_to_28`, 49.88 MB) for Google Play Internal Testing.
+// Pass `-PenablePad=true` after moving Units 6-28 via tool/pad_cutover_dryrun.ps1.
+if (providers.gradleProperty("enablePad").getOrElse("false") == "true") {
+    include ":units_6_to_28"
+}

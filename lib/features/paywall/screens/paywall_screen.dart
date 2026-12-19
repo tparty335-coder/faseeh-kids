@@ -5,13 +5,18 @@
 // ====================================================
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:faseeh_kids/core/providers/purchase_provider.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
+import 'package:faseeh_kids/core/services/analytics_service.dart';
+import 'package:faseeh_kids/features/paywall/logic/paywall_helpers.dart';
+import 'package:faseeh_kids/services/revenue_cat_service.dart';
 import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
+import 'package:faseeh_kids/shared/widgets/legal_info_dialog.dart';
 
 class PaywallScreen extends ConsumerStatefulWidget {
   const PaywallScreen({super.key});
@@ -21,15 +26,34 @@ class PaywallScreen extends ConsumerStatefulWidget {
 }
 
 class _PaywallScreenState extends ConsumerState<PaywallScreen> {
-  int _selectedIndex = 1; // Default: yearly (best value)
+  String? _selectedPackageId;
   bool _isPurchasing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    AnalyticsService.log(AnalyticsEvent.paywallViewed);
+  }
+
+  Package? _resolveSelectedPackage(List<Package> packages) {
+    if (packages.isEmpty) return null;
+    if (_selectedPackageId != null) {
+      for (final pkg in packages) {
+        if (pkg.identifier == _selectedPackageId) return pkg;
+      }
+    }
+    final defaultIdx = PaywallHelpers.selectDefaultPackageIndex(packages);
+    return packages[defaultIdx];
+  }
 
   @override
   Widget build(BuildContext context) {
     final offeringsAsync = ref.watch(offeringsProvider);
     final size = MediaQuery.of(context).size;
 
-    return PopScope(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: PopScope(
       canPop: context.canPop(),
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
@@ -91,7 +115,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                           offeringsAsync.when(
                             data: (offerings) => _buildPricingSection(offerings),
                             loading: () => _buildPricingPlaceholder(),
-                            error: (_, __) => _buildPricingPlaceholder(),
+                            error: (_, __) => _buildOfferingsUnavailable(),
                           ),
                           const SizedBox(height: 20),
 
@@ -116,6 +140,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           ],
         ),
       ),
+    ),
     ),
   );
 }
@@ -275,22 +300,30 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   }
 
   Widget _buildPricingSection(Offerings? offerings) {
-    // If no RevenueCat offerings yet (test mode), show placeholder prices
     final packages = offerings?.current?.availablePackages ?? [];
 
     if (packages.isEmpty) {
-      return _buildFallbackPricing();
+      return _buildOfferingsUnavailable();
     }
+
+    final selectedPkg = _resolveSelectedPackage(packages);
 
     return Column(
       children: packages.asMap().entries.map((entry) {
         final idx = entry.key;
         final pkg = entry.value;
-        final isSelected = _selectedIndex == idx;
+        final isSelected = selectedPkg?.identifier == pkg.identifier;
         final isBestValue = pkg.packageType == PackageType.annual;
+        final trialLabel = PaywallHelpers.describeFreeTrial(pkg.storeProduct);
+        final savingsPct =
+            PaywallHelpers.computeAnnualSavingsPercent(packages, pkg);
 
-        return GestureDetector(
-          onTap: () => setState(() => _selectedIndex = idx),
+        return Semantics(
+          button: true,
+          selected: isSelected,
+          label: '${PaywallHelpers.packageTitle(pkg.packageType)} ${pkg.storeProduct.priceString}${trialLabel != null ? " - $trialLabel" : ""}',
+          child: GestureDetector(
+            onTap: () => setState(() => _selectedPackageId = pkg.identifier),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 250),
             margin: const EdgeInsets.only(bottom: 12),
@@ -328,49 +361,77 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
-                            _packageTitle(pkg.packageType),
-                            style: TextStyle(fontFamily: 'NotoNaskhArabic', 
+                            PaywallHelpers.packageTitle(pkg.packageType),
+                            style: const TextStyle(
+                              fontFamily: 'NotoNaskhArabic',
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
                               color: Colors.white,
                             ),
                           ),
-                          if (isBestValue) ...[
-                            const SizedBox(width: 8),
+                          if (isBestValue)
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(
                                 color: const Color(0xFFFFD700),
                                 borderRadius: BorderRadius.circular(20),
                               ),
-                              child: Text(
+                              child: const Text(
                                 'الأفضل قيمةً',
-                                style: TextStyle(fontFamily: 'NotoNaskhArabic', 
-                                  fontSize: 10,
+                                style: TextStyle(
+                                  fontFamily: 'NotoNaskhArabic',
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w800,
                                   color: Colors.black,
                                 ),
                               ),
                             ),
-                          ],
+                          if (trialLabel != null)
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF4CAF50).withValues(alpha: 0.22),
+                                border: Border.all(color: const Color(0xFF66BB6A)),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Text(
+                                trialLabel,
+                                style: const TextStyle(
+                                  fontFamily: 'NotoNaskhArabic',
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFFA5D6A7),
+                                ),
+                              ),
+                            ),
                         ],
                       ),
+                      const SizedBox(height: 4),
                       Text(
-                        _packageSubtitle(pkg.packageType),
-                        style: TextStyle(fontFamily: 'NotoNaskhArabic', 
+                        PaywallHelpers.packageSubtitle(
+                          pkg.packageType,
+                          annualSavingsPercent: savingsPct,
+                        ),
+                        style: const TextStyle(
+                          fontFamily: 'NotoNaskhArabic',
                           fontSize: 12,
-                          color: Colors.white60,
+                          color: Colors.white70,
                         ),
                       ),
                     ],
                   ),
                 ),
+                const SizedBox(width: 8),
                 Text(
                   pkg.storeProduct.priceString,
-                  style: TextStyle(fontFamily: 'NotoNaskhArabic', 
+                  style: TextStyle(
+                    fontFamily: 'NotoNaskhArabic',
                     fontSize: 18,
                     fontWeight: FontWeight.w900,
                     color: isSelected ? const Color(0xFFFFD700) : Colors.white,
@@ -379,100 +440,63 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               ],
             ),
           ).animate().fadeIn(delay: Duration(milliseconds: 500 + idx * 100)),
+          ),
         );
       }).toList(),
     );
   }
 
-  Widget _buildFallbackPricing() {
-    // Shown before RevenueCat offerings are configured
-    final options = [
-      ('شهري',        'وصول لكل الحروف شهرياً',     'ر.س 11',  false),
-      ('سنوي',        'وفّر 58% مقارنةً بالشهري',   'ر.س 55',  true),
-      ('مدى الحياة',  'ادفع مرة واحدة للأبد',        'ر.س 109', false),
-    ];
-
-    return Column(
-      children: options.asMap().entries.map((entry) {
-        final idx = entry.key;
-        final (title, sub, price, best) = entry.value;
-        final isSelected = _selectedIndex == idx;
-
-        return GestureDetector(
-          onTap: () => setState(() => _selectedIndex = idx),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            margin: const EdgeInsets.only(bottom: 12),
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: isSelected
-                  ? const Color(0xFFFFD700).withValues(alpha: 0.15)
-                  : Colors.white.withValues(alpha: 0.06),
-              border: Border.all(
-                color: isSelected ? const Color(0xFFFFD700) : Colors.white24,
-                width: isSelected ? 2 : 1,
+  Widget _buildOfferingsUnavailable() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        color: Colors.white.withValues(alpha: 0.08),
+        border: Border.all(color: Colors.orangeAccent.withValues(alpha: 0.6)),
+      ),
+      child: Column(
+        children: [
+          const Icon(Icons.wifi_off_rounded, color: Colors.orangeAccent, size: 36),
+          const SizedBox(height: 10),
+          const Text(
+            'تعذر تحميل الباقات والأسعار من المتجر حالياً.\nتحقق من اتصال الإنترنت ثم أعد المحاولة.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontFamily: 'NotoNaskhArabic',
+              fontSize: 14,
+              color: Colors.white,
+              height: 1.5,
+            ),
+          ),
+          const SizedBox(height: 14),
+          OutlinedButton.icon(
+            onPressed: () => ref.invalidate(offeringsProvider),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: const Color(0xFFFFD700),
+              side: const BorderSide(color: Color(0xFFFFD700)),
+            ),
+            icon: const Icon(Icons.refresh_rounded),
+            label: const Text(
+              'إعادة المحاولة',
+              style: TextStyle(
+                fontFamily: 'NotoNaskhArabic',
+                fontWeight: FontWeight.bold,
               ),
             ),
-            child: Row(
-              children: [
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  width: 24, height: 24,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: isSelected ? const Color(0xFFFFD700) : Colors.white54,
-                      width: 2,
-                    ),
-                    color: isSelected ? const Color(0xFFFFD700) : Colors.transparent,
-                  ),
-                  child: isSelected ? const Icon(Icons.check, size: 14, color: Colors.black) : null,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Text(title, style: TextStyle(fontFamily: 'NotoNaskhArabic', 
-                            fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white,
-                          )),
-                          if (best) ...[
-                            const SizedBox(width: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFFFD700),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Text('الأفضل قيمةً', style: TextStyle(fontFamily: 'NotoNaskhArabic', 
-                                fontSize: 10, fontWeight: FontWeight.w800, color: Colors.black,
-                              )),
-                            ),
-                          ],
-                        ],
-                      ),
-                      Text(sub, style: TextStyle(fontFamily: 'NotoNaskhArabic', fontSize: 12, color: Colors.white60)),
-                    ],
-                  ),
-                ),
-                Text(price, style: TextStyle(fontFamily: 'NotoNaskhArabic', 
-                  fontSize: 18, fontWeight: FontWeight.w900,
-                  color: isSelected ? const Color(0xFFFFD700) : Colors.white,
-                )),
-              ],
-            ),
-          ).animate().fadeIn(delay: Duration(milliseconds: 500 + idx * 100)),
-        );
-      }).toList(),
+          ),
+        ],
+      ),
     );
   }
 
   Widget _buildCtaButton(Offerings? offerings) {
     final packages = offerings?.current?.availablePackages ?? [];
-    final hasPackages = packages.isNotEmpty;
+    final selectedPkg = _resolveSelectedPackage(packages);
+    if (selectedPkg == null) {
+      return const SizedBox.shrink();
+    }
+    final trialLabel = PaywallHelpers.describeFreeTrial(selectedPkg.storeProduct);
 
     return SizedBox(
       width: double.infinity,
@@ -481,28 +505,35 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         onPressed: _isPurchasing
             ? null
             : () async {
-                if (!hasPackages) {
-                  _showNoOfferings();
-                  return;
-                }
-                if (_selectedIndex >= packages.length) return;
-
                 setState(() => _isPurchasing = true);
-                final success = await ref
+                final outcome = await ref
                     .read(purchaseProvider.notifier)
-                    .purchase(packages[_selectedIndex]);
+                    .purchaseWithOutcome(selectedPkg);
+                if (!mounted) return;
                 setState(() => _isPurchasing = false);
 
-                if (success && mounted) {
+                if (outcome == PurchaseOutcome.success) {
+                  AnalyticsService.log(
+                    trialLabel != null
+                        ? AnalyticsEvent.trialStarted
+                        : AnalyticsEvent.purchaseCompleted,
+                    params: {'type': selectedPkg.packageType.name},
+                  );
                   if (context.canPop()) {
-                    if (context.canPop()) {
-                context.pop(true);
-              } else {
-                context.go(AppRouter.homeMap);
-              }
+                    context.pop(true);
                   } else {
                     context.go(AppRouter.homeMap);
                   }
+                } else if (outcome == PurchaseOutcome.networkError) {
+                  _showMessage(
+                    'تعذر إتمام الشراء بسبب الاتصال بالإنترنت. يرجى المحاولة مجدداً.',
+                    Colors.redAccent,
+                  );
+                } else if (outcome == PurchaseOutcome.storeError) {
+                  _showMessage(
+                    'لم تكتمل عملية الشراء من المتجر. لم يتم خصم أي مبلغ.',
+                    Colors.orange,
+                  );
                 }
               },
         style: ElevatedButton.styleFrom(
@@ -520,9 +551,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 strokeWidth: 2,
               )
             : Text(
-                'ابدأ الرحلة الكاملة ✨',
-                style: TextStyle(fontFamily: 'NotoNaskhArabic', 
-                  fontSize: 18,
+                trialLabel != null
+                    ? 'ابدأ الـ $trialLabel ✨'
+                    : 'ابدأ الرحلة الكاملة ✨',
+                style: const TextStyle(
+                  fontFamily: 'NotoNaskhArabic',
+                  fontSize: 17,
                   fontWeight: FontWeight.w900,
                 ),
               ),
@@ -534,63 +568,112 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     return Column(
       children: [
         TextButton(
-          onPressed: () async {
-            setState(() => _isPurchasing = true);
-            final success = await ref.read(purchaseProvider.notifier).restore();
-            setState(() => _isPurchasing = false);
-            if (success && mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('تم استعادة اشتراكك بنجاح! 🎉',
-                    style: TextStyle(fontFamily: 'NotoNaskhArabic', fontSize: 14)),
-                  backgroundColor: const Color(0xFF4CAF50),
-                ),
-              );
-              if (context.canPop()) {
-                context.pop(true);
-              } else {
-                context.go(AppRouter.homeMap);
-              }
-            }
-          },
-          child: Text(
+          onPressed: _isPurchasing
+              ? null
+              : () async {
+                  setState(() => _isPurchasing = true);
+                  final outcome = await ref
+                      .read(purchaseProvider.notifier)
+                      .restoreWithOutcome();
+                  if (!mounted) return;
+                  setState(() => _isPurchasing = false);
+
+                  if (outcome == RestoreOutcome.restored) {
+                    AnalyticsService.log(AnalyticsEvent.purchaseRestored);
+                    _showMessage(
+                      'تم استعادة اشتراكك بنجاح! 🎉',
+                      const Color(0xFF4CAF50),
+                    );
+                    if (context.canPop()) {
+                      context.pop(true);
+                    } else {
+                      context.go(AppRouter.homeMap);
+                    }
+                  } else if (outcome == RestoreOutcome.noActiveSubscription) {
+                    _showMessage(
+                      'لم يُعثر على اشتراك فعّال مرتبط بحساب المتجر الحالي.',
+                      Colors.orange,
+                    );
+                  } else {
+                    _showMessage(
+                      'تعذر استعادة المشتريات حالياً. تحقق من الاتصال وأعد المحاولة.',
+                      Colors.redAccent,
+                    );
+                  }
+                },
+          child: const Text(
             'استعادة المشتريات',
-            style: TextStyle(fontFamily: 'NotoNaskhArabic', color: Colors.white54, fontSize: 13),
+            style: TextStyle(
+              fontFamily: 'NotoNaskhArabic',
+              color: Colors.white70,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
-        Text(
-          'يُجدَّد الاشتراك تلقائياً · يمكن الإلغاء في أي وقت\nيخضع للشروط والأحكام وسياسة الخصوصية',
+        const Text(
+          'يُجدَّد الاشتراك تلقائياً · يمكن الإلغاء في أي وقت من إعدادات Google Play',
           textAlign: TextAlign.center,
-          style: TextStyle(fontFamily: 'NotoNaskhArabic', color: Colors.white38, fontSize: 10),
+          style: TextStyle(
+            fontFamily: 'NotoNaskhArabic',
+            color: Colors.white60,
+            fontSize: 12,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            TextButton(
+              onPressed: () => LegalInfoDialog.show(context, isPrivacy: false),
+              style: TextButton.styleFrom(
+                foregroundColor: Colors.white70,
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                minimumSize: const Size(48, 36),
+              ),
+              child: const Text(
+                'شروط الاستخدام',
+                style: TextStyle(
+                  fontFamily: 'NotoNaskhArabic',
+                  fontSize: 13,
+                  decoration: TextDecoration.underline,
+                  decorationColor: Colors.white70,
+                ),
+              ),
+            ),
+            const Text('·', style: TextStyle(color: Colors.white54)),
+            TextButton(
+              onPressed: () => LegalInfoDialog.show(context, isPrivacy: true),
+              style: TextButton.styleFrom(
+                foregroundColor: Colors.white70,
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                minimumSize: const Size(48, 36),
+              ),
+              child: const Text(
+                'سياسة الخصوصية',
+                style: TextStyle(
+                  fontFamily: 'NotoNaskhArabic',
+                  fontSize: 13,
+                  decoration: TextDecoration.underline,
+                  decorationColor: Colors.white70,
+                ),
+              ),
+            ),
+          ],
         ),
       ],
     );
   }
 
-  String _packageTitle(PackageType type) {
-    switch (type) {
-      case PackageType.monthly:  return 'شهري';
-      case PackageType.annual:   return 'سنوي';
-      case PackageType.lifetime: return 'مدى الحياة';
-      default:                   return 'مميز';
-    }
-  }
-
-  String _packageSubtitle(PackageType type) {
-    switch (type) {
-      case PackageType.monthly:  return 'وصول لكل الحروف شهرياً';
-      case PackageType.annual:   return 'وفّر 58% مقارنةً بالشهري';
-      case PackageType.lifetime: return 'ادفع مرة واحدة للأبد';
-      default:                   return '';
-    }
-  }
-
-  void _showNoOfferings() {
+  void _showMessage(String message, Color backgroundColor) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('سيتم تفعيل المدفوعات قريباً!',
-            style: const TextStyle(fontFamily: 'NotoNaskhArabic')),
-        backgroundColor: Colors.orange,
+        content: Text(
+          message,
+          style: const TextStyle(fontFamily: 'NotoNaskhArabic', fontSize: 14),
+        ),
+        backgroundColor: backgroundColor,
       ),
     );
   }

@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:confetti/confetti.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
+import 'package:faseeh_kids/features/games/widgets/game_scene_helpers.dart';
 import 'package:faseeh_kids/features/games/widgets/universal_game_bottom_bar.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 
@@ -75,41 +77,28 @@ class _GenericWordsMatchGameState extends State<GenericWordsMatchGame> {
     super.dispose();
   }
 
-  Future<void> _say(String path, {int maxMs = 4500}) async {
-    if (!mounted || _gameOver) return;
+  Future<void> _say(
+    String path, {
+    bool interruptCurrent = true,
+    AudioChannel channel = AudioChannel.voice,
+  }) async {
+    if (!mounted || _gameOver || path.isEmpty) return;
     try {
-      await AudioService.instance.stop();
-      if (!mounted || _gameOver) return;
-      await AudioService.instance.playAsset(path, channel: AudioChannel.voice);
-      if (!mounted || _gameOver) return;
-      final done = AudioService.instance.onPlayerComplete(AudioChannel.voice);
-      if (done != null) {
-        final c = Completer<void>();
-        late final Timer timer;
-        StreamSubscription<void>? sub;
-        timer = Timer(Duration(milliseconds: maxMs), () {
-          _timers.remove(timer);
-          if (!c.isCompleted) c.complete();
-        });
-        _timers.add(timer);
-        sub = done.listen((_) {
-          _timers.remove(timer);
-          timer.cancel();
-          if (!c.isCompleted) c.complete();
-        });
-        await c.future;
-        await sub.cancel();
-      } else {
-        await _waitMs(maxMs);
-      }
-    } catch (_) {}
+      await AudioService.instance.playAssetAndWait(
+        path,
+        channel: channel,
+        interruptCurrent: interruptCurrent,
+      );
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'words_match_say');
+    }
   }
 
   Future<void> _playInstruction() async {
     if (!mounted || _gameOver) return;
     ++_token;
     final prompt = _games.wordsMatchPromptAudio ?? 'audio/instructions/words_drag_instruction.mp3';
-    await _say(prompt, maxMs: 5600);
+    await _say(prompt);
   }
 
   List<String> _distractorWords() {
@@ -147,9 +136,6 @@ class _GenericWordsMatchGameState extends State<GenericWordsMatchGame> {
     if (_roundDone || _showCorrectAnswer || _rounds.isEmpty) return;
     HapticFeedback.mediumImpact();
     final t = ++_token;
-    try {
-      AudioService.instance.stop();
-    } catch (_) {}
     final rd = _rounds[_round];
     final cards = _effectiveCards(rd);
     final card = cards[cardIdx];
@@ -162,9 +148,14 @@ class _GenericWordsMatchGameState extends State<GenericWordsMatchGame> {
       });
       _confetti.play();
       final praise = rd.praiseAudio ?? 'audio/common/encourage_1.mp3';
-      await _say(praise, maxMs: 2500);
-      if (!mounted || t != _token) return;
-      await _say(rd.audioPath, maxMs: 2800);
+      try {
+        await AudioService.instance.playSequenceAndWait([
+          AudioClipSpec(praise),
+          AudioClipSpec(rd.audioPath),
+        ]);
+      } catch (e, stack) {
+        AppErrorReporter.reportNonFatal(e, stack, reason: 'words_match_correct_seq');
+      }
       if (!mounted || t != _token) return;
       await _waitMs(350);
       if (!mounted || t != _token) return;
@@ -175,7 +166,7 @@ class _GenericWordsMatchGameState extends State<GenericWordsMatchGame> {
         _wrongAttempts++;
       });
       final wrong = _games.wordsMatchWrongAudio ?? 'audio/feedback/try_again.mp3';
-      await _say(wrong, maxMs: 2500);
+      await _say(wrong);
       if (!mounted || t != _token) return;
 
       if (_wrongAttempts >= 2) {
@@ -183,9 +174,14 @@ class _GenericWordsMatchGameState extends State<GenericWordsMatchGame> {
           _showCorrectAnswer = true;
           _droppedWord = rd.word;
         });
-        await _say('audio/feedback/smart.mp3', maxMs: 2500);
-        if (!mounted || t != _token) return;
-        await _say(rd.audioPath, maxMs: 2800);
+        try {
+          await AudioService.instance.playSequenceAndWait([
+            const AudioClipSpec('audio/feedback/smart.mp3'),
+            AudioClipSpec(rd.audioPath),
+          ]);
+        } catch (e, stack) {
+          AppErrorReporter.reportNonFatal(e, stack, reason: 'words_match_reveal_seq');
+        }
         if (!mounted || t != _token) return;
         await _waitMs(450);
         if (!mounted || t != _token) return;
@@ -204,8 +200,10 @@ class _GenericWordsMatchGameState extends State<GenericWordsMatchGame> {
       if (_score >= _rounds.length / 2) _confetti.play();
       final fin = _games.praiseFinishAudio ?? 'audio/feedback/correct.mp3';
       try {
-        AudioService.instance.playAsset(fin, channel: AudioChannel.voice);
-      } catch (_) {}
+        AudioService.instance.playExclusive(fin, channel: AudioChannel.voice);
+      } catch (e, stack) {
+        AppErrorReporter.reportNonFatal(e, stack, reason: 'words_match_game_over');
+      }
     } else {
       setState(() {
         _round++;
@@ -255,210 +253,202 @@ class _GenericWordsMatchGameState extends State<GenericWordsMatchGame> {
       children: [
         LayoutBuilder(
           builder: (ctx, c) {
-            final sw = c.maxWidth, sh = c.maxHeight;
-            final ia = rd.imgW / rd.imgH, sa = sw / sh;
-            double dW, dH, ox, oy;
-            if (sa < ia) {
-              dW = sw;
-              dH = sw / ia;
-              ox = 0;
-              oy = (sh - dH) / 2;
-            } else {
-              dH = sh;
-              dW = sh * ia;
-              ox = (sw - dW) / 2;
-              oy = 0;
-            }
-            final sx = dW / rd.imgW, sy = dH / rd.imgH;
+            final layout = TrimmedSceneLayout.compute(
+              containerW: c.maxWidth,
+              containerH: c.maxHeight,
+              imgW: rd.imgW,
+              imgH: rd.imgH,
+              sourceTrim: rd.sourceTrim,
+            );
+            final sx = layout.scaleX, sy = layout.scaleY;
             final refX = rd.imgW / 800.0;
             final refY = rd.imgH / 446.0;
             final dropW = 165 * refX * sx;
             final dropH = 54 * refY * sy;
+            final isTablet = c.maxWidth >= 600;
 
             return Stack(
               children: [
-                Positioned.fill(child: Image.asset(rd.imagePath, fit: BoxFit.contain)),
-                // منطقة الإسقاط
-                Positioned(
-                  left: ox + rd.dropPx * sx - dropW / 2,
-                  top: oy + rd.dropPy * sy - dropH / 2,
-                  width: dropW,
-                  height: dropH,
-                  child: DragTarget<int>(
-                    onWillAcceptWithDetails: (_) {
-                      setState(() => _isDraggingOver = true);
-                      return !_roundDone && !_showCorrectAnswer;
-                    },
-                    onLeave: (_) => setState(() => _isDraggingOver = false),
-                    onAcceptWithDetails: (d) {
-                      setState(() => _isDraggingOver = false);
-                      _onCardSelected(d.data);
-                    },
-                    builder: (_, __, ___) {
-                      final hasWord = _droppedWord != null;
-                      return AnimatedContainer(
-                        duration: const Duration(milliseconds: 180),
+                layout.buildClippedImage(
+                  imagePath: rd.imagePath,
+                  imgW: rd.imgW,
+                  imgH: rd.imgH,
+                  borderRadius: isTablet ? 14 : 0,
+                  overlays: [
+                    // منطقة الإسقاط
+                    Positioned(
+                      left: layout.x(rd.dropPx) - dropW / 2,
+                      top: layout.y(rd.dropPy) - dropH / 2,
+                      width: dropW,
+                      height: dropH,
+                      child: DragTarget<int>(
+                        onWillAcceptWithDetails: (_) {
+                          setState(() => _isDraggingOver = true);
+                          return !_roundDone && !_showCorrectAnswer;
+                        },
+                        onLeave: (_) => setState(() => _isDraggingOver = false),
+                        onAcceptWithDetails: (d) {
+                          setState(() => _isDraggingOver = false);
+                          _onCardSelected(d.data);
+                        },
+                        builder: (_, __, ___) {
+                          final hasWord = _droppedWord != null;
+                          return AnimatedContainer(
+                            duration: const Duration(milliseconds: 180),
+                            decoration: BoxDecoration(
+                              color: hasWord
+                                  ? (_showCorrectAnswer ? Colors.amber.shade50 : Colors.green.shade50)
+                                  : (_isDraggingOver ? Colors.blue.shade50 : Colors.transparent),
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(
+                                color: hasWord
+                                    ? (_showCorrectAnswer ? Colors.amber.shade700 : Colors.green)
+                                    : (_isDraggingOver ? Colors.blue : Colors.transparent),
+                                width: hasWord || _isDraggingOver ? 2.5 : 0,
+                              ),
+                            ),
+                            child: hasWord
+                                ? Center(
+                                    child: Text(
+                                      _droppedWord!,
+                                      style: TextStyle(
+                                        fontFamily: 'NotoNaskhArabic',
+                                        fontSize: (22 * refX * sx).clamp(12.0, 28.0),
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.green.shade900,
+                                      ),
+                                    ),
+                                  )
+                                : const SizedBox.shrink(),
+                          );
+                        },
+                      ),
+                    ),
+                    // بطاقات الاختيار (نقر أو سحب — اللمس أولاً دون أي حاجز)
+                    ...List.generate(cards.length, (i) {
+                      final card = cards[i];
+                      final py = rd.cardPyList[i % rd.cardPyList.length];
+                      // عرض كافٍ ليغطي تماماً البطاقة القديمة المرسومة في الصورة ويحتوي النص العربي بأناقة
+                      final cardW = 144 * refX * sx, cardH = 74 * refY * sy;
+                      final cx = layout.x(rd.cardPx);
+                      final cy = layout.y(py);
+                      final isShaking = _shakingCard == i;
+                      final isDone = _roundDone || _showCorrectAnswer;
+
+                      final cardColor = Color(card.colorValue ?? 0xFF5AC8FA);
+                      final box = Container(
+                        width: cardW,
+                        height: cardH,
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
                         decoration: BoxDecoration(
-                          color: hasWord
-                              ? (_showCorrectAnswer ? Colors.amber.shade50 : Colors.green.shade50)
-                              : (_isDraggingOver ? Colors.blue.shade50 : Colors.transparent),
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Color.lerp(cardColor, Colors.white, 0.35)!,
+                              cardColor,
+                            ],
+                          ),
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                            color: hasWord
-                                ? (_showCorrectAnswer ? Colors.amber.shade700 : Colors.green)
-                                : (_isDraggingOver ? Colors.blue : Colors.transparent),
-                            width: hasWord || _isDraggingOver ? 2.5 : 0,
+                            color: (card.isCorrect && _showCorrectAnswer)
+                                ? Colors.green.shade700
+                                : (isShaking
+                                    ? Colors.red.shade600
+                                    : Color.lerp(cardColor, Colors.black, 0.20)!),
+                            width: (card.isCorrect && _showCorrectAnswer) || isShaking
+                                ? 3.0
+                                : 2.0,
                           ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.14),
+                              blurRadius: 4,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
                         ),
-                        child: hasWord
-                            ? Center(
-                                child: Text(
-                                  _droppedWord!,
-                                  style: TextStyle(
-                                    fontFamily: 'NotoNaskhArabic',
-                                    fontSize: (22 * refX * sx).clamp(12.0, 28.0),
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.green.shade900,
-                                  ),
-                                ),
-                              )
-                            : const SizedBox.shrink(),
-                      );
-                    },
-                  ),
-                ),
-                // بطاقات الاختيار (نقر أو سحب — اللمس أولاً دون أي حاجز)
-                ...List.generate(cards.length, (i) {
-                  final card = cards[i];
-                  final py = rd.cardPyList[i % rd.cardPyList.length];
-                  // عرض كافٍ ليغطي تماماً البطاقة القديمة المرسومة في الصورة ويحتوي النص العربي بأناقة
-                  final cardW = 144 * refX * sx, cardH = 74 * refY * sy;
-                  final cx = ox + rd.cardPx * sx;
-                  final cy = oy + py * sy;
-                  final isShaking = _shakingCard == i;
-                  final isDone = _roundDone || _showCorrectAnswer;
-
-                  final cardColor = Color(card.colorValue ?? 0xFF5AC8FA);
-                  final box = Container(
-                    width: cardW,
-                    height: cardH,
-                    alignment: Alignment.center,
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Color.lerp(cardColor, Colors.white, 0.35)!,
-                          cardColor,
-                        ],
-                      ),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: (card.isCorrect && _showCorrectAnswer)
-                            ? Colors.green.shade700
-                            : (isShaking
-                                ? Colors.red.shade600
-                                : Color.lerp(cardColor, Colors.black, 0.20)!),
-                        width: (card.isCorrect && _showCorrectAnswer) || isShaking
-                            ? 3.0
-                            : 2.0,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.14),
-                          blurRadius: 4,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        card.label,
-                        maxLines: 1,
-                        textDirection: TextDirection.rtl,
-                        style: TextStyle(
-                          fontFamily: 'NotoNaskhArabic',
-                          fontWeight: FontWeight.w900,
-                          fontSize: (22 * refX * sx).clamp(13.0, 26.0),
-                          color: const Color(0xFF0F172A),
-                        ),
-                      ),
-                    ),
-                  );
-
-                  final displayedBox = isShaking ? box.animate().shake(duration: 380.ms) : box;
-
-                  return Positioned(
-                    left: cx - cardW / 2,
-                    top: cy - cardH / 2,
-                    width: cardW,
-                    height: cardH,
-                    child: isDone
-                        ? box
-                        : GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () => _onCardSelected(i),
-                            child: Draggable<int>(
-                              data: i,
-                              maxSimultaneousDrags: isDone ? 0 : 1,
-                              feedback: Material(
-                                color: Colors.transparent,
-                                child: Container(
-                                  width: cardW,
-                                  height: cardH,
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    color: Color(card.colorValue ?? 0xFF5AC8FA).withValues(alpha: 0.92),
-                                    borderRadius: BorderRadius.circular(14),
-                                    border: Border.all(color: Colors.white, width: 2),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black.withValues(alpha: 0.22),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 4),
-                                      ),
-                                    ],
-                                  ),
-                                  child: Text(
-                                    card.label,
-                                    style: TextStyle(
-                                      fontFamily: 'NotoNaskhArabic',
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: (20 * refX * sx).clamp(12.0, 24.0),
-                                      color: Colors.black87,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              childWhenDragging: Opacity(opacity: 0.3, child: box),
-                              child: displayedBox,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            card.label,
+                            maxLines: 1,
+                            textDirection: TextDirection.rtl,
+                            style: TextStyle(
+                              fontFamily: 'NotoNaskhArabic',
+                              fontWeight: FontWeight.w900,
+                              fontSize: (22 * refX * sx).clamp(13.0, 26.0),
+                              color: const Color(0xFF0F172A),
                             ),
                           ),
-                  );
-                }),
+                        ),
+                      );
+
+                      final displayedBox = isShaking ? box.animate().shake(duration: 380.ms) : box;
+
+                      return Positioned(
+                        left: cx - cardW / 2,
+                        top: cy - cardH / 2,
+                        width: cardW,
+                        height: cardH,
+                        child: isDone
+                            ? box
+                            : GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () => _onCardSelected(i),
+                                child: Draggable<int>(
+                                  data: i,
+                                  maxSimultaneousDrags: isDone ? 0 : 1,
+                                  feedback: Material(
+                                    color: Colors.transparent,
+                                    child: Container(
+                                      width: cardW,
+                                      height: cardH,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        color: Color(card.colorValue ?? 0xFF5AC8FA).withValues(alpha: 0.92),
+                                        borderRadius: BorderRadius.circular(14),
+                                        border: Border.all(color: Colors.white, width: 2),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withValues(alpha: 0.22),
+                                            blurRadius: 8,
+                                            offset: const Offset(0, 4),
+                                          ),
+                                        ],
+                                      ),
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          card.label,
+                                          style: TextStyle(
+                                            fontFamily: 'NotoNaskhArabic',
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: (20 * refX * sx).clamp(12.0, 24.0),
+                                            color: const Color(0xFF0F172A),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  childWhenDragging: Opacity(opacity: 0.3, child: box),
+                                  child: displayedBox,
+                                ),
+                              ),
+                      );
+                    }),
+                  ],
+                ),
                 Positioned(
-                  top: 8,
+                  top: gameScoreBadgeTop(layout.offsetY),
                   left: 0,
                   right: 0,
-                  child: Center(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.55),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        '📝 الجولة ${_round + 1} / ${_rounds.length}  •  ⭐ $_score',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontFamily: 'NotoNaskhArabic',
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ),
+                  child: GameRoundScoreBadge(
+                    gameIcon: Icons.edit_note_rounded,
+                    roundIndex: _round,
+                    totalRounds: _rounds.length,
+                    score: _score,
                   ),
                 ),
               ],
@@ -522,9 +512,10 @@ class _GenericWordsMatchGameState extends State<GenericWordsMatchGame> {
                 label: const Text('العب مجدداً', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
               ),
               if (widget.onExit != null)
-                OutlinedButton(
+                OutlinedButton.icon(
                   onPressed: widget.onExit,
-                  child: const Text('قائمة الألعاب', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
+                  icon: const Icon(Icons.grid_view_rounded, size: 18),
+                  label: const Text('قائمة الألعاب', style: TextStyle(fontFamily: 'NotoNaskhArabic')),
                 ),
             ],
           ),

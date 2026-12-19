@@ -11,6 +11,7 @@ import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/storage/hive_init.dart';
 import 'package:faseeh_kids/features/parent_dashboard/logic/parent_provider.dart';
 import 'package:faseeh_kids/services/revenue_cat_service.dart';
+import 'package:faseeh_kids/shared/widgets/daily_limit_gate.dart';
 
 /// فصيح الصغار — Faseeh Kids
 /// Arabic Language Learning App for Children (3-10 years)
@@ -22,10 +23,12 @@ void main() async {
   PaintingBinding.instance.imageCache.maximumSizeBytes = 40 << 20;
   PaintingBinding.instance.imageCache.maximumSize = 120;
 
-  // Lock orientation to portrait for children's app
+  // Allow all orientations so tablets & phones adapt cleanly in portrait and landscape
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
+    DeviceOrientation.landscapeLeft,
+    DeviceOrientation.landscapeRight,
   ]);
 
   // Set system UI overlay style
@@ -102,10 +105,12 @@ class FaseehKidsApp extends ConsumerWidget {
       darkTheme: AppTheme.nightTheme,
       themeMode: nightMode ? ThemeMode.dark : ThemeMode.light,
 
-      // ─── RTL Support ───
+      // ─── RTL Support (curriculum stays Arabic; Parent UI supports AR/EN/FR) ───
       locale: const Locale('ar'),
       supportedLocales: const [
         Locale('ar'), // Arabic
+        Locale('en'), // English (Parent UI)
+        Locale('fr'), // French (Parent UI)
       ],
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
@@ -113,12 +118,15 @@ class FaseehKidsApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
 
-      // ─── Disable font scaling (children's app uses fixed layout) ───
+      // ─── Respect user font scaling safely (capped at 1.3x to protect layouts) ───
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(
-          textScaler: TextScaler.noScaling,
+          textScaler: MediaQuery.textScalerOf(context).clamp(
+            minScaleFactor: 1.0,
+            maxScaleFactor: 1.3,
+          ),
         ),
-        child: child!,
+        child: DailyLimitGate(child: child!),
       ),
 
       // ─── Navigation ───

@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 const double _imgW = 1024;
 
@@ -29,6 +31,7 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
   int _page = 0;
   int? _open; // فهرس الكلمة المفتوحة (null = القائمة)
   int _token = 0;
+  Timer? _introTimer;
 
   List<WordsPage> get _pages => widget.spec.pages;
 
@@ -36,50 +39,49 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Future.delayed(const Duration(milliseconds: 400), _playIntro);
+      _introTimer?.cancel();
+      _introTimer = Timer(const Duration(milliseconds: 350), _playIntro);
     });
   }
 
   @override
   void dispose() {
+    _introTimer?.cancel();
     _token++;
     AudioService.instance.stop();
     super.dispose();
   }
 
-  Future<void> _say(String path, {int maxMs = 4000}) async {
+  Future<void> _say(String path, {bool interruptCurrent = true}) async {
     try {
-      await AudioService.instance.stop();
-      await AudioService.instance.playAsset(path, channel: AudioChannel.voice);
-      final done = AudioService.instance.onPlayerComplete(AudioChannel.voice);
-      if (done != null) {
-        await done.first.timeout(
-          Duration(milliseconds: maxMs),
-          onTimeout: () {},
-        );
-      } else {
-        await Future.delayed(Duration(milliseconds: maxMs));
-      }
-    } catch (_) {}
+      await AudioService.instance.playAssetAndWait(
+        path,
+        channel: AudioChannel.voice,
+        interruptCurrent: interruptCurrent,
+      );
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'universal_words_audio');
+    }
   }
 
   Future<void> _playIntro() async {
     final t = ++_token;
-    await _say('audio/lessons/ha/sounds/word_himal.mp3', maxMs: 2500);
     if (!mounted || t != _token || _open != null) return;
-    await _say('audio/lessons/baa/words/kalmat_instruction.mp3', maxMs: 4500);
+    await _say('audio/lessons/baa/words/kalmat_instruction.mp3');
   }
 
   void _openWord(int i) {
     if (_pages.isEmpty || i >= _pages[_page].words.length) return;
     HapticFeedback.lightImpact();
+    _introTimer?.cancel();
     _token++;
     setState(() => _open = i);
-    _say(_pages[_page].words[i].audioPath, maxMs: 2500);
+    _say(_pages[_page].words[i].audioPath);
   }
 
   void _closeWord() {
     HapticFeedback.lightImpact();
+    _introTimer?.cancel();
     _token++;
     AudioService.instance.stop();
     setState(() => _open = null);
@@ -88,6 +90,7 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
   void _setPage(int p) {
     if (p < 0 || p >= _pages.length) return;
     HapticFeedback.selectionClick();
+    _introTimer?.cancel();
     _token++;
     AudioService.instance.stop();
     setState(() {
@@ -199,7 +202,7 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
               })
             else ...[
               // زر السماعة 🔊 فوق موضع الأسطوانة
-              spot(item.speakerOffset, 44, () => _say(item.audioPath, maxMs: 2500)),
+              spot(item.speakerOffset, 44, () => _say(item.audioPath)),
               // زر الإغلاق ✖ فوق موضع الأسطوانة
               spot(item.closeOffset, 44, _closeWord),
             ],
@@ -221,7 +224,7 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
                     children: [
                       if (item != null) ...[
                         InkWell(
-                          onTap: () => _say(item.audioPath, maxMs: 2500),
+                          onTap: () => _say(item.audioPath),
                           borderRadius: BorderRadius.circular(16),
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -340,7 +343,7 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
                   widget.onPrevious();
                 }
               },
-              icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+              icon: const Icon(Icons.arrow_back_rounded, size: 18),
               label: Text(
                 _open != null
                     ? 'رجوع للكلمات'
@@ -354,7 +357,7 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
                 ),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF43A047),
+                backgroundColor: const Color(0xFF2E7D32),
                 foregroundColor: Colors.white,
                 elevation: 2,
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -401,7 +404,7 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
           ),
           const SizedBox(width: 6),
           Flexible(
-            child: ElevatedButton.icon(
+            child: ElevatedButton(
               onPressed: () {
                 if (!last) {
                   _setPage(_page + 1);
@@ -410,24 +413,32 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
                   widget.onNext();
                 }
               },
-              icon: const Icon(Icons.arrow_back_rounded, size: 18),
-              label: Text(
-                last ? 'الألعاب' : 'الصفحة التالية',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontFamily: 'NotoNaskhArabic',
-                  fontSize: 13,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF43A047),
+                backgroundColor: const Color(0xFF2E7D32),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: Text(
+                      last ? 'الألعاب' : 'الصفحة التالية',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontFamily: 'NotoNaskhArabic',
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 5),
+                  const Icon(Icons.arrow_forward_rounded, size: 18),
+                ],
               ),
             ),
           ),

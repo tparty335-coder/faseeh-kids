@@ -334,5 +334,81 @@ void main() {
 
       expect(missing, isEmpty, reason: 'Missing assets referenced in screen code:\n${missing.join('\n')}');
     });
+
+    test('Zero random or cross-letter audio in Writing, Words, and Games stations across all 28 letters', () {
+      const coreAudioKey = <String, String>{
+        'أ': 'alif',
+        'ب': 'baa',
+        'ت': 'taa',
+        'ث': 'thaa',
+        'ج': 'jeem',
+        'ح': 'haa_h',
+        'خ': 'khaa',
+        'د': 'daal',
+        'ذ': 'dhaal',
+        'ر': 'raa',
+        'ز': 'zaay',
+        'س': 'seen',
+        'ش': 'sheen',
+        'ص': 'saad',
+        'ض': 'daad',
+        'ط': 'taa_t',
+        'ظ': 'dhaa_dh',
+        'ع': 'ain',
+        'غ': 'ghain',
+        'ف': 'faa',
+        'ق': 'qaaf',
+        'ك': 'kaaf',
+        'ل': 'laam',
+        'م': 'meem',
+        'ن': 'noon',
+        'ه': 'haa',
+        'و': 'waaw',
+        'ي': 'yaa',
+      };
+
+      for (final m in manifests) {
+        final key = coreAudioKey[m.letter]!;
+        final expectedNameAudio = 'audio/letters/core/${key}_name.mp3';
+
+        // 1. Tracing intro and positions must never say "كتاب" (alif_trace_step_01) or another letter's audio
+        expect(
+          m.tracing.audioIntroPath,
+          equals(expectedNameAudio),
+          reason: 'Letter ${m.letter} tracing.audioIntroPath must be $expectedNameAudio',
+        );
+        if (m.tracing.positions != null) {
+          for (final pos in m.tracing.positions!) {
+            expect(
+              pos.audioPath,
+              equals(expectedNameAudio),
+              reason: 'Letter ${m.letter} tracing position ${pos.position} must use $expectedNameAudio',
+            );
+          }
+        }
+
+        // 2. Fishing game intro must never play random short vowel ha_fatha / seen_fatha
+        expect(
+          m.games.fishingIntroAudio,
+          isNot(equals('audio/letters/short_vowels/ha_fatha.mp3')),
+          reason: 'Letter ${m.letter} fishingIntroAudio must not play ha_fatha.mp3',
+        );
+        expect(
+          m.games.fishingIntroAudio,
+          isNot(equals('audio/letters/short_vowels/seen_fatha.mp3')),
+          reason: 'Letter ${m.letter} fishingIntroAudio must not play seen_fatha.mp3',
+        );
+      }
+
+      // 3. UniversalWordsStation must never play random word_himal.mp3 on station entry
+      final wordsStationSrc = File(
+        'lib/features/lessons/screens/universal/stations/universal_words_station.dart',
+      ).readAsStringSync();
+      expect(
+        wordsStationSrc.contains('word_himal.mp3'),
+        isFalse,
+        reason: 'UniversalWordsStation must not play random word_himal.mp3 on opening',
+      );
+    });
   });
 }

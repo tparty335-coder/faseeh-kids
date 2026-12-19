@@ -15,18 +15,28 @@ class PurchaseNotifier extends AsyncNotifier<bool> {
     return RevenueCatService.instance.refreshPremiumStatus();
   }
 
-  Future<bool> purchase(Package package) async {
+  Future<PurchaseOutcome> purchaseWithOutcome(Package package) async {
     state = const AsyncLoading();
-    final success = await RevenueCatService.instance.purchase(package);
-    state = AsyncData(success);
-    return success;
+    final outcome = await RevenueCatService.instance.purchaseWithOutcome(package);
+    state = AsyncData(RevenueCatService.instance.isPremium);
+    return outcome;
+  }
+
+  Future<bool> purchase(Package package) async {
+    final outcome = await purchaseWithOutcome(package);
+    return outcome == PurchaseOutcome.success;
+  }
+
+  Future<RestoreOutcome> restoreWithOutcome() async {
+    state = const AsyncLoading();
+    final outcome = await RevenueCatService.instance.restorePurchasesWithOutcome();
+    state = AsyncData(RevenueCatService.instance.isPremium);
+    return outcome;
   }
 
   Future<bool> restore() async {
-    state = const AsyncLoading();
-    final success = await RevenueCatService.instance.restorePurchases();
-    state = AsyncData(success);
-    return success;
+    final outcome = await restoreWithOutcome();
+    return outcome == RestoreOutcome.restored;
   }
 
   Future<void> refresh() async {

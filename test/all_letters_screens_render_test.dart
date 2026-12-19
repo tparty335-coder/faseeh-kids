@@ -45,96 +45,12 @@ import 'package:faseeh_kids/features/lessons/data/all_letter_manifests.dart';
 import 'package:faseeh_kids/features/lessons/data/manifests/seen_manifest.dart';
 import 'package:faseeh_kids/features/lessons/data/manifests/yaa_manifest.dart';
 
-// Universal Games (ش → ي)
+// Universal Games (all 28 letters أ → ي)
 import 'package:faseeh_kids/features/games/screens/universal/generic_word_fishing_game.dart';
 import 'package:faseeh_kids/features/games/screens/universal/generic_beehive_game.dart';
 import 'package:faseeh_kids/features/games/screens/universal/generic_circus_game.dart';
 import 'package:faseeh_kids/features/games/screens/universal/generic_words_match_game.dart';
 import 'package:faseeh_kids/features/games/screens/universal/generic_coloring_game.dart';
-
-// Game Screens — Alif (5)
-import 'package:faseeh_kids/features/games/screens/word_fishing_game.dart';
-import 'package:faseeh_kids/features/games/screens/beehive_game.dart';
-import 'package:faseeh_kids/features/games/screens/circus_game.dart';
-import 'package:faseeh_kids/features/games/screens/words_match_game.dart';
-import 'package:faseeh_kids/features/games/screens/coloring_madd_game.dart';
-
-// Game Screens — Baa (5)
-import 'package:faseeh_kids/features/games/screens/baa/baa_word_fishing_game.dart';
-import 'package:faseeh_kids/features/games/screens/baa/baa_beehive_game.dart';
-import 'package:faseeh_kids/features/games/screens/baa/baa_circus_game.dart';
-import 'package:faseeh_kids/features/games/screens/baa/baa_words_match_game.dart';
-import 'package:faseeh_kids/features/games/screens/baa/baa_coloring_game.dart';
-
-// Game Screens — Taa (5)
-import 'package:faseeh_kids/features/games/screens/taa/taa_word_fishing_game.dart';
-import 'package:faseeh_kids/features/games/screens/taa/taa_beehive_game.dart';
-import 'package:faseeh_kids/features/games/screens/taa/taa_circus_game.dart';
-import 'package:faseeh_kids/features/games/screens/taa/taa_words_match_game.dart';
-import 'package:faseeh_kids/features/games/screens/taa/taa_coloring_game.dart';
-
-// Game Screens — Thaa (5)
-import 'package:faseeh_kids/features/games/screens/thaa/thaa_word_fishing_game.dart';
-import 'package:faseeh_kids/features/games/screens/thaa/thaa_beehive_game.dart';
-import 'package:faseeh_kids/features/games/screens/thaa/thaa_circus_game.dart';
-import 'package:faseeh_kids/features/games/screens/thaa/thaa_words_match_game.dart';
-import 'package:faseeh_kids/features/games/screens/thaa/thaa_coloring_game.dart';
-
-// Game Screens — Jeem (5)
-import 'package:faseeh_kids/features/games/screens/jeem/jeem_word_fishing_game.dart';
-import 'package:faseeh_kids/features/games/screens/jeem/jeem_beehive_game.dart';
-import 'package:faseeh_kids/features/games/screens/jeem/jeem_circus_game.dart';
-import 'package:faseeh_kids/features/games/screens/jeem/jeem_words_match_game.dart';
-import 'package:faseeh_kids/features/games/screens/jeem/jeem_coloring_game.dart';
-
-// Game Screens — Ha (5)
-import 'package:faseeh_kids/features/games/screens/ha/ha_word_fishing_game.dart';
-import 'package:faseeh_kids/features/games/screens/ha/ha_beehive_game.dart';
-import 'package:faseeh_kids/features/games/screens/ha/ha_circus_game.dart';
-import 'package:faseeh_kids/features/games/screens/ha/ha_words_match_game.dart';
-import 'package:faseeh_kids/features/games/screens/ha/ha_coloring_game.dart';
-
-// Game Screens — Kha (5)
-import 'package:faseeh_kids/features/games/screens/kha/kha_word_fishing_game.dart';
-import 'package:faseeh_kids/features/games/screens/kha/kha_beehive_game.dart';
-import 'package:faseeh_kids/features/games/screens/kha/kha_circus_game.dart';
-import 'package:faseeh_kids/features/games/screens/kha/kha_words_match_game.dart';
-import 'package:faseeh_kids/features/games/screens/kha/kha_coloring_game.dart';
-
-// Game Screens — Dal (5)
-import 'package:faseeh_kids/features/games/screens/dal/dal_word_fishing_game.dart';
-import 'package:faseeh_kids/features/games/screens/dal/dal_beehive_game.dart';
-import 'package:faseeh_kids/features/games/screens/dal/dal_circus_game.dart';
-import 'package:faseeh_kids/features/games/screens/dal/dal_words_match_game.dart';
-import 'package:faseeh_kids/features/games/screens/dal/dal_coloring_game.dart';
-
-// Game Screens — Dhaal (5)
-import 'package:faseeh_kids/features/games/screens/dhaal/dhaal_word_fishing_game.dart';
-import 'package:faseeh_kids/features/games/screens/dhaal/dhaal_beehive_game.dart';
-import 'package:faseeh_kids/features/games/screens/dhaal/dhaal_circus_game.dart';
-import 'package:faseeh_kids/features/games/screens/dhaal/dhaal_words_match_game.dart';
-import 'package:faseeh_kids/features/games/screens/dhaal/dhaal_coloring_game.dart';
-
-// Game Screens — Raa (5)
-import 'package:faseeh_kids/features/games/screens/raa/raa_word_fishing_game.dart';
-import 'package:faseeh_kids/features/games/screens/raa/raa_beehive_game.dart';
-import 'package:faseeh_kids/features/games/screens/raa/raa_circus_game.dart';
-import 'package:faseeh_kids/features/games/screens/raa/raa_words_match_game.dart';
-import 'package:faseeh_kids/features/games/screens/raa/raa_coloring_game.dart';
-
-// Game Screens — Zaay (5)
-import 'package:faseeh_kids/features/games/screens/zaay/zaay_word_fishing_game.dart';
-import 'package:faseeh_kids/features/games/screens/zaay/zaay_beehive_game.dart';
-import 'package:faseeh_kids/features/games/screens/zaay/zaay_circus_game.dart';
-import 'package:faseeh_kids/features/games/screens/zaay/zaay_words_match_game.dart';
-import 'package:faseeh_kids/features/games/screens/zaay/zaay_coloring_game.dart';
-
-// Game Screens — Seen (5)
-import 'package:faseeh_kids/features/games/screens/seen/seen_word_fishing_game.dart';
-import 'package:faseeh_kids/features/games/screens/seen/seen_beehive_game.dart';
-import 'package:faseeh_kids/features/games/screens/seen/seen_circus_game.dart';
-import 'package:faseeh_kids/features/games/screens/seen/seen_words_match_game.dart';
-import 'package:faseeh_kids/features/games/screens/seen/seen_coloring_game.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -334,85 +250,15 @@ void main() {
     }
   });
 
-  group('6. All 60 Game Screens Render Tests Across All 12 Letters (5 Games x 12 Letters)', () {
-    final gameScreens = <String, Widget Function()>{
-      // Alif (أ)
-      'أ - Fishing': () => const WordFishingGame(),
-      'أ - Beehive': () => const BeehiveGame(),
-      'أ - Circus': () => const CircusGame(),
-      'أ - WordsMatch': () => const WordsMatchGame(),
-      'أ - Coloring': () => const ColoringMaddGame(),
-      // Baa (ب)
-      'ب - Fishing': () => const BaaWordFishingGame(),
-      'ب - Beehive': () => const BaaBeeHiveGame(),
-      'ب - Circus': () => const BaaCircusGame(),
-      'ب - WordsMatch': () => const BaaWordsMatchGame(),
-      'ب - Coloring': () => const BaaColoringGame(),
-      // Taa (ت)
-      'ت - Fishing': () => const TaaWordFishingGame(),
-      'ت - Beehive': () => const TaaBeeHiveGame(),
-      'ت - Circus': () => const TaaCircusGame(),
-      'ت - WordsMatch': () => const TaaWordsMatchGame(),
-      'ت - Coloring': () => const TaaColoringGame(),
-      // Thaa (ث)
-      'ث - Fishing': () => const ThaaWordFishingGame(),
-      'ث - Beehive': () => const ThaaBeeHiveGame(),
-      'ث - Circus': () => const ThaaCircusGame(),
-      'ث - WordsMatch': () => const ThaaWordsMatchGame(),
-      'ث - Coloring': () => const ThaaColoringGame(),
-      // Jeem (ج)
-      'ج - Fishing': () => const JeemWordFishingGame(),
-      'ج - Beehive': () => const JeemBeeHiveGame(),
-      'ج - Circus': () => const JeemCircusGame(),
-      'ج - WordsMatch': () => const JeemWordsMatchGame(),
-      'ج - Coloring': () => const JeemColoringGame(),
-      // Ha (ح)
-      'ح - Fishing': () => const HaWordFishingGame(),
-      'ح - Beehive': () => const HaBeeHiveGame(),
-      'ح - Circus': () => const HaCircusGame(),
-      'ح - WordsMatch': () => const HaWordsMatchGame(),
-      'ح - Coloring': () => const HaColoringGame(),
-      // Kha (خ)
-      'خ - Fishing': () => const KhaWordFishingGame(),
-      'خ - Beehive': () => const KhaBeeHiveGame(),
-      'خ - Circus': () => const KhaCircusGame(),
-      'خ - WordsMatch': () => const KhaWordsMatchGame(),
-      'خ - Coloring': () => const KhaColoringGame(),
-      // Dal (د)
-      'د - Fishing': () => const DalWordFishingGame(),
-      'د - Beehive': () => const DalBeeHiveGame(),
-      'د - Circus': () => const DalCircusGame(),
-      'د - WordsMatch': () => const DalWordsMatchGame(),
-      'د - Coloring': () => const DalColoringGame(),
-      // Dhaal (ذ)
-      'ذ - Fishing': () => const DhaalWordFishingGame(),
-      'ذ - Beehive': () => const DhaalBeeHiveGame(),
-      'ذ - Circus': () => const DhaalCircusGame(),
-      'ذ - WordsMatch': () => const DhaalWordsMatchGame(),
-      'ذ - Coloring': () => const DhaalColoringGame(),
-      // Raa (ر)
-      'ر - Fishing': () => const RaaWordFishingGame(),
-      'ر - Beehive': () => const RaaBeeHiveGame(),
-      'ر - Circus': () => const RaaCircusGame(),
-      'ر - WordsMatch': () => const RaaWordsMatchGame(),
-      'ر - Coloring': () => const RaaColoringGame(),
-      // Zaay (ز)
-      'ز - Fishing': () => const ZaayWordFishingGame(),
-      'ز - Beehive': () => const ZaayBeeHiveGame(),
-      'ز - Circus': () => const ZaayCircusGame(),
-      'ز - WordsMatch': () => const ZaayWordsMatchGame(),
-      'ز - Coloring': () => const ZaayColoringGame(),
-      // Seen (س)
-      'س - Fishing': () => const SeenWordFishingGame(),
-      'س - Beehive': () => const SeenBeeHiveGame(),
-      'س - Circus': () => const SeenCircusGame(),
-      'س - WordsMatch': () => const SeenWordsMatchGame(),
-      'س - Coloring': () => const SeenColoringGame(),
-    };
-
-    for (final entry in gameScreens.entries) {
-      testWidgets('Renders game screen [${entry.key}] safely', (tester) async {
-        await pumpAndVerifyScreen(tester, entry.value());
+  group('6. All 60 Game Screens Render Tests Across First 12 Letters (5 Universal Engines x 12 Letters)', () {
+    final first12Letters = allCurriculumManifests.take(12).toList();
+    for (final m in first12Letters) {
+      testWidgets('Renders all 5 universal games safely for [${m.letter}]', (tester) async {
+        await pumpAndVerifyScreen(tester, Scaffold(body: GenericWordFishingGame(manifest: m)));
+        await pumpAndVerifyScreen(tester, Scaffold(body: GenericBeehiveGame(manifest: m)));
+        await pumpAndVerifyScreen(tester, Scaffold(body: GenericCircusGame(manifest: m)));
+        await pumpAndVerifyScreen(tester, Scaffold(body: GenericWordsMatchGame(manifest: m)));
+        await pumpAndVerifyScreen(tester, Scaffold(body: GenericColoringGame(manifest: m)));
       });
     }
   });
@@ -592,7 +438,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       expect(tester.takeException(), isNull);
 
-      await tester.tap(find.byTooltip('العودة للألعاب'));
+      await tester.tap(find.text('قائمة الألعاب'));
       await tester.pump(const Duration(milliseconds: 500));
       expect(tester.takeException(), isNull);
 
@@ -762,7 +608,7 @@ void main() {
           await tester.pumpWidget(buildTestApp(LetterLessonShellScreen(manifest: m, initialStationIndex: 6)));
           await tester.pump(const Duration(milliseconds: 500));
           expect(tester.takeException(), isNull);
-          await tester.tap(find.text('إنهاء الدرس 🎉'));
+          await tester.tap(find.text('إنهاء الدرس'));
           await tester.pump(const Duration(milliseconds: 600));
           expect(tester.takeException(), isNull, reason: 'Completion dialog ${m.letter} at $vp');
           await tester.pumpWidget(const SizedBox.shrink());

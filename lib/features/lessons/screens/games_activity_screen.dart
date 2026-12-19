@@ -3,13 +3,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
+import 'package:faseeh_kids/features/lessons/data/manifests/alif_manifest.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
-import 'package:faseeh_kids/features/games/screens/word_fishing_game.dart';
-import 'package:faseeh_kids/features/games/screens/beehive_game.dart';
-import 'package:faseeh_kids/features/games/screens/circus_game.dart';
-import 'package:faseeh_kids/features/games/screens/words_match_game.dart';
-import 'package:faseeh_kids/features/games/screens/coloring_madd_game.dart';
+import 'package:faseeh_kids/features/games/screens/universal/generic_word_fishing_game.dart';
+import 'package:faseeh_kids/features/games/screens/universal/generic_beehive_game.dart';
+import 'package:faseeh_kids/features/games/screens/universal/generic_circus_game.dart';
+import 'package:faseeh_kids/features/games/screens/universal/generic_words_match_game.dart';
+import 'package:faseeh_kids/features/games/screens/universal/generic_coloring_game.dart';
 
 enum _GameType { fishing, beehive, circus, words, coloring }
 
@@ -54,7 +56,9 @@ class _GamesActivityScreenState extends ConsumerState<GamesActivityScreen> {
         'audio/stories/alif_goal.mp3',
         channel: AudioChannel.voice,
       );
-    } catch (_) {}
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'games_activity_intro');
+    }
   }
 
   static const List<_GameCard> _games = [
@@ -302,11 +306,16 @@ class _GamesActivityScreenState extends ConsumerState<GamesActivityScreen> {
 
   Widget _buildGame(_GameType type) {
     switch (type) {
-      case _GameType.fishing:  return const WordFishingGame();
-      case _GameType.beehive:  return const BeehiveGame();
-      case _GameType.circus:   return const CircusGame();
-      case _GameType.words:    return const WordsMatchGame();
-      case _GameType.coloring: return const ColoringMaddGame();
+      case _GameType.fishing:
+        return GenericWordFishingGame(manifest: alifManifest);
+      case _GameType.beehive:
+        return GenericBeehiveGame(manifest: alifManifest);
+      case _GameType.circus:
+        return GenericCircusGame(manifest: alifManifest);
+      case _GameType.words:
+        return GenericWordsMatchGame(manifest: alifManifest);
+      case _GameType.coloring:
+        return GenericColoringGame(manifest: alifManifest);
     }
   }
 }

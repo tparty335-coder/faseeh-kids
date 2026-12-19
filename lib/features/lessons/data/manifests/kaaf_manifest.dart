@@ -7,7 +7,6 @@ const String _audio = 'audio/lessons/kaaf/final/';
 const String _soundsAudio = 'audio/lessons/kaaf/sounds/';
 const String _vowelsAudio = 'audio/letters/short_vowels/';
 const String _maddAudio = 'audio/letters/long_vowels/';
-const String _coreAudio = 'audio/letters/core/';
 const String _gamesDir = 'assets/images/games/';
 const String _gamesAudio = 'audio/games/';
 
@@ -159,7 +158,7 @@ const LetterUnitManifest kaafManifest = LetterUnitManifest(
 
   tracing: TracingSpec(
     letterChar: 'ك',
-    audioIntroPath: '${_audio}kaaf_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/kaaf_name.mp3',
     stepImagePaths: [
       '${_dir}kaaf_write_step_1.webp',
       'assets/images/lessons/kaaf/kaaf_trace_start.webp',
@@ -173,7 +172,7 @@ const LetterUnitManifest kaafManifest = LetterUnitManifest(
         displayForm: 'ك',
         exampleWord: 'شُبَّاك',
         exampleEmoji: '🪟',
-        audioPath: 'audio/lessons/faa/final/faa_trace_isolated.mp3',
+        audioPath: 'audio/letters/core/kaaf_name.mp3',
         imagePath: 'assets/images/lessons/kaaf/kaaf_write_step_1.webp',
       ),
       TracingPositionSpec(
@@ -182,7 +181,7 @@ const LetterUnitManifest kaafManifest = LetterUnitManifest(
         displayForm: 'كـ',
         exampleWord: 'كَتْكُوت',
         exampleEmoji: '🐥',
-        audioPath: '${_coreAudio}kaaf_pos_start.mp3',
+        audioPath: 'audio/letters/core/kaaf_name.mp3',
         imagePath: '${_dir}kaaf_trace_start.webp',
       ),
       TracingPositionSpec(
@@ -191,7 +190,7 @@ const LetterUnitManifest kaafManifest = LetterUnitManifest(
         displayForm: 'ـكـ',
         exampleWord: 'سِكِّينَة',
         exampleEmoji: '🔪',
-        audioPath: '${_coreAudio}kaaf_pos_middle.mp3',
+        audioPath: 'audio/letters/core/kaaf_name.mp3',
         imagePath: '${_dir}kaaf_trace_middle.webp',
       ),
       TracingPositionSpec(
@@ -200,7 +199,7 @@ const LetterUnitManifest kaafManifest = LetterUnitManifest(
         displayForm: 'ـك',
         exampleWord: 'مَلِك',
         exampleEmoji: '🤴',
-        audioPath: '${_coreAudio}kaaf_pos_end.mp3',
+        audioPath: 'audio/letters/core/kaaf_name.mp3',
         imagePath: '${_dir}kaaf_trace_end.webp',
       ),
     ],
@@ -252,7 +251,6 @@ const LetterUnitManifest kaafManifest = LetterUnitManifest(
   ),
 
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingPromptAudio: '${_gamesAudio}fishing/kaaf/kaaf_fishing_prompt.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/kaaf/kaaf_beehive_prompt.mp3',

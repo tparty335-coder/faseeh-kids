@@ -109,7 +109,7 @@ const LetterUnitManifest raaManifest = LetterUnitManifest(
   // ── الكتابة ────────────────────────────────────────────────────────────────
   tracing: TracingSpec(
     letterChar: 'ر',
-    audioIntroPath: '${_audio}raa_write_intro.mp3',
+    audioIntroPath: 'audio/letters/core/raa_name.mp3',
     stepImagePaths: [
       '${_dir}raa_write_step_1.webp',
       '${_dir}raa_write_step_2.webp',
@@ -381,7 +381,6 @@ const LetterUnitManifest raaManifest = LetterUnitManifest(
 
   // ── الألعاب ────────────────────────────────────────────────────────────────
   games: GamesSpec(
-    fishingIntroAudio: 'audio/letters/short_vowels/ha_fatha.mp3',
     fishingWrongAudio: 'audio/feedback/try_again.mp3',
     beehivePromptAudio: '${_gamesAudio}beehive/5_khalea2.mp3',
     beehiveWrongAudio: 'audio/feedback/try_again.mp3',

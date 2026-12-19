@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 // ─── محطة «كلمات الحرف» لحرف الألف (٥ صفحات × ٤ كلمات = ٢٠ كلمة) ─────────────
 // مطابقة تماماً لشاشات وأصوات الأسطوانة الأصلية (ahdaf_a4.swf) وبنفس هيكل BaaWordsStation:
@@ -327,7 +328,9 @@ class _AlifWordsStationState extends State<AlifWordsStation> {
       } else {
         await Future.delayed(Duration(milliseconds: maxMs));
       }
-    } catch (_) {}
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'alif_words_audio');
+    }
   }
 
   Future<void> _playIntro() async {

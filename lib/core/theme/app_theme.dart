@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_semantic_colors.dart';
 
 /// Faseeh Kids Theme Configuration
 /// Builds Material ThemeData for Day and Night modes
@@ -44,7 +45,7 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primaryDay,
+          backgroundColor: AppSemanticColors.amberDeep,
           foregroundColor: Colors.white,
           elevation: 4,
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),

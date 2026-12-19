@@ -21,9 +21,9 @@ void main() {
       expect(kAudioClipDurationsMs['audio/lessons/taa/madd/taa_madd_types.mp3']!, greaterThan(5000));
       expect(kAudioClipDurationsMs['audio/lessons/seen/madd/seen_madd_waw.mp3']!, greaterThan(8000));
 
-      // Verify Seen tracing & fishing intro audio are genuine Seen clips (not Laam/Ha)
+      // Verify Seen tracing uses clean Seen letter audio and fishingIntroAudio is null (never ha_fatha/seen_fatha)
       expect(seenManifest.tracing.audioIntroPath, contains('seen'));
-      expect(seenManifest.games.fishingIntroAudio, contains('seen'));
+      expect(seenManifest.games.fishingIntroAudio, isNull);
 
       final expected = [
         ('سَا', 'تِمْسَاح'),

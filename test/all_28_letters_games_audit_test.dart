@@ -312,13 +312,14 @@ void main() {
     }
   });
 
-  group('Alif & Baa Custom Games Integrity', () {
-    test('Alif custom game screens declare accurate native dimensions (not 1270x950)', () {
+  group('Universal Game Engines Integrity', () {
+    test('Universal game engines declare no drifted 1270x950 dimensions', () {
       for (final path in [
-        'lib/features/games/screens/beehive_game.dart',
-        'lib/features/games/screens/word_fishing_game.dart',
-        'lib/features/games/screens/circus_game.dart',
-        'lib/features/games/screens/words_match_game.dart',
+        'lib/features/games/screens/universal/generic_beehive_game.dart',
+        'lib/features/games/screens/universal/generic_word_fishing_game.dart',
+        'lib/features/games/screens/universal/generic_circus_game.dart',
+        'lib/features/games/screens/universal/generic_words_match_game.dart',
+        'lib/features/games/screens/universal/generic_coloring_game.dart',
       ]) {
         final content = File(path).readAsStringSync();
         expect(content.contains('1270'), isFalse, reason: '$path still uses drifted 1270x950 dims');

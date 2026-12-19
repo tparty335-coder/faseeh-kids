@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 
 class ShortVowelsSequenceWidget extends StatefulWidget {
   final VoidCallback onNext;
@@ -77,7 +78,7 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
             {
               'word': 'ثَلْج',
               'position': 'ثَاءٌ مَفْتُوحَةٌ فِي أَوَّلِ الْكَلِمَةِ',
-              'audio': 'audio/letters/short_vowels/thaa_fatha.mp3',
+              'audio': 'audio/lessons/thaa/final/thaa_word_p1_4.mp3',
               'image': 'assets/images/lessons/thaa/sounds/thalj.webp',
             },
           ],
@@ -94,7 +95,7 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
             {
               'word': 'ثُعْبَان',
               'position': 'ثَاءٌ مَضْمُومَةٌ فِي أَوَّلِ الْكَلِمَةِ',
-              'audio': 'audio/letters/short_vowels/thaa_damma.mp3',
+              'audio': 'audio/lessons/thaa/final/thaa_word_p1_3.mp3',
               'image': 'assets/images/lessons/thaa/sounds/thoban.webp',
             },
           ],
@@ -111,7 +112,7 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
             {
               'word': 'ثِمَار',
               'position': 'ثَاءٌ مَكْسُورَةٌ فِي أَوَّلِ الْكَلِمَةِ',
-              'audio': 'audio/letters/short_vowels/thaa_kasra.mp3',
+              'audio': 'audio/lessons/thaa/final/thaa_word_p1_1.mp3',
               'image': 'assets/images/lessons/thaa/sounds/thimar.webp',
             },
           ],
@@ -355,12 +356,12 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
           'vowelMark': 'بْ',
           'color': const Color(0xFF5D4037),
           'explanation': 'السُّكُونُ فَوْقَ الْبَاءِ يَجْعَلُهَا بِدُونِ حَرَكَةٍ فَتَسْكُنُ (بْ)',
-          'ruleAudio': 'audio/letters/short_vowels/dhaal_sukoon.mp3',
+          'ruleAudio': 'audio/letters/short_vowels/baa_sukoon.mp3',
           'examples': [
             {
               'word': 'إِبْرَة',
               'position': 'بَاءٌ سَاكِنَةٌ فِي وَسَطِ الْكَلِمَةِ',
-              'audio': 'audio/stories/alif_word_ibra.mp3',
+              'audio': 'audio/lessons/baa/words/p2_ibra.mp3',
               'image': 'assets/images/lessons/baa/sounds/ibra.webp',
             },
             {
@@ -382,19 +383,20 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
           'vowelMark': 'حَ',
           'color': const Color(0xFFE53935),
           'explanation': 'الْفَتْحَةُ شَرْطَةٌ فَوْقَ الْحَرْفِ تُحَوِّلُ صَوْتَ الْحَاءِ إِلَى (حَ)',
-          'ruleAudio': 'audio/letters/short_vowels/ha_fatha.mp3',
+          'ruleAudio': 'audio/letters/phrases/haa_h_fatha_demo.mp3',
+          'vowelAudio': 'audio/letters/short_vowels/haa_h_fatha.mp3',
           'examples': [
             {
               'word': 'حَوْض',
               'position': 'حَاءٌ مَفْتُوحَةٌ فِي أَوَّلِ الْكَلِمَةِ',
               'audio': 'audio/lessons/ha/sounds/word_hawd.mp3',
-              'image': 'assets/images/lessons/ha/ha_word_hamal.webp',
+              'image': 'assets/images/lessons/ha/ha_word_hujra.webp',
             },
             {
               'word': 'حَمَامَة',
               'position': 'حَاءٌ مَفْتُوحَةٌ فِي أَوَّلِ الْكَلِمَةِ',
               'audio': 'audio/games/match/ha/ha_match_3.mp3',
-              'image': 'assets/images/lessons/ha/ha_word_hisaan.webp',
+              'image': 'assets/images/lessons/ha/ha_word_haal2.webp',
             },
           ],
         },
@@ -404,7 +406,8 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
           'vowelMark': 'حُ',
           'color': const Color(0xFFFF6F00),
           'explanation': 'الضَّمَّةُ فَوْقَ الْحَرْفِ تُحَوِّلُ صَوْتَ الْحَاءِ إِلَى (حُ)',
-          'ruleAudio': 'audio/feedback/smart.mp3',
+          'ruleAudio': 'audio/letters/phrases/haa_h_damma_demo.mp3',
+          'vowelAudio': 'audio/letters/short_vowels/haa_h_damma.mp3',
           'examples': [
             {
               'word': 'حُبُوب',
@@ -416,7 +419,7 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
               'word': 'لُحُوم',
               'position': 'حَاءٌ مَضْمُومَةٌ فِي وَسَطِ الْكَلِمَةِ',
               'audio': 'audio/games/match/ha/ha_match_4.mp3',
-              'image': 'assets/images/lessons/ha/ha_word_hujra.webp',
+              'image': 'assets/images/lessons/ha/ha_word_hoot.webp',
             },
           ],
         },
@@ -427,18 +430,19 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
           'color': const Color(0xFF1E88E5),
           'explanation': 'الْكَسْرَةُ أَسْفَلَ الْحَرْفِ تُحَوِّلُ صَوْتَ الْحَاءِ إِلَى (حِ)',
           'ruleAudio': 'audio/letters/phrases/haa_h_kasra_demo.mp3',
+          'vowelAudio': 'audio/letters/short_vowels/haa_h_kasra.mp3',
           'examples': [
-            {
-              'word': 'حِمَار',
-              'position': 'حَاءٌ مَكْسُورَةٌ فِي أَوَّلِ الْكَلِمَةِ',
-              'audio': 'audio/lessons/ha/final/ha_word_p2_2.mp3',
-              'image': 'assets/images/lessons/ha/ha_word_himaar.webp',
-            },
             {
               'word': 'حِصَان',
               'position': 'حَاءٌ مَكْسُورَةٌ فِي أَوَّلِ الْكَلِمَةِ',
-              'audio': 'audio/lessons/baa/words/p3_tabeeb.mp3',
+              'audio': 'audio/games/match/ha/ha_match_2.mp3',
               'image': 'assets/images/lessons/ha/ha_word_hisaan.webp',
+            },
+            {
+              'word': 'حِمَار',
+              'position': 'حَاءٌ مَكْسُورَةٌ فِي أَوَّلِ الْكَلِمَةِ',
+              'audio': 'audio/lessons/ha/final/ha_word_p3_1.mp3',
+              'image': 'assets/images/lessons/ha/ha_word_himaar.webp',
             },
           ],
         },
@@ -449,6 +453,7 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
           'color': const Color(0xFF5D4037),
           'explanation': 'السُّكُونُ فَوْقَ الْحَاءِ يَجْعَلُهَا بِدُونِ حَرَكَةٍ فَتَسْكُنُ (حْ)',
           'ruleAudio': 'audio/lessons/ha/sounds/ha_sukoon_rule.mp3',
+          'vowelAudio': 'audio/letters/short_vowels/haa_h_sukoon.mp3',
           'examples': [
             {
               'word': 'أَحْمَد',
@@ -457,9 +462,9 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
               'image': 'assets/images/lessons/ha/sounds/nahl.webp',
             },
             {
-              'word': 'نَحِيف',
-              'position': 'حَاءٌ فِي وَسَطِ الْكَلِمَةِ',
-              'audio': 'audio/games/fishing/ha/ha_fishing_1.mp3',
+              'word': 'نَحْل',
+              'position': 'حَاءٌ سَاكِنَةٌ فِي وَسَطِ الْكَلِمَةِ',
+              'audio': 'audio/lessons/ha/sounds/word_nahl.mp3',
               'image': 'assets/images/lessons/ha/sounds/bahr.webp',
             },
           ],
@@ -823,7 +828,7 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
           'vowelMark': 'سْ',
           'color': const Color(0xFF43A047),
           'explanation': 'نَقِفُ عَلَى حَرْفِ السِّينِ بِسُكُونٍ هَادِئٍ (سْ)',
-          'ruleAudio': 'audio/lessons/saad/sounds/saad_sukoon_rule.mp3',
+          'ruleAudio': 'audio/letters/short_vowels/seen_sukoon.mp3',
           'vowelAudio': 'audio/letters/short_vowels/seen_sukoon.mp3',
           'examples': [
             {
@@ -851,7 +856,8 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
           'vowelMark': 'زَ',
           'color': const Color(0xFFE53935),
           'explanation': 'نَفْتَحُ الْفَمَ عِنْدَ نُطْقِ حَرْفِ الزَّايِ (زَ)',
-          'ruleAudio': 'audio/letters/short_vowels/zaay_fatha.mp3',
+          'ruleAudio': 'audio/letters/phrases/zaay_fatha_demo.mp3',
+          'vowelAudio': 'audio/letters/short_vowels/zaay_fatha.mp3',
           'examples': [
             {
               'word': 'زَهْرَة',
@@ -863,7 +869,7 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
               'word': 'زَيْتُون',
               'position': 'أَوَّلُ الْكَلِمَةِ',
               'audio': 'audio/lessons/zaay/sounds/word_zaytoon.mp3',
-              'image': 'assets/images/lessons/zaay/zaay_words_p1_card_2.webp',
+              'image': 'assets/images/lessons/zaay/zaay_words_p3_card_1.webp',
             },
           ],
         },
@@ -873,7 +879,8 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
           'vowelMark': 'زُ',
           'color': const Color(0xFFFF6F00),
           'explanation': 'نَضُمُّ الشَّفَتَيْنِ عِنْدَ نُطْقِ حَرْفِ الزَّايِ (زُ)',
-          'ruleAudio': 'audio/letters/short_vowels/zaay_damma.mp3',
+          'ruleAudio': 'audio/letters/phrases/zaay_damma_demo.mp3',
+          'vowelAudio': 'audio/letters/short_vowels/zaay_damma.mp3',
           'examples': [
             {
               'word': 'زُجَاجَة',
@@ -882,10 +889,10 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
               'image': 'assets/images/lessons/zaay/zaay_words_p2_card_2.webp',
             },
             {
-              'word': 'زُرْع',
-              'position': 'أَوَّلُ الْكَلِمَةِ',
-              'audio': 'audio/lessons/zaay/sounds/word_zahra.mp3',
-              'image': 'assets/images/lessons/zaay/zaay_words_p3_card_2.webp',
+              'word': 'مَرْزُوق',
+              'position': 'وَسَطُ الْكَلِمَةِ',
+              'audio': 'audio/lessons/zaay/final/zaay_word_p2_1.mp3',
+              'image': 'assets/images/lessons/zaay/zaay_words_p2_card_1.webp',
             },
           ],
         },
@@ -895,19 +902,14 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
           'vowelMark': 'زِ',
           'color': const Color(0xFF1E88E5),
           'explanation': 'نَخْفِضُ الْفَكَّ عِنْدَ نُطْقِ حَرْفِ الزَّايِ (زِ)',
-          'ruleAudio': 'audio/letters/short_vowels/zaay_kasra.mp3',
+          'ruleAudio': 'audio/letters/phrases/zaay_kasra_demo.mp3',
+          'vowelAudio': 'audio/letters/short_vowels/zaay_kasra.mp3',
           'examples': [
             {
               'word': 'زِينَة',
               'position': 'أَوَّلُ الْكَلِمَةِ',
               'audio': 'audio/lessons/zaay/sounds/word_zeen.mp3',
-              'image': 'assets/images/lessons/zaay/zaay_words_p2_card_4.webp',
-            },
-            {
-              'word': 'زَيْت',
-              'position': 'أَوَّلُ الْكَلِمَةِ',
-              'audio': 'audio/games/match/zaay/zaay_match_3.mp3',
-              'image': 'assets/images/lessons/zaay/zaay_words_p1_card_4.webp',
+              'image': 'assets/images/lessons/zaay/zaay_words_p1_card_3.webp',
             },
           ],
         },
@@ -1156,17 +1158,13 @@ class _ShortVowelsSequenceWidgetState extends State<ShortVowelsSequenceWidget> {
       if (!mounted || myToken != _autoPlayToken) return;
       final intro = _getIntroAudioForLetter(widget.letterChar);
       if (intro != null && !_introPlayed) {
-        // يُشغِّل صوت المقدمة ("أصوات حرف الثاء: ثَـ") مرة واحدة فقط
+        // يُشغِّل صوت المقدمة ثم ينتظر انتهاءه الفعلي قبل الشرح التالي بلا أي تقطيع
         _introPlayed = true;
-        await AudioService.instance.stop();
-        if (!mounted || myToken != _autoPlayToken) return;
         try {
-          // ينتظر انتهاء المقدمة بناءً على المدة الفعلية بدلاً من onPlayerComplete
-          // حتى لا يُفعَّل الشرح التلقائي بسبب صوت آخر ينتهي لاحقاً
-          final dur = AudioService.instance.getAssetDuration(intro);
-          await AudioService.instance.playAsset(intro);
-          await Future.delayed(dur + const Duration(milliseconds: 200));
-        } catch (_) {}
+          await AudioService.instance.playExclusiveAndWait(intro);
+        } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'short_vowels_audio');
+    }
       }
       if (mounted && myToken == _autoPlayToken) {
         _playRuleAudio(_harakat[_currentPage]);

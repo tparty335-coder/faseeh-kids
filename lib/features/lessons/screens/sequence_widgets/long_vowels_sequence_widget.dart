@@ -92,8 +92,8 @@ class _LongVowelsSequenceWidgetState extends State<LongVowelsSequenceWidget> {
           'color': const Color(0xFF6A1B9A),
           'title': 'الْحَرَكَاتُ الطَّوِيلَةُ مَعَ حَرْفِ الْجِيمِ',
           'explanation': 'الْمَدُّ هُوَ إِطَالَةُ زَمَنِ صَوْتِ الْحَرَكَةِ (الْفَتْحَةِ أَوِ الضَّمَّةِ أَوِ الْكَسْرَةِ) إِلَى الضِّعْفِ أَوْ أَكْثَرَ.',
-          'audioFile': 'audio/letters/long_vowels/alif_madd_demo.mp3',
-          'secondAudioFile': 'audio/letters/long_vowels/alif_madd_alif.mp3',
+          'audioFile': 'audio/lessons/baa/sounds/baa_madd_def.mp3',
+          'secondAudioFile': 'audio/lessons/taa/madd/taa_madd_types.mp3',
           'imageFile': 'assets/images/lessons/jeem/madd_intro.webp',
         },
         {
@@ -105,7 +105,7 @@ class _LongVowelsSequenceWidgetState extends State<LongVowelsSequenceWidget> {
           'explanation': 'توضع فتحة فوق الجيم ويليها ألف، مثل كلمة: جَابِر',
           'exampleWord': 'جَابِر',
           'audioFile': 'audio/letters/long_vowels/jeem_madd_demo.mp3',
-          'wordAudio': 'audio/letters/long_vowels/jeem_madd_demo.mp3',
+          'wordAudio': 'audio/lessons/jeem/final/jeem_word_p2_2.mp3',
           'imageFile': 'assets/images/lessons/jeem/jeem_madd_aa.webp',
         },
         {
@@ -144,7 +144,7 @@ class _LongVowelsSequenceWidgetState extends State<LongVowelsSequenceWidget> {
           'color': const Color(0xFF6A1B9A),
           'title': 'الْحَرَكَاتُ الطَّوِيلَةُ مَعَ حَرْفِ التَّاءِ',
           'explanation': 'الْمَدُّ هُوَ إِطَالَةُ زَمَنِ صَوْتِ الْحَرَكَةِ (الْفَتْحَةِ أَوِ الضَّمَّةِ أَوِ الْكَسْرَةِ) إِلَى الضِّعْفِ أَوْ أَكْثَرَ.',
-          'audioFile': 'audio/letters/long_vowels/alif_madd_demo.mp3',
+          'audioFile': 'audio/lessons/baa/sounds/baa_madd_def.mp3',
           'secondAudioFile': 'audio/lessons/taa/madd/taa_madd_types.mp3',
           'imageFile': 'assets/images/lessons/taa/madd/madd_intro.webp',
         },
@@ -347,7 +347,7 @@ class _LongVowelsSequenceWidgetState extends State<LongVowelsSequenceWidget> {
           'title': 'الْحَرَكَاتُ الطَّوِيلَةُ مَعَ حَرْفِ الدَّالِ',
           'explanation': 'الْمَدُّ هُوَ إِطَالَةُ زَمَنِ صَوْتِ الْحَرَكَةِ (الْفَتْحَةِ أَوِ الضَّمَّةِ أَوِ الْكَسْرَةِ) إِلَى الضِّعْفِ أَوْ أَكْثَرَ.',
           'audioFile': 'audio/lessons/dal/madd/dal_madd_def.mp3',
-          'secondAudioFile': 'audio/lessons/dal/final/dal_word_p1_4.mp3',
+          'secondAudioFile': 'audio/lessons/taa/madd/taa_madd_types.mp3',
         },
         {
           'type': 'example',
@@ -671,21 +671,19 @@ class _LongVowelsSequenceWidgetState extends State<LongVowelsSequenceWidget> {
 
   void _playPageAudio(Map<String, dynamic> page) async {
     final playId = ++_audioPlayId;
-    await AudioService.instance.stop();
     try {
       final path = page['audioFile'] as String;
-      await AudioService.instance.playAsset(path);
-
       final followUpPath =
           (page['secondAudioFile'] as String?) ?? (page['wordAudio'] as String?);
-      if (followUpPath != null) {
-        // انتظر انتهاء الملف الأول بناءً على مدته الفعلية بدلاً من onPlayerComplete
-        // حتى لا يُفعَّل تشغيل الملف الثاني بسبب انتهاء ملف آخر لاحقاً
-        final firstDur = AudioService.instance.getAssetDuration(path);
-        await Future.delayed(firstDur + const Duration(milliseconds: 250));
-        if (!mounted || playId != _audioPlayId) return;
-        await AudioService.instance.playAsset(followUpPath);
-      }
+      await AudioService.instance.playSequenceAndWait(
+        [
+          AudioClipSpec(path),
+          if (followUpPath != null && followUpPath.isNotEmpty)
+            AudioClipSpec(followUpPath),
+        ],
+        interruptCurrent: true,
+      );
+      if (!mounted || playId != _audioPlayId) return;
     } catch (e) {
       debugPrint('Madd audio error: $e');
     }
