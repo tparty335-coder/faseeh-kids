@@ -10,6 +10,7 @@ import 'package:faseeh_kids/core/utils/constants.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
 import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 class ParentGateScreen extends ConsumerStatefulWidget {
   final String? targetRoute;
@@ -180,7 +181,7 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
                 backLabel: s.back,
                 homeLabel: s.home,
                 forceRtl: s.isRtl,
-                accentColor: const Color(0xFFB45309),
+                accentColor: AppSemanticColors.amberDeep,
                 onColoredBackground: false,
               ),
               Expanded(
@@ -223,7 +224,7 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
                         const SizedBox(height: 8),
                         Text(
                           s.gateSubtitle,
-                          style: const TextStyle(fontSize: 16, color: Color(0xFF475569)),
+                          style: const TextStyle(fontSize: 16, color: AppSemanticColors.slateMuted),
                         ),
                         SizedBox(height: isShort ? 14 : 32),
                         FittedBox(
@@ -240,7 +241,7 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
                                 height: isShort ? 48 : 60,
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
-                                  border: Border.all(color: const Color(0xFFB45309), width: 2),
+                                  border: Border.all(color: AppSemanticColors.amberDeep, width: 2),
                                   borderRadius: BorderRadius.circular(12),
                                   color: Colors.white,
                                 ),
@@ -259,7 +260,7 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               fontSize: 15,
-                              color: Color(0xFFB91C1C),
+                              color: AppSemanticColors.redDeep,
                               fontWeight: FontWeight.bold,
                             ),
                           )
@@ -269,7 +270,7 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               fontSize: 14,
-                              color: Color(0xFF475569),
+                              color: AppSemanticColors.slateMuted,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -299,7 +300,7 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
                                   onPressed: _onClear,
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: Colors.red.shade100,
-                                    foregroundColor: const Color(0xFFB91C1C),
+                                    foregroundColor: AppSemanticColors.redDeep,
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                   ),
                                   child: const Icon(Icons.backspace),

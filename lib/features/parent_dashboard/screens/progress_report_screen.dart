@@ -9,6 +9,7 @@ import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 import 'package:faseeh_kids/features/rewards/logic/rewards_provider.dart';
 import '../logic/parent_provider.dart';
 import '../widgets/progress_chart.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 class ProgressReportScreen extends ConsumerWidget {
   const ProgressReportScreen({super.key});
@@ -47,7 +48,7 @@ class ProgressReportScreen extends ConsumerWidget {
                   backLabel: s.back,
                   homeLabel: s.home,
                   forceRtl: s.isRtl,
-                  accentColor: const Color(0xFFB45309),
+                  accentColor: AppSemanticColors.amberDeep,
                   onColoredBackground: true,
                   fallbackBackRoute: AppRouter.parentDashboard,
                 ),
@@ -94,9 +95,9 @@ class ProgressReportScreen extends ConsumerWidget {
                       
                       Color bgColor;
                       if (mastery >= 1.0) {
-                        bgColor = const Color(0xFF15803D);
+                        bgColor = AppSemanticColors.greenDeep;
                       } else if (mastery > 0) {
-                        bgColor = const Color(0xFFB45309);
+                        bgColor = AppSemanticColors.amberDeep;
                       } else {
                         bgColor = Colors.grey.shade300;
                       }
@@ -115,7 +116,7 @@ class ProgressReportScreen extends ConsumerWidget {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: mastery > 0 ? Colors.white : const Color(0xFF334155),
+                              color: mastery > 0 ? Colors.white : AppSemanticColors.slateBody,
                             ),
                           ),
                         ),
@@ -139,7 +140,7 @@ class ProgressReportScreen extends ConsumerWidget {
               else ...[
                 if (strongLetters.isNotEmpty)
                   ListTile(
-                    leading: const Icon(Icons.thumb_up, color: Color(0xFF15803D)),
+                    leading: const Icon(Icons.thumb_up, color: AppSemanticColors.greenDeep),
                     title: Text(s.lettersMastered),
                     subtitle: Text(
                       strongLetters.take(10).join(' • '),
@@ -147,7 +148,7 @@ class ProgressReportScreen extends ConsumerWidget {
                   ),
                 if (streakDays > 0)
                   ListTile(
-                    leading: const Icon(Icons.local_fire_department, color: Color(0xFFB45309)),
+                    leading: const Icon(Icons.local_fire_department, color: AppSemanticColors.amberDeep),
                     title: Text(s.streakTitle),
                     subtitle: Text(s.streakDesc(streakDays)),
                   ),
@@ -161,12 +162,12 @@ class ProgressReportScreen extends ConsumerWidget {
               const SizedBox(height: 8),
               if (needsPracticeLetters.isEmpty)
                 ListTile(
-                  leading: const Icon(Icons.check_circle_outline, color: Color(0xFF0F766E)),
+                  leading: const Icon(Icons.check_circle_outline, color: AppSemanticColors.tealDeep),
                   title: Text(s.needsPracticeEmpty),
                 )
               else
                 ListTile(
-                  leading: const Icon(Icons.trending_up, color: Color(0xFFB45309)),
+                  leading: const Icon(Icons.trending_up, color: AppSemanticColors.amberDeep),
                   title: Text(s.needsPractice),
                   subtitle: Text(
                     needsPracticeLetters.take(10).join(' • '),

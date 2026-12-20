@@ -11,6 +11,7 @@ import 'package:faseeh_kids/core/utils/responsive.dart';
 import 'package:faseeh_kids/features/home/logic/home_provider.dart';
 import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 class NameInputScreen extends ConsumerStatefulWidget {
   final AgeGroup ageGroup;
@@ -113,7 +114,7 @@ class _NameInputScreenState extends ConsumerState<NameInputScreen> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xFF1A237E), Color(0xFF283593), Color(0xFF1565C0)],
+              colors: [Color(0xFF1A237E), Color(0xFF283593), AppSemanticColors.blueDeep],
             ),
           ),
           child: SafeArea(
@@ -149,11 +150,11 @@ class _NameInputScreenState extends ConsumerState<NameInputScreen> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: const LinearGradient(
-                          colors: [Color(0xFFFFD54F), Color(0xFFFF8F00)],
+                          colors: [AppSemanticColors.sunYellow, AppSemanticColors.tangerine],
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFFFF8F00).withValues(alpha: 0.5),
+                            color: AppSemanticColors.tangerine.withValues(alpha: 0.5),
                             blurRadius: 30,
                             offset: const Offset(0, 10),
                           ),
@@ -227,7 +228,7 @@ class _NameInputScreenState extends ConsumerState<NameInputScreen> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
-                          borderSide: const BorderSide(color: Color(0xFFFFD54F), width: 3),
+                          borderSide: const BorderSide(color: AppSemanticColors.sunYellow, width: 3),
                         ),
                         errorBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
@@ -256,12 +257,12 @@ class _NameInputScreenState extends ConsumerState<NameInputScreen> {
                         height: isTablet ? 76 : 66,
                         decoration: BoxDecoration(
                           gradient: const LinearGradient(
-                            colors: [Color(0xFF92400E), Color(0xFFB45309)],
+                            colors: [AppSemanticColors.amberDark, AppSemanticColors.amberDeep],
                           ),
                           borderRadius: BorderRadius.circular(22),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF92400E).withValues(alpha: 0.40),
+                              color: AppSemanticColors.amberDark.withValues(alpha: 0.40),
                               blurRadius: 16,
                               offset: const Offset(0, 6),
                             ),

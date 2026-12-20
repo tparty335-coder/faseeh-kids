@@ -117,9 +117,9 @@ class OasisNode extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.black87,
                     shape: BoxShape.circle,
-                    border: Border.all(color: const Color(0xFFFFD700), width: 1.5),
+                    border: Border.all(color: AppSemanticColors.goldStar, width: 1.5),
                   ),
-                  child: const Icon(Icons.lock_rounded, color: Color(0xFFFFD700), size: 14),
+                  child: const Icon(Icons.lock_rounded, color: AppSemanticColors.goldStar, size: 14),
                 ),
               ),
             if (isCurrent)

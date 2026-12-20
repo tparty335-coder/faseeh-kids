@@ -7,6 +7,7 @@ import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 import 'package:go_router/go_router.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 class CelebrationScreen extends StatefulWidget {
   final int stars;
@@ -93,7 +94,7 @@ class _CelebrationScreenState extends State<CelebrationScreen> {
                 colors: [
                   AppColors.primary,
                   AppColors.primary.withValues(alpha: 0.8),
-                  const Color(0xFF1E88E5), // Darker blue
+                  AppSemanticColors.brightBlue, // Darker blue
                 ],
                 center: Alignment.center,
                 radius: 1.0,

@@ -6,6 +6,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:faseeh_kids/services/audio_manager.dart';
 import 'package:faseeh_kids/services/audio_registry.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 class ListenActivityScreen extends ConsumerStatefulWidget {
   const ListenActivityScreen({super.key});
@@ -30,7 +31,7 @@ class _ListenActivityScreenState extends ConsumerState<ListenActivityScreen> {
       'id': 'fatha',
       'title': 'الفَتْحَة',
       'vowel': 'َ',
-      'color': const Color(0xFFE53935), // Red
+      'color': AppSemanticColors.redAccent, // Red
       'demo_variant': 'fatha_demo',
       'rule_asset': 'fatha_rule', // Will try to load {letter}_fatha_rule.mp3 or use demo
     },
@@ -38,7 +39,7 @@ class _ListenActivityScreenState extends ConsumerState<ListenActivityScreen> {
       'id': 'kasra',
       'title': 'الكَسْرَة',
       'vowel': 'ِ',
-      'color': const Color(0xFF1E88E5), // Blue
+      'color': AppSemanticColors.brightBlue, // Blue
       'demo_variant': 'kasra_demo',
       'rule_asset': 'kasra_rule',
     },
@@ -46,7 +47,7 @@ class _ListenActivityScreenState extends ConsumerState<ListenActivityScreen> {
       'id': 'damma',
       'title': 'الضَّمَّة',
       'vowel': 'ُ',
-      'color': const Color(0xFF43A047), // Green
+      'color': AppSemanticColors.leafGreen, // Green
       'demo_variant': 'damma_demo',
       'rule_asset': 'damma_rule',
     },
@@ -54,7 +55,7 @@ class _ListenActivityScreenState extends ConsumerState<ListenActivityScreen> {
       'id': 'sukoon',
       'title': 'السُّكُون',
       'vowel': 'ْ',
-      'color': const Color(0xFF8E24AA), // Purple
+      'color': AppSemanticColors.grapePurple, // Purple
       'demo_variant': 'sukoon',
       'rule_asset': 'sukoon_rule',
     },

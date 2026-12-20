@@ -6,6 +6,7 @@ import 'package:faseeh_kids/features/lessons/screens/sequence_widgets/short_vowe
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// محطة أصوات الحرف — تُغذَّى من VowelsSpec (مباشرة للوحدات الجديدة أو عبر المحرك السابق)
 class UniversalSoundsStation extends StatelessWidget {
@@ -61,10 +62,10 @@ class _ManifestSoundsViewState extends State<_ManifestSoundsView> {
   int _token = 0;
 
   static const List<Color> _cardColors = [
-    Color(0xFFE53935), // الفتحة
-    Color(0xFF1E88E5), // الضمة
-    Color(0xFF43A047), // الكسرة
-    Color(0xFF8E24AA), // السكون
+    AppSemanticColors.redAccent, // الفتحة
+    AppSemanticColors.brightBlue, // الضمة
+    AppSemanticColors.leafGreen, // الكسرة
+    AppSemanticColors.grapePurple, // السكون
   ];
 
   @override
@@ -373,7 +374,7 @@ Widget _buildStationNavBar({
             child: ElevatedButton(
               onPressed: onNext,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF1565C0),
+                backgroundColor: AppSemanticColors.blueDeep,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(24),

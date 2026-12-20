@@ -7,6 +7,7 @@ import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'tracing_stroke_data.dart';
 import 'tracing_canvas_painter.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 export 'tracing_stroke_data.dart';
 export 'tracing_canvas_painter.dart';
 
@@ -50,7 +51,7 @@ class ArabicLetterTracingCanvas extends StatefulWidget {
     this.exampleWord = 'أَسَد',
     this.exampleEmoji = '🦁',
     this.onComplete,
-    this.primaryColor = const Color(0xFFE53935),
+    this.primaryColor = AppSemanticColors.redAccent,
     this.compactChrome = false,
   });
 
@@ -504,7 +505,7 @@ class _ArabicLetterTracingCanvasState extends State<ArabicLetterTracingCanvas>
                           color: _isWrongStartShake
                               ? Colors.redAccent
                               : (_isAllCompleted
-                                  ? const Color(0xFF16A34A)
+                                  ? AppSemanticColors.emeraldBright
                                   : (widget.compactChrome
                                       ? widget.primaryColor.withValues(alpha: 0.14)
                                       : widget.primaryColor.withValues(alpha: 0.28))),
@@ -588,14 +589,14 @@ class _ArabicLetterTracingCanvasState extends State<ArabicLetterTracingCanvas>
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
                   color: _isAllCompleted
-                      ? const Color(0xFF16A34A).withValues(alpha: 0.12)
+                      ? AppSemanticColors.emeraldBright.withValues(alpha: 0.12)
                       : (_isWrongStartShake
                           ? Colors.red.withValues(alpha: 0.12)
                           : widget.primaryColor.withValues(alpha: 0.08)),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                     color: _isAllCompleted
-                        ? const Color(0xFF16A34A)
+                        ? AppSemanticColors.emeraldBright
                         : (_isWrongStartShake
                             ? Colors.red
                             : widget.primaryColor.withValues(alpha: 0.28)),
@@ -612,7 +613,7 @@ class _ArabicLetterTracingCanvasState extends State<ArabicLetterTracingCanvas>
                               ? Icons.warning_amber_rounded
                               : Icons.touch_app_rounded),
                       color: _isAllCompleted
-                          ? const Color(0xFF16A34A)
+                          ? AppSemanticColors.emeraldBright
                           : (_isWrongStartShake ? Colors.red : widget.primaryColor),
                       size: 20,
                     ),
@@ -626,7 +627,7 @@ class _ArabicLetterTracingCanvasState extends State<ArabicLetterTracingCanvas>
                           fontSize: 13.5,
                           fontWeight: FontWeight.bold,
                           color: _isAllCompleted
-                              ? const Color(0xFF15803D)
+                              ? AppSemanticColors.greenDeep
                               : (_isWrongStartShake ? Colors.red.shade700 : const Color(0xFF1B2A4A)),
                         ),
                       ),

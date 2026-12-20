@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
 import 'package:faseeh_kids/features/assessment/widgets/playful_design_kit.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 class ToyBlockChoiceTile extends StatefulWidget {
   final String label;
@@ -51,7 +52,7 @@ class ToyBlockChoiceTileState extends State<ToyBlockChoiceTile> {
       bg = const Color(0xFFFEE2E2);
       border = PlayfulPalette.coral;
       lip = PlayfulPalette.coralDeep;
-      fg = const Color(0xFFB91C1C);
+      fg = AppSemanticColors.redDeep;
     }
 
     final lipDepth = widget.compact ? 4.0 : 6.0;
@@ -85,7 +86,7 @@ class ToyBlockChoiceTileState extends State<ToyBlockChoiceTile> {
             ),
             if (!_pressed)
               BoxShadow(
-                color: const Color(0xFF0F172A).withValues(alpha: 0.06),
+                color: AppSemanticColors.slateTitle.withValues(alpha: 0.06),
                 offset: Offset(0, lipDepth + 5),
                 blurRadius: 12,
               ),
@@ -217,7 +218,7 @@ class PositionChoiceTileState extends State<PositionChoiceTile> {
       bg = const Color(0xFFFEE2E2);
       border = PlayfulPalette.coral;
       lip = PlayfulPalette.coralDeep;
-      fg = const Color(0xFFB91C1C);
+      fg = AppSemanticColors.redDeep;
       activeSlotColor = PlayfulPalette.coral;
     }
 
@@ -251,7 +252,7 @@ class PositionChoiceTileState extends State<PositionChoiceTile> {
             ),
             if (!_pressed)
               BoxShadow(
-                color: const Color(0xFF0F172A).withValues(alpha: 0.06),
+                color: AppSemanticColors.slateTitle.withValues(alpha: 0.06),
                 offset: Offset(0, lipDepth + 5),
                 blurRadius: 12,
               ),

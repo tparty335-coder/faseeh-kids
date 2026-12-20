@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'tracing_stroke_data.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// الرسام الفيكتوري المخصص بأسلوب المضمار المفرّغ ذي الإطار الملون (Kiwii / Montessori)
 /// - إطار ملون خارجي حاد ومضمار أبيض ناصع مفرّغ بدون تقاطعات داخلية
@@ -28,7 +29,7 @@ class ArabicLetterTracingPainter extends CustomPainter {
     required this.currentDrawingPoints,
     required this.pulseValue,
     required this.isAllCompleted,
-    this.outlineColor = const Color(0xFFE53935),
+    this.outlineColor = AppSemanticColors.redAccent,
   });
 
   double _trackWidthFor(LetterStroke stroke, double unit) {

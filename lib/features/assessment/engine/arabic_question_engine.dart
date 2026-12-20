@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:faseeh_kids/features/assessment/data/assessment_curriculum_data.dart';
 import 'package:faseeh_kids/features/assessment/models/assessment_models.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_tracing_words_catalog.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// محرك توليد الأسئلة اللانهائي (Infinite Procedural Arabic Question Engine)
 /// يولّد عدداً غير محدود من الأسئلة المتنوعة لجميع الحروف الـ ٢٨ عبر ١٣ نوع تمرين علمي
@@ -695,7 +696,7 @@ class ArabicQuestionEngine {
         label: 'آخِرُ الْكَلِمَةِ',
         sublabel: '2', // رمز الموضع البصري (آخر الكلمة يساراً)
         isCorrect: pos == 'end',
-        accentColor: const Color(0xFF16A34A),
+        accentColor: AppSemanticColors.emeraldBright,
       ),
     ];
 

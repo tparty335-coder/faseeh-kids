@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// مساعدات التنقل الموحّدة على مستوى التطبيق بالكامل:
 /// - إيقاف الصوت تلقائياً قبل أي انتقال لمنع تداخل الأصوات
@@ -92,7 +93,7 @@ class FaseehTopNavBar extends StatelessWidget {
     this.emoji,
     this.centerWidget,
     this.trailingWidget,
-    this.accentColor = const Color(0xFF1565C0),
+    this.accentColor = AppSemanticColors.blueDeep,
     this.backgroundColor,
     this.onColoredBackground = false,
     this.showBackButton = true,
@@ -173,7 +174,7 @@ class FaseehTopNavBar extends StatelessWidget {
                 : const Color(0xFFFFF8DC),
             borderColor: onColoredBackground
                 ? const Color(0xFFFACC15)
-                : const Color(0xFFF59E0B),
+                : AppSemanticColors.goldenAmber,
             lipColor: onColoredBackground
                 ? const Color(0xFFCA8A04)
                 : const Color(0xFFD97706),
@@ -225,7 +226,7 @@ class FaseehTopNavBar extends StatelessWidget {
     final textColor = onColoredBackground ? Colors.white : const Color(0xFF1E293B);
     final subColor = onColoredBackground
         ? Colors.white.withValues(alpha: 0.90)
-        : const Color(0xFF475569);
+        : AppSemanticColors.slateMuted;
 
     return Column(
       mainAxisSize: MainAxisSize.min,

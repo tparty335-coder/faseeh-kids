@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 // ─── محطة «كلمات الحرف» لحرف الباء (٤ صفحات × ٤ كلمات = ١٦ كلمة) ─────────────
 // مطابقة تماماً لشاشات وأصوات الأسطوانة الأصلية (ka1b.swf .. ka4b.swf):
@@ -508,7 +509,7 @@ class _BaaWordsStationState extends State<BaaWordsStation> {
         ),
       ),
       style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFFE53935),
+        backgroundColor: AppSemanticColors.redAccent,
         foregroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),

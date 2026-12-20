@@ -10,6 +10,7 @@ import 'package:faseeh_kids/features/games/screens/universal/generic_circus_game
 import 'package:faseeh_kids/features/games/screens/universal/generic_words_match_game.dart';
 import 'package:faseeh_kids/features/games/screens/universal/generic_coloring_game.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 enum _GameType { fishing, beehive, circus, words, coloring }
 
@@ -156,8 +157,8 @@ class _UniversalGamesStationState extends State<UniversalGamesStation> {
     final letterDisp = m.letter == 'ه' ? 'هـ' : m.letter;
     // جميع الدرجات اللونية تحقق تباين WCAG AA (>= 4.5:1) مع النص الأبيض على كلا الطرفين
     final cards = [
-      (Icons.phishing_rounded, 'لُعْبَةُ صَيْدِ الْكَلِمَاتِ', 'اصْطَدِ الْكَلِمَاتِ الَّتِي تَحْتَوِي حَرْفَ\u00A0($letterDisp)', _GameType.fishing, const [Color(0xFF006064), Color(0xFF00838F)]),
-      (Icons.hexagon_rounded, 'خَلِيَّةُ النَّحْلِ', 'اخْتَرِ الْحَرَكَةَ الصَّحِيحَةَ لِحَرْفِ\u00A0($letterDisp)', _GameType.beehive, const [Color(0xFF92400E), Color(0xFFB45309)]),
+      (Icons.phishing_rounded, 'لُعْبَةُ صَيْدِ الْكَلِمَاتِ', 'اصْطَدِ الْكَلِمَاتِ الَّتِي تَحْتَوِي حَرْفَ\u00A0($letterDisp)', _GameType.fishing, const [Color(0xFF006064), AppSemanticColors.cyanDeep]),
+      (Icons.hexagon_rounded, 'خَلِيَّةُ النَّحْلِ', 'اخْتَرِ الْحَرَكَةَ الصَّحِيحَةَ لِحَرْفِ\u00A0($letterDisp)', _GameType.beehive, const [AppSemanticColors.amberDark, AppSemanticColors.amberDeep]),
       (Icons.attractions_rounded, 'السِّيرْكُ', 'اعْثُرْ عَلَى الصُّورَةِ الَّتِي بِهَا حَرْفُ\u00A0($letterDisp)', _GameType.circus, const [Color(0xFF991B1B), Color(0xFFC62828)]),
       (Icons.edit_note_rounded, 'مُطَابَقَةُ الْكَلِمَاتِ', 'طَابِقِ الصُّورَةَ مَعَ الْكَلِمَةِ الصَّحِيحَةِ', _GameType.words, const [Color(0xFF5B21B6), Color(0xFF7E22CE)]),
       (Icons.palette_rounded, 'التَّلْوِينُ وَالْمُدُودُ', 'لَوِّنِ الْكَلِمَاتِ الَّتِي بِهَا مَدٌّ', _GameType.coloring, const [Color(0xFF1E40AF), Color(0xFF1D4ED8)]),
@@ -232,7 +233,7 @@ class _UniversalGamesStationState extends State<UniversalGamesStation> {
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF1565C0),
+                        backgroundColor: AppSemanticColors.blueDeep,
                         foregroundColor: Colors.white,
                         elevation: 2,
                         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),

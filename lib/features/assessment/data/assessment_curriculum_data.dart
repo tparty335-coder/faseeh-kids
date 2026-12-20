@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_tracing_words_catalog.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// وحدة تقييم واحدة تضم ٧ حروف عربية متتالية (٢٨ حرفاً = ٤ وحدات قياس)
 class AssessmentUnitSpec {
@@ -126,7 +127,7 @@ class AssessmentCurriculumData {
       subtitleAr: 'أ • ب • ت • ث • ج • ح • خ',
       letters: ['أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ'],
       primaryColor: Color(0xFF991B1B),
-      secondaryColor: Color(0xFFB45309),
+      secondaryColor: AppSemanticColors.amberDeep,
       badgeEmoji: '🦁',
       sentences: [
         UnitSentenceSpec(
@@ -161,8 +162,8 @@ class AssessmentCurriculumData {
       titleAr: 'الْوَحْدَةُ الثَّانِيَةُ',
       subtitleAr: 'د • ذ • ر • ز • س • ش • ص',
       letters: ['د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص'],
-      primaryColor: Color(0xFF0369A1),
-      secondaryColor: Color(0xFF0F766E),
+      primaryColor: AppSemanticColors.skyDeep,
+      secondaryColor: AppSemanticColors.tealDeep,
       badgeEmoji: '🐟',
       sentences: [
         UnitSentenceSpec(
@@ -233,8 +234,8 @@ class AssessmentCurriculumData {
       titleAr: 'الْوَحْدَةُ الرَّابِعَةُ',
       subtitleAr: 'ك • ل • م • ن • هـ • و • ي',
       letters: ['ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي'],
-      primaryColor: Color(0xFF15803D),
-      secondaryColor: Color(0xFFB45309),
+      primaryColor: AppSemanticColors.greenDeep,
+      secondaryColor: AppSemanticColors.amberDeep,
       badgeEmoji: '🍌',
       sentences: [
         UnitSentenceSpec(

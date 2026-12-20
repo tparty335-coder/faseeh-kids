@@ -6,6 +6,7 @@ import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/utils/age_group.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
 import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 class AvatarSelectionScreen extends StatefulWidget {
   final AgeGroup? ageGroup;
@@ -338,12 +339,12 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen> {
                         height: (58 * context.screenScale).clamp(50.0, 72.0),
                         decoration: BoxDecoration(
                           gradient: const LinearGradient(
-                            colors: [Color(0xFF92400E), Color(0xFFB45309)],
+                            colors: [AppSemanticColors.amberDark, AppSemanticColors.amberDeep],
                           ),
                           borderRadius: BorderRadius.circular(22),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF92400E).withValues(alpha: 0.40),
+                              color: AppSemanticColors.amberDark.withValues(alpha: 0.40),
                               blurRadius: 16,
                               offset: const Offset(0, 6),
                             ),

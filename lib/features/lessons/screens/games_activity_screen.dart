@@ -12,6 +12,7 @@ import 'package:faseeh_kids/features/games/screens/universal/generic_beehive_gam
 import 'package:faseeh_kids/features/games/screens/universal/generic_circus_game.dart';
 import 'package:faseeh_kids/features/games/screens/universal/generic_words_match_game.dart';
 import 'package:faseeh_kids/features/games/screens/universal/generic_coloring_game.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 enum _GameType { fishing, beehive, circus, words, coloring }
 
@@ -74,7 +75,7 @@ class _GamesActivityScreenState extends ConsumerState<GamesActivityScreen> {
       emoji: '🐝',
       title: 'خلية الحرف',
       subtitle: 'اختر حرف الألف بحركته المناسبة',
-      gradient: [Color(0xFFF9A825), Color(0xFFFFD54F)],
+      gradient: [Color(0xFFF9A825), AppSemanticColors.sunYellow],
     ),
     _GameCard(
       type: _GameType.circus,
@@ -88,14 +89,14 @@ class _GamesActivityScreenState extends ConsumerState<GamesActivityScreen> {
       emoji: '📖',
       title: 'لعبة الكلمات',
       subtitle: 'اضغط على اسم الصورة الصحيح',
-      gradient: [Color(0xFF1565C0), Color(0xFF42A5F5)],
+      gradient: [AppSemanticColors.blueDeep, AppSemanticColors.skyBright],
     ),
     _GameCard(
       type: _GameType.coloring,
       emoji: '🎨',
       title: 'التلوين',
       subtitle: 'اضغط على الكلمة التي بها مد',
-      gradient: [Color(0xFF2E7D32), Color(0xFF66BB6A)],
+      gradient: [AppSemanticColors.forestGreen, Color(0xFF66BB6A)],
     ),
   ];
 

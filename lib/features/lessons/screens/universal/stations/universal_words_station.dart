@@ -5,6 +5,7 @@ import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 const double _imgW = 1024;
 
@@ -230,7 +231,7 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF43A047),
+                              color: AppSemanticColors.leafGreen,
                               borderRadius: BorderRadius.circular(14),
                             ),
                             child: Row(
@@ -258,7 +259,7 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFE53935),
+                              color: AppSemanticColors.redAccent,
                               borderRadius: BorderRadius.circular(14),
                             ),
                             child: const Row(
@@ -358,7 +359,7 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
                 ),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2E7D32),
+                backgroundColor: AppSemanticColors.forestGreen,
                 foregroundColor: Colors.white,
                 elevation: 2,
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -415,7 +416,7 @@ class _UniversalWordsStationState extends State<UniversalWordsStation> {
                 }
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2E7D32),
+                backgroundColor: AppSemanticColors.forestGreen,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                 shape: RoundedRectangleBorder(

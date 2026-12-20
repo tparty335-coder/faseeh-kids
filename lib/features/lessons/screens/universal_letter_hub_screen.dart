@@ -15,6 +15,9 @@ import 'package:faseeh_kids/services/audio_manager.dart';
 import 'package:faseeh_kids/services/audio_registry.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
+import 'package:faseeh_kids/features/lessons/screens/universal/widgets/universal_letter_hub_parts.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
+part 'universal_letter_hub_views.dart';
 
 /// بوابة وحدة الحرف — تصميم تعليمي عالمي متجاوب لجميع الحروف الـ 28
 /// يجمع بين هوية الحرف اللونية، والنطق التفاعلي للحرف وحركاته القصيرة،
@@ -97,14 +100,14 @@ class _UniversalLetterHubScreenState
     'الثَّامِنَةُ وَالْعِشْرُونَ',
   ];
 
-  static const List<_StationMeta> _stations = [
-    _StationMeta(0, 'الْأَهْدَافُ', Icons.flag_rounded, Color(0xFFEF6C00)),
-    _StationMeta(1, 'الْقِصَّةُ', Icons.auto_stories_rounded, Color(0xFF7B1FA2)),
-    _StationMeta(2, 'الْأَصْوَاتُ', Icons.record_voice_over_rounded, Color(0xFFD84315)),
-    _StationMeta(3, 'الْمُدُودُ', Icons.text_fields_rounded, Color(0xFF1565C0)),
-    _StationMeta(4, 'الْكِتَابَةُ', Icons.edit_rounded, Color(0xFF00838F)),
-    _StationMeta(5, 'الْكَلِمَاتُ', Icons.menu_book_rounded, Color(0xFF2E7D32)),
-    _StationMeta(6, 'الْأَلْعَابُ', Icons.sports_esports_rounded, Color(0xFFC2185B)),
+  static const List<LetterHubStationMeta> _stations = [
+    LetterHubStationMeta(0, 'الْأَهْدَافُ', Icons.flag_rounded, AppSemanticColors.pumpkinOrange),
+    LetterHubStationMeta(1, 'الْقِصَّةُ', Icons.auto_stories_rounded, Color(0xFF7B1FA2)),
+    LetterHubStationMeta(2, 'الْأَصْوَاتُ', Icons.record_voice_over_rounded, AppSemanticColors.burntOrange),
+    LetterHubStationMeta(3, 'الْمُدُودُ', Icons.text_fields_rounded, AppSemanticColors.blueDeep),
+    LetterHubStationMeta(4, 'الْكِتَابَةُ', Icons.edit_rounded, AppSemanticColors.cyanDeep),
+    LetterHubStationMeta(5, 'الْكَلِمَاتُ', Icons.menu_book_rounded, AppSemanticColors.forestGreen),
+    LetterHubStationMeta(6, 'الْأَلْعَابُ', Icons.sports_esports_rounded, Color(0xFFC2185B)),
   ];
 
   static String _safeDecode(String input) {
@@ -128,8 +131,8 @@ class _UniversalLetterHubScreenState
     final manifest = findManifestForLetter(char);
     if (manifest != null) return _ensureAccessibleAccent(manifest.topBarColor);
     if (char == 'أ') return const Color(0xFFC64718);
-    if (char == 'ب') return const Color(0xFF6A1B9A);
-    return const Color(0xFF1565C0);
+    if (char == 'ب') return AppSemanticColors.royalPurple;
+    return AppSemanticColors.blueDeep;
   }
 
   /// يضمن تبايناً عالياً (WCAG AA+) للنص الأبيض فوق لون الحرف
@@ -137,7 +140,7 @@ class _UniversalLetterHubScreenState
   static Color _ensureAccessibleAccent(Color raw) {
     final hsl = HSLColor.fromColor(raw);
     if (hsl.hue >= 36 && hsl.hue <= 64 && hsl.lightness > 0.42) {
-      return const Color(0xFFB45309); // Rich warm amber (WCAG AA+ with white)
+      return AppSemanticColors.amberDeep; // Rich warm amber (WCAG AA+ with white)
     }
     if (hsl.lightness > 0.42) {
       return hsl.withLightness(0.36).toColor();
@@ -160,27 +163,27 @@ class _UniversalLetterHubScreenState
     return '⭐';
   }
 
-  static List<_VowelPreview> _vowelsForLetter(String char) {
+  static List<LetterHubVowelPreview> _vowelsForLetter(String char) {
     final isAlif = char == 'أ';
     final isHaa = char == 'ه' || char == 'هـ';
     return [
-      _VowelPreview(
+      LetterHubVowelPreview(
         variant: 'fatha',
         display: isAlif ? 'أَ' : (isHaa ? 'هَـ' : '$charَ'),
         label: 'فَتْحَة',
-        color: const Color(0xFFD84315),
+        color: AppSemanticColors.burntOrange,
       ),
-      _VowelPreview(
+      LetterHubVowelPreview(
         variant: 'damma',
         display: isAlif ? 'أُ' : (isHaa ? 'هُـ' : '$charُ'),
         label: 'ضَمَّة',
-        color: const Color(0xFF1565C0),
+        color: AppSemanticColors.blueDeep,
       ),
-      _VowelPreview(
+      LetterHubVowelPreview(
         variant: 'kasra',
         display: isAlif ? 'إِ' : (isHaa ? 'هِـ' : '$charِ'),
         label: 'كَسْرَة',
-        color: const Color(0xFF2E7D32),
+        color: AppSemanticColors.forestGreen,
       ),
     ];
   }
@@ -525,7 +528,7 @@ class _UniversalLetterHubScreenState
           children: [
             Icon(
               Icons.auto_awesome_rounded,
-              color: const Color(0xFFEF6C00),
+              color: AppSemanticColors.pumpkinOrange,
               size: isTablet ? 20 : 16,
             ),
             const SizedBox(width: 5),
@@ -571,654 +574,4 @@ class _UniversalLetterHubScreenState
     );
   }
 
-  Widget _buildHeroCard({
-    required ArabicLetter letter,
-    required String fullTitle,
-    required String definiteName,
-    required String mascotEmoji,
-    required List<_VowelPreview> vowels,
-    required Color accent,
-    required Color accentDark,
-    required Color accentSoft,
-    required bool isTablet,
-  }) {
-    final isPlayingMain =
-        _activeAudioTag == 'sound' || _activeAudioTag == 'name';
-    final medallionSize = isTablet ? 216.0 : 148.0;
-    final letterFontSize = isTablet ? 124.0 : 84.0;
-
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.fromLTRB(
-        isTablet ? 28 : 18,
-        isTablet ? 24 : 18,
-        isTablet ? 28 : 18,
-        isTablet ? 24 : 18,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: accent.withValues(alpha: 0.22), width: 2),
-        boxShadow: [
-          BoxShadow(
-            color: accent.withValues(alpha: 0.14),
-            blurRadius: 28,
-            offset: const Offset(0, 12),
-          ),
-          const BoxShadow(
-            color: Color(0x0D000000),
-            blurRadius: 8,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          // ── ترحيب الصقر «فَصِيح» في موضع مستقل أنيق (بلا تصادم مع الحرف) ──
-          Row(
-            children: [
-              Container(
-                width: isTablet ? 68 : 54,
-                height: isTablet ? 68 : 54,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: const Color(0xFFFFF8E1),
-                  border: Border.all(
-                    color: const Color(0xFFFFB300),
-                    width: 2.5,
-                  ),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x1F000000),
-                      blurRadius: 8,
-                      offset: Offset(0, 3),
-                    ),
-                  ],
-                ),
-                child: ClipOval(
-                  child: Image.asset(
-                    'assets/images/mascot/falcon_happy.webp',
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Center(
-                      child: Text(
-                        mascotEmoji,
-                        style: TextStyle(fontSize: isTablet ? 32 : 26),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: isTablet ? 16 : 12,
-                    vertical: isTablet ? 10 : 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: accentSoft,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: accent.withValues(alpha: 0.22),
-                      width: 1.2,
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        fullTitle,
-                        style: TextStyle(
-                          fontFamily: 'NotoNaskhArabic',
-                          fontSize: isTablet ? 24 : 19,
-                          fontWeight: FontWeight.w900,
-                          color: accentDark,
-                          height: 1.2,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'مَرْحَبًا يَا بَطَلُ! اضْغَطْ عَلَى الْحَرْفِ لِتَسْمَعَ صَوْتَهُ',
-                        style: TextStyle(
-                          fontFamily: 'NotoNaskhArabic',
-                          fontSize: isTablet ? 14 : 12,
-                          fontWeight: FontWeight.w700,
-                          color: const Color(0xFF455A64),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-
-          SizedBox(height: isTablet ? 24 : 16),
-
-          // ── ميدالية الحرف التفاعلية الموحّدة (نقطة استماع واحدة واضحة) ──
-          GestureDetector(
-            onTap: () => _playVariant('sound'),
-            child: Semantics(
-              button: true,
-              excludeSemantics: true,
-              label: 'اسْتَمِعْ لِصَوْتِ $fullTitle',
-              child: Stack(
-                clipBehavior: Clip.none,
-                alignment: Alignment.center,
-                children: [
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 220),
-                    width: medallionSize,
-                    height: medallionSize,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: isPlayingMain
-                            ? [
-                                Color.lerp(Colors.white, accent, 0.14)!,
-                                Color.lerp(Colors.white, accent, 0.24)!,
-                              ]
-                            : [
-                                Colors.white,
-                                accentSoft,
-                              ],
-                      ),
-                      border: Border.all(
-                        color: accent,
-                        width: isPlayingMain ? 6 : 4.5,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: accent.withValues(
-                            alpha: isPlayingMain ? 0.34 : 0.20,
-                          ),
-                          blurRadius: isPlayingMain ? 28 : 18,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(14),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          letter.letter == 'ه' ? 'هـ' : letter.letter,
-                          style: TextStyle(
-                            fontFamily: 'NotoNaskhArabic',
-                            fontSize: letterFontSize * 0.84,
-                            fontWeight: FontWeight.w900,
-                            color: accentDark,
-                            height: 1.15,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  // شارة السماعة المدمجة على حافة الميدالية لتوضيح قابلية اللمس
-                  Positioned(
-                    bottom: 4,
-                    left: 4,
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      width: isTablet ? 52 : 44,
-                      height: isTablet ? 52 : 44,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: isPlayingMain
-                            ? const Color(0xFFEF6C00)
-                            : accent,
-                        border: Border.all(color: Colors.white, width: 3),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Color(0x33000000),
-                            blurRadius: 8,
-                            offset: Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      child: Icon(
-                        Icons.volume_up_rounded,
-                        color: Colors.white,
-                        size: isTablet ? 26 : 22,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ).animate().scale(duration: 420.ms, curve: Curves.easeOutBack),
-
-          SizedBox(height: isTablet ? 14 : 10),
-
-          // ── كلمات نموذجية مع إيموجي الحرف (بصري ومفيد تربوياً) ──
-          if (letter.exampleWords.isNotEmpty)
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              alignment: WrapAlignment.center,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFF8E1),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: const Color(0xFFFFB300).withValues(alpha: 0.6),
-                    ),
-                  ),
-                  child: Text(
-                    mascotEmoji,
-                    style: TextStyle(fontSize: isTablet ? 18 : 16),
-                  ),
-                ),
-                ...letter.exampleWords.take(3).map(
-                      (word) => Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: isTablet ? 14 : 11,
-                          vertical: isTablet ? 5 : 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF5F7FA),
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: const Color(0xFFCFD8DC)),
-                        ),
-                        child: Text(
-                          word,
-                          style: TextStyle(
-                            fontFamily: 'NotoNaskhArabic',
-                            fontSize: isTablet ? 16 : 14,
-                            fontWeight: FontWeight.w800,
-                            color: const Color(0xFF263238),
-                          ),
-                        ),
-                      ),
-                    ),
-              ],
-            ),
-
-          SizedBox(height: isTablet ? 20 : 14),
-          Divider(color: accent.withValues(alpha: 0.14), height: 1),
-          SizedBox(height: isTablet ? 16 : 12),
-
-          // ── شريط الحركات القصيرة التفاعلي (تَنطق فور لمسها) ──
-          Text(
-            'جَرِّبْ أَصْوَاتَ حَرْفِ $definiteName بِالْحَرَكَاتِ:',
-            style: TextStyle(
-              fontFamily: 'NotoNaskhArabic',
-              fontSize: isTablet ? 16 : 13,
-              fontWeight: FontWeight.w800,
-              color: const Color(0xFF455A64),
-            ),
-          ),
-          SizedBox(height: isTablet ? 14 : 8),
-          Row(
-            children: List.generate(vowels.length, (i) {
-              final v = vowels[i];
-              final isActive = _activeAudioTag == v.variant;
-              return Expanded(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: isTablet ? 7 : 4),
-                  child: Semantics(
-                    button: true,
-                    excludeSemantics: true,
-                    label: '${v.display} ${v.label}',
-                    child: Material(
-                      color: isActive
-                          ? v.color
-                          : v.color.withValues(alpha: 0.09),
-                      borderRadius: BorderRadius.circular(18),
-                      child: InkWell(
-                      borderRadius: BorderRadius.circular(18),
-                      onTap: () => _playVariant(v.variant),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 180),
-                        padding: EdgeInsets.symmetric(
-                          vertical: isTablet ? 16 : 9,
-                          horizontal: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(
-                            color: isActive
-                                ? v.color
-                                : v.color.withValues(alpha: 0.35),
-                            width: isActive ? 2.5 : 1.5,
-                          ),
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              v.display,
-                              style: TextStyle(
-                                fontFamily: 'NotoNaskhArabic',
-                                fontSize: isTablet ? 34 : 26,
-                                fontWeight: FontWeight.w900,
-                                color: isActive ? Colors.white : v.color,
-                                height: 1.15,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.volume_up_rounded,
-                                  size: isTablet ? 15 : 13,
-                                  color: isActive
-                                      ? Colors.white
-                                      : v.color.withValues(alpha: 0.85),
-                                ),
-                                const SizedBox(width: 3),
-                                Flexible(
-                                  child: Text(
-                                    v.label,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontFamily: 'NotoNaskhArabic',
-                                      fontSize: isTablet ? 13 : 11,
-                                      fontWeight: FontWeight.w800,
-                                      color: isActive
-                                          ? Colors.white
-                                          : const Color(0xFF37474F),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                ),
-              );
-            }),
-          ),
-        ],
-      ),
-    ).animate().fadeIn(duration: 320.ms).slideY(begin: 0.04);
-  }
-
-  Widget _buildStationsSection({
-    required String letterChar,
-    required Color accent,
-    required bool isTablet,
-  }) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(isTablet ? 18 : 14),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.92),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: accent.withValues(alpha: 0.18), width: 1.5),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0F000000),
-            blurRadius: 12,
-            offset: Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                Icons.route_rounded,
-                color: accent,
-                size: isTablet ? 22 : 19,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  'مَحَطَّاتُ الدَّرْسِ — اخْتَرْ أَيَّ مَحَطَّةٍ لِلْبَدْءِ',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: 'NotoNaskhArabic',
-                    fontSize: isTablet ? 15 : 13,
-                    fontWeight: FontWeight.w900,
-                    color: const Color(0xFF263238),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: isTablet ? 12 : 10),
-          Wrap(
-            spacing: isTablet ? 10 : 7,
-            runSpacing: isTablet ? 10 : 7,
-            alignment: WrapAlignment.center,
-            children: _stations.map((st) {
-              return Semantics(
-                button: true,
-                excludeSemantics: true,
-                label: 'محطة ${st.title}',
-                child: Material(
-                color: st.color.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(16),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(16),
-                  onTap: () => _openLessonAt(letterChar, st.index),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: isTablet ? 18 : 10,
-                      vertical: isTablet ? 11 : 7,
-                    ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color: st.color.withValues(alpha: 0.30),
-                        width: 1.3,
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          st.icon,
-                          color: st.color,
-                          size: isTablet ? 21 : 16,
-                        ),
-                        const SizedBox(width: 7),
-                        Text(
-                          st.title,
-                          style: TextStyle(
-                            fontFamily: 'NotoNaskhArabic',
-                            fontSize: isTablet ? 15 : 12,
-                            fontWeight: FontWeight.w800,
-                            color: const Color(0xFF263238),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              );
-            }).toList(),
-          ),
-        ],
-      ),
-    ).animate(delay: 90.ms).fadeIn(duration: 320.ms);
-  }
-
-  Widget _buildActionButtons({
-    required ArabicLetter letter,
-    required String definiteName,
-    required Color accent,
-    required Color accentDark,
-    required bool isTablet,
-    required bool isWide,
-  }) {
-    const gamesColor = Color(0xFF1B8A5A); // تباين عالٍ WCAG AA+ > 4.6:1
-    const gamesLip = Color(0xFF11613E);
-
-    final startButton = _TactileActionButton(
-      label: 'ابْدَأْ دَرْسَ حَرْفِ $definiteName',
-      icon: Icons.play_arrow_rounded,
-      backgroundColor: accent,
-      lipColor: accentDark,
-      height: isTablet ? 64 : 56,
-      fontSize: isTablet ? 20 : 17,
-      onTap: () => _openLessonAt(letter.letter, 0),
-    );
-
-    final gamesButton = _TactileActionButton(
-      label: 'أَلْعَابُ وَأَسْئِلَةُ الْحَرْفِ',
-      icon: Icons.sports_esports_rounded,
-      backgroundColor: gamesColor,
-      lipColor: gamesLip,
-      height: isTablet ? 64 : 54,
-      fontSize: isTablet ? 19 : 16,
-      onTap: () => _openLessonAt(letter.letter, 6),
-    );
-
-    // عرض متوازن على التابلت بدلاً من التمدد القبيح من الحافة للحافة
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: isTablet ? 640 : 440),
-      child: isWide
-          ? Row(
-              children: [
-                Expanded(flex: 6, child: startButton),
-                const SizedBox(width: 14),
-                Expanded(flex: 5, child: gamesButton),
-              ],
-            )
-          : Column(
-              children: [
-                startButton,
-                const SizedBox(height: 12),
-                gamesButton,
-              ],
-            ),
-    ).animate(delay: 140.ms).fadeIn(duration: 320.ms);
-  }
-}
-
-class _VowelPreview {
-  final String variant;
-  final String display;
-  final String label;
-  final Color color;
-  const _VowelPreview({
-    required this.variant,
-    required this.display,
-    required this.label,
-    required this.color,
-  });
-}
-
-class _StationMeta {
-  final int index;
-  final String title;
-  final IconData icon;
-  final Color color;
-  const _StationMeta(this.index, this.title, this.icon, this.color);
-}
-
-/// زر تعليمي ثلاثي الأبعاد لمسي (Tactile 3D Button) بتباين عالٍ واستجابة فورية للضغط
-class _TactileActionButton extends StatefulWidget {
-  final String label;
-  final IconData icon;
-  final Color backgroundColor;
-  final Color lipColor;
-  final double height;
-  final double fontSize;
-  final VoidCallback onTap;
-
-  const _TactileActionButton({
-    required this.label,
-    required this.icon,
-    required this.backgroundColor,
-    required this.lipColor,
-    required this.height,
-    required this.fontSize,
-    required this.onTap,
-  });
-
-  @override
-  State<_TactileActionButton> createState() => _TactileActionButtonState();
-}
-
-class _TactileActionButtonState extends State<_TactileActionButton> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    const lipDepth = 5.0;
-    return Semantics(
-      button: true,
-      excludeSemantics: true,
-      label: widget.label,
-      child: GestureDetector(
-      onTapDown: (_) => setState(() => _pressed = true),
-      onTapUp: (_) {
-        setState(() => _pressed = false);
-        widget.onTap();
-      },
-      onTapCancel: () => setState(() => _pressed = false),
-      child: SizedBox(
-        width: double.infinity,
-        height: widget.height,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 90),
-          margin: EdgeInsets.only(
-            top: _pressed ? lipDepth : 0,
-            bottom: _pressed ? 0 : lipDepth,
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          decoration: BoxDecoration(
-            color: widget.backgroundColor,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: _pressed
-                ? null
-                : [
-                    BoxShadow(
-                      color: widget.lipColor,
-                      offset: const Offset(0, lipDepth),
-                      blurRadius: 0,
-                    ),
-                    BoxShadow(
-                      color: widget.backgroundColor.withValues(alpha: 0.28),
-                      offset: const Offset(0, 10),
-                      blurRadius: 16,
-                    ),
-                  ],
-          ),
-          child: Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(widget.icon, color: Colors.white, size: widget.fontSize + 7),
-                  const SizedBox(width: 8),
-                  Text(
-                    widget.label,
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontFamily: 'NotoNaskhArabic',
-                      fontSize: widget.fontSize,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    ),
-    );
-  }
 }

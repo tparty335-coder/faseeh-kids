@@ -4,6 +4,7 @@ import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// ═══════════════════════════════════════════════════════════════════════
 /// محطة أهداف الوحدة — عامة ومدفوعة بالبيانات (ObjectivesSpec)
@@ -220,7 +221,7 @@ class _UniversalObjectivesStationState
                       ),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1565C0),
+                      backgroundColor: AppSemanticColors.blueDeep,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
                       shape: RoundedRectangleBorder(
@@ -235,7 +236,7 @@ class _UniversalObjectivesStationState
                   child: ElevatedButton(
                     onPressed: widget.onNext,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2E7D32),
+                      backgroundColor: AppSemanticColors.forestGreen,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
                       shape: RoundedRectangleBorder(
@@ -410,7 +411,7 @@ class _UniversalObjectivesStationState
       decoration: BoxDecoration(
         color: const Color(0xFFFFFDE7).withValues(alpha: 0.96),
         borderRadius: BorderRadius.circular(26),
-        border: Border.all(color: const Color(0xFF5D4037), width: 3),
+        border: Border.all(color: AppSemanticColors.warmBrown, width: 3),
         boxShadow: const [
           BoxShadow(
             color: Colors.black26,
@@ -424,7 +425,7 @@ class _UniversalObjectivesStationState
         children: [
           Row(
             children: [
-              const Icon(Icons.star_rounded, color: Color(0xFFD84315), size: 26),
+              const Icon(Icons.star_rounded, color: AppSemanticColors.burntOrange, size: 26),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(

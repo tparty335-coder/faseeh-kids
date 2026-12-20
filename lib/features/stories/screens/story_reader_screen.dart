@@ -183,7 +183,7 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
             children: [
               FaseehTopNavBar(
                 titleAr: _story.title,
-                accentColor: const Color(0xFF2E7D32),
+                accentColor: AppSemanticColors.forestGreen,
                 onColoredBackground: false,
                 trailingWidget: Semantics(
                   button: true,
@@ -295,7 +295,7 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
                     icon: Icon(
                       Icons.arrow_back_ios_rounded,
                       size: 30,
-                      color: _currentPage > 0 ? const Color(0xFFB45309) : Colors.grey.shade500,
+                      color: _currentPage > 0 ? AppSemanticColors.amberDeep : Colors.grey.shade500,
                     ),
                   ),
                   Row(
@@ -307,8 +307,8 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: _currentPage == index
-                              ? const Color(0xFFB45309)
-                              : const Color(0xFFB45309).withValues(alpha: 0.28),
+                              ? AppSemanticColors.amberDeep
+                              : AppSemanticColors.amberDeep.withValues(alpha: 0.28),
                         ),
                       );
                     }),
@@ -321,7 +321,7 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
                     icon: const Icon(
                       Icons.arrow_forward_ios_rounded,
                       size: 30,
-                      color: Color(0xFFB45309),
+                      color: AppSemanticColors.amberDeep,
                     ),
                   ),
                 ],

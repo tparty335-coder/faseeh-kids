@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// شريط التنقّل السفلي الموحّد للألعاب — تصميم واضح وعالي التباين ومتجاوب
 /// مع الهواتف الصغيرة والأجهزة اللوحية.
@@ -17,7 +18,7 @@ class UniversalGameBottomBar extends StatelessWidget {
     required this.onNext,
     required this.onReplayAudio,
     this.onGamesMenu,
-    this.accentColor = const Color(0xFF1565C0),
+    this.accentColor = AppSemanticColors.blueDeep,
     this.isLastRound = false,
   });
 
@@ -60,7 +61,7 @@ class UniversalGameBottomBar extends StatelessWidget {
                   icon: Icons.arrow_back_rounded,
                   iconLeading: true,
                   enabled: onPrevious != null,
-                  backgroundColor: const Color(0xFF1565C0),
+                  backgroundColor: AppSemanticColors.blueDeep,
                   disabledBackgroundColor: const Color(0xFFECEFF1),
                   disabledForegroundColor: const Color(0xFF546E7A),
                   disabledBorderColor: const Color(0xFFB0BEC5),
@@ -86,7 +87,7 @@ class UniversalGameBottomBar extends StatelessWidget {
                     enabled: true,
                     gradientColors: const [
                       Color(0xFF1B5E20),
-                      Color(0xFF2E7D32),
+                      AppSemanticColors.forestGreen,
                     ],
                     backgroundColor: const Color(0xFF1B5E20),
                     compact: compact,
@@ -107,10 +108,10 @@ class UniversalGameBottomBar extends StatelessWidget {
                 child: Tooltip(
                   message: 'إعادة الصوت',
                   child: Material(
-                    color: const Color(0xFFC2410C),
+                    color: AppSemanticColors.orangeDeep,
                     shape: const CircleBorder(),
                     elevation: 3,
-                    shadowColor: const Color(0xFFC2410C).withValues(alpha: 0.40),
+                    shadowColor: AppSemanticColors.orangeDeep.withValues(alpha: 0.40),
                     child: InkWell(
                       customBorder: const CircleBorder(),
                       onTap: () {

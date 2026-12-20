@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// حالة رفيقنا «صقر فصيح» التفاعلية أثناء التمارين
 enum FalconMood { happy, thinking, encouraging, celebrating }
@@ -35,9 +36,9 @@ class PlayfulPalette {
   static const Color sunny = Color(0xFFFFB703);
   static const Color sunnyDeep = Color(0xFFD98A00);
   static const Color emerald = Color(0xFF22C55E);
-  static const Color emeraldDeep = Color(0xFF15803D);
+  static const Color emeraldDeep = AppSemanticColors.greenDeep;
   static const Color ocean = Color(0xFF0EA5E9);
-  static const Color oceanDeep = Color(0xFF0369A1);
+  static const Color oceanDeep = AppSemanticColors.skyDeep;
   static const Color grape = Color(0xFF8B5CF6);
   static const Color grapeDeep = Color(0xFF6D28D9);
   static const Color berry = Color(0xFFEC4899);
@@ -247,7 +248,7 @@ class Juicy3DCard extends StatelessWidget {
             blurRadius: 0,
           ),
           BoxShadow(
-            color: const Color(0xFF0F172A).withValues(alpha: 0.08),
+            color: AppSemanticColors.slateTitle.withValues(alpha: 0.08),
             offset: Offset(0, lipDepth + 6),
             blurRadius: 16,
           ),
@@ -293,7 +294,7 @@ class _Juicy3DButtonState extends State<Juicy3DButton> {
   @override
   Widget build(BuildContext context) {
     final enabled = widget.onPressed != null;
-    final fill = enabled ? widget.color : const Color(0xFFCBD5E1);
+    final fill = enabled ? widget.color : AppSemanticColors.slateBorder;
     final lip = enabled
         ? (widget.lipColor ?? PlayfulPalette.darken(widget.color, 0.16))
         : const Color(0xFF94A3B8);
@@ -387,7 +388,7 @@ class FalconCompanionBubble extends StatelessWidget {
             ),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFFF59E0B).withValues(alpha: 0.35),
+                color: AppSemanticColors.goldenAmber.withValues(alpha: 0.35),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// المجالات المهارية العلمية الستة في تأسيس القراءة والكتابة العربية
 enum SkillDomain {
@@ -92,7 +93,7 @@ extension SkillDomainMeta on SkillDomain {
       case SkillDomain.phonicsHarakat:
         return const Color(0xFFEA580C);
       case SkillDomain.wordBuilding:
-        return const Color(0xFF16A34A);
+        return AppSemanticColors.emeraldBright;
       case SkillDomain.sentenceAndTracing:
         return const Color(0xFFDB2777);
     }
@@ -277,7 +278,7 @@ extension MasteryLevelMeta on MasteryLevel {
   Color get color {
     switch (this) {
       case MasteryLevel.mastered:
-        return const Color(0xFF15803D);
+        return AppSemanticColors.greenDeep;
       case MasteryLevel.proficient:
         return const Color(0xFF0284C7);
       case MasteryLevel.developing:

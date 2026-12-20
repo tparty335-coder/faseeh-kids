@@ -3,6 +3,7 @@ import 'package:confetti/confetti.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// ═══════════════════════════════════════════════════════════════════
 /// محطة قصة حرف الألف — نسخة مرآة من BaaStoryStation بمشاهد الأسطوانة الأصلية
@@ -270,7 +271,7 @@ class _AlifStoryStationState extends State<AlifStoryStation> {
                               width: isActive ? (isTablet ? 30 : 22) : (isTablet ? 12 : 8),
                               height: isTablet ? 12 : 9,
                               decoration: BoxDecoration(
-                                color: isActive ? const Color(0xFF2E7D32) : Colors.brown.shade200,
+                                color: isActive ? AppSemanticColors.forestGreen : Colors.brown.shade200,
                                 borderRadius: BorderRadius.circular(6),
                                 border: Border.all(
                                   color: isActive ? Colors.white : Colors.transparent,
@@ -287,7 +288,7 @@ class _AlifStoryStationState extends State<AlifStoryStation> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           shape: BoxShape.circle,
-                          border: Border.all(color: const Color(0xFF4CAF50), width: 2.5),
+                          border: Border.all(color: AppSemanticColors.meadowGreen, width: 2.5),
                           boxShadow: const [
                             BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(0, 2)),
                           ],
@@ -295,7 +296,7 @@ class _AlifStoryStationState extends State<AlifStoryStation> {
                         child: IconButton(
                           icon: Icon(
                             _isPlayingAudio ? Icons.volume_up_rounded : Icons.volume_up_outlined,
-                            color: const Color(0xFF2E7D32),
+                            color: AppSemanticColors.forestGreen,
                             size: isTablet ? 28 : 24,
                           ),
                           tooltip: 'استمع للصوت',
@@ -444,7 +445,7 @@ class _AlifStoryStationState extends State<AlifStoryStation> {
                                                 decoration: BoxDecoration(
                                                   color: Colors.white,
                                                   borderRadius: BorderRadius.circular(24),
-                                                  border: Border.all(color: const Color(0xFF4CAF50), width: 3.5),
+                                                  border: Border.all(color: AppSemanticColors.meadowGreen, width: 3.5),
                                                   boxShadow: const [
                                                     BoxShadow(color: Colors.black26, blurRadius: 14, offset: Offset(0, 4)),
                                                   ],
@@ -460,7 +461,7 @@ class _AlifStoryStationState extends State<AlifStoryStation> {
                                                         fontFamily: 'NotoNaskhArabic',
                                                         fontSize: 22,
                                                         fontWeight: FontWeight.w900,
-                                                        color: Color(0xFF2E7D32),
+                                                        color: AppSemanticColors.forestGreen,
                                                       ),
                                                     ),
                                                   ],
@@ -531,7 +532,7 @@ class _AlifStoryStationState extends State<AlifStoryStation> {
                           ),
                           style: OutlinedButton.styleFrom(
                             backgroundColor: Colors.white,
-                            foregroundColor: const Color(0xFF5D4037),
+                            foregroundColor: AppSemanticColors.warmBrown,
                             side: const BorderSide(color: Color(0xFF8D6E63), width: 2),
                             padding: EdgeInsets.symmetric(
                               horizontal: isTablet ? 24 : 14,

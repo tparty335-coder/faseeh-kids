@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 class SettingsToggle extends StatelessWidget {
   final String label;
@@ -49,7 +50,7 @@ class SettingsToggle extends StatelessWidget {
             value: value,
             onChanged: onChanged,
             activeThumbColor: Colors.white,
-            activeTrackColor: const Color(0xFFB45309),
+            activeTrackColor: AppSemanticColors.amberDeep,
             inactiveThumbColor: Colors.grey.shade700,
             inactiveTrackColor: Colors.grey.shade300,
           ),

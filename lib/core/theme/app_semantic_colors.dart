@@ -16,4 +16,28 @@ class AppSemanticColors {
   static const Color slateTitle = Color(0xFF0F172A);
   static const Color slateBody = Color(0xFF334155);
   static const Color slateMuted = Color(0xFF475569);
+
+  // Extended shared palette tokens (exact values centralized for consistency).
+  // Verify contrast before pairing lighter tokens with white text/icons.
+  static const Color redAccent = Color(0xFFE53935);
+  static const Color forestGreen = Color(0xFF2E7D32);
+  static const Color brightBlue = Color(0xFF1E88E5);
+  static const Color leafGreen = Color(0xFF43A047);
+  static const Color sunYellow = Color(0xFFFFD54F);
+  static const Color burntOrange = Color(0xFFD84315);
+  static const Color meadowGreen = Color(0xFF4CAF50);
+  static const Color slateBorder = Color(0xFFCBD5E1);
+  static const Color goldStar = Color(0xFFFFD700);
+  static const Color royalPurple = Color(0xFF6A1B9A);
+  static const Color warmBrown = Color(0xFF5D4037);
+  static const Color deepAmber = Color(0xFFFF6F00);
+  static const Color tangerine = Color(0xFFFF8F00);
+  static const Color grapePurple = Color(0xFF8E24AA);
+  static const Color cyanDeep = Color(0xFF00838F);
+  static const Color skyBright = Color(0xFF42A5F5);
+  static const Color vividOrange = Color(0xFFF57C00);
+  static const Color azureBlue = Color(0xFF1976D2);
+  static const Color emeraldBright = Color(0xFF16A34A);
+  static const Color pumpkinOrange = Color(0xFFEF6C00);
+  static const Color goldenAmber = Color(0xFFF59E0B);
 }

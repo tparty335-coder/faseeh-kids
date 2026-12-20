@@ -9,6 +9,7 @@ import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/features/games/widgets/game_scene_helpers.dart';
 import 'package:faseeh_kids/features/games/widgets/universal_game_bottom_bar.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// لعبة مطابقة الكلمات الموحّدة — تُغذَّى بالكامل من LetterUnitManifest
 class GenericWordsMatchGame extends StatefulWidget {
@@ -379,7 +380,7 @@ class _GenericWordsMatchGameState extends State<GenericWordsMatchGame> {
                               fontFamily: 'NotoNaskhArabic',
                               fontWeight: FontWeight.w900,
                               fontSize: (22 * refX * sx).clamp(13.0, 26.0),
-                              color: const Color(0xFF0F172A),
+                              color: AppSemanticColors.slateTitle,
                             ),
                           ),
                         ),
@@ -426,7 +427,7 @@ class _GenericWordsMatchGameState extends State<GenericWordsMatchGame> {
                                             fontFamily: 'NotoNaskhArabic',
                                             fontWeight: FontWeight.bold,
                                             fontSize: (20 * refX * sx).clamp(12.0, 24.0),
-                                            color: const Color(0xFF0F172A),
+                                            color: AppSemanticColors.slateTitle,
                                           ),
                                         ),
                                       ),

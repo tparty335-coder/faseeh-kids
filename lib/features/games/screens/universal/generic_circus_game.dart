@@ -8,6 +8,7 @@ import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/features/games/widgets/game_scene_helpers.dart';
 import 'package:faseeh_kids/features/games/widgets/universal_game_bottom_bar.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// لعبة السيرك الموحّدة — تُغذَّى بالكامل من LetterUnitManifest
 class GenericCircusGame extends StatefulWidget {
@@ -283,11 +284,11 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
                     bool? isBadgeCorrect;
                     if (_showCorrectAnswer && z.isCorrect) {
                       fill = Colors.green.withValues(alpha: 0.22);
-                      ring = const Color(0xFF16A34A);
+                      ring = AppSemanticColors.emeraldBright;
                       isBadgeCorrect = true;
                     } else if (_tapped == i) {
                       fill = (z.isCorrect ? Colors.green : Colors.red).withValues(alpha: 0.24);
-                      ring = z.isCorrect ? const Color(0xFF16A34A) : const Color(0xFFDC2626);
+                      ring = z.isCorrect ? AppSemanticColors.emeraldBright : const Color(0xFFDC2626);
                       isBadgeCorrect = z.isCorrect;
                     }
 

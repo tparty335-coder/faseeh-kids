@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// شريط التنقل السفلي لدرس حرف الألف — الأهداف + القصة + الأصوات + الألف الممدودة + الكتابة + كلمات الحرف + ألعاب
 class AlifTrainNavBar extends StatelessWidget {
@@ -31,12 +32,12 @@ class AlifTrainNavBar extends StatelessWidget {
     {
       'title': 'الألف الممدودة',
       'icon': Icons.auto_awesome_rounded,
-      'color': Color(0xFF00838F),
+      'color': AppSemanticColors.cyanDeep,
     },
     {
       'title': 'كتابة الحرف',
       'icon': Icons.edit_rounded,
-      'color': Color(0xFF1976D2),
+      'color': AppSemanticColors.azureBlue,
     },
     {
       'title': 'كلمات الحرف',
@@ -46,7 +47,7 @@ class AlifTrainNavBar extends StatelessWidget {
     {
       'title': 'ألعاب',
       'icon': Icons.sports_esports_rounded,
-      'color': Color(0xFFF57C00),
+      'color': AppSemanticColors.vividOrange,
     },
   ];
 

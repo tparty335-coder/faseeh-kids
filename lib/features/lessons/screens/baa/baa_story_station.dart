@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:confetti/confetti.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// ═══════════════════════════════════════════════════════════════════
 /// محطة قصة حرف الباء — المعتمدة بدقة الصفر-خطأ من أسطوانة الوزارة الأصلية
@@ -268,7 +269,7 @@ class _BaaStoryStationState extends State<BaaStoryStation> {
                               width: isActive ? (isTablet ? 32 : 24) : (isTablet ? 12 : 9),
                               height: isTablet ? 12 : 9,
                               decoration: BoxDecoration(
-                                color: isActive ? const Color(0xFF2E7D32) : Colors.brown.shade200,
+                                color: isActive ? AppSemanticColors.forestGreen : Colors.brown.shade200,
                                 borderRadius: BorderRadius.circular(6),
                                 border: Border.all(
                                   color: isActive ? Colors.white : Colors.transparent,
@@ -285,7 +286,7 @@ class _BaaStoryStationState extends State<BaaStoryStation> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           shape: BoxShape.circle,
-                          border: Border.all(color: const Color(0xFF4CAF50), width: 2.5),
+                          border: Border.all(color: AppSemanticColors.meadowGreen, width: 2.5),
                           boxShadow: const [
                             BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(0, 2)),
                           ],
@@ -293,7 +294,7 @@ class _BaaStoryStationState extends State<BaaStoryStation> {
                         child: IconButton(
                           icon: Icon(
                             _isPlayingAudio ? Icons.volume_up_rounded : Icons.volume_up_outlined,
-                            color: const Color(0xFF2E7D32),
+                            color: AppSemanticColors.forestGreen,
                             size: isTablet ? 28 : 24,
                           ),
                           tooltip: 'استمع للصوت',
@@ -437,7 +438,7 @@ class _BaaStoryStationState extends State<BaaStoryStation> {
                                               decoration: BoxDecoration(
                                                 color: Colors.white,
                                                 borderRadius: BorderRadius.circular(24),
-                                                border: Border.all(color: const Color(0xFF4CAF50), width: 3.5),
+                                                border: Border.all(color: AppSemanticColors.meadowGreen, width: 3.5),
                                                 boxShadow: const [
                                                   BoxShadow(color: Colors.black26, blurRadius: 14, offset: Offset(0, 4)),
                                                 ],
@@ -453,7 +454,7 @@ class _BaaStoryStationState extends State<BaaStoryStation> {
                                                       fontFamily: 'NotoNaskhArabic',
                                                       fontSize: 22,
                                                       fontWeight: FontWeight.w900,
-                                                      color: Color(0xFF2E7D32),
+                                                      color: AppSemanticColors.forestGreen,
                                                     ),
                                                   ),
                                                 ],
@@ -588,7 +589,7 @@ class _BaaStoryStationState extends State<BaaStoryStation> {
                           ),
                           style: OutlinedButton.styleFrom(
                             backgroundColor: Colors.white,
-                            foregroundColor: const Color(0xFF5D4037),
+                            foregroundColor: AppSemanticColors.warmBrown,
                             side: const BorderSide(color: Color(0xFF8D6E63), width: 2),
                             padding: EdgeInsets.symmetric(
                               horizontal: isTablet ? 24 : 14,
@@ -672,14 +673,14 @@ class _BaaStoryStationState extends State<BaaStoryStation> {
     if (isSelected) {
       if (isCorrect) {
         bg = const Color(0xFFE8F5E9);
-        border = const Color(0xFF4CAF50);
+        border = AppSemanticColors.meadowGreen;
       } else {
         bg = const Color(0xFFFFEBEE);
-        border = const Color(0xFFE53935);
+        border = AppSemanticColors.redAccent;
       }
     } else if (isAnswered && isCorrect) {
       bg = const Color(0xFFE8F5E9);
-      border = const Color(0xFF4CAF50);
+      border = AppSemanticColors.meadowGreen;
     }
 
     return GestureDetector(
@@ -713,7 +714,7 @@ class _BaaStoryStationState extends State<BaaStoryStation> {
                 fontFamily: 'NotoNaskhArabic',
                 fontSize: isTablet ? 20 : 16,
                 fontWeight: FontWeight.bold,
-                color: isSelected && !isCorrect ? Colors.red.shade800 : const Color(0xFF2E7D32),
+                color: isSelected && !isCorrect ? Colors.red.shade800 : AppSemanticColors.forestGreen,
               ),
             ),
           ],

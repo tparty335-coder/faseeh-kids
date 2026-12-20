@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 // ─── محطة «كلمات الحرف» لحرف الألف (٥ صفحات × ٤ كلمات = ٢٠ كلمة) ─────────────
 // مطابقة تماماً لشاشات وأصوات الأسطوانة الأصلية (ahdaf_a4.swf) وبنفس هيكل BaaWordsStation:
@@ -560,7 +561,7 @@ class _AlifWordsStationState extends State<AlifWordsStation> {
         ),
       ),
       style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFFE53935),
+        backgroundColor: AppSemanticColors.redAccent,
         foregroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),

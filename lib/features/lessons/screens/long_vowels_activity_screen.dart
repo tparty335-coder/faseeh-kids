@@ -5,6 +5,7 @@ import 'package:faseeh_kids/features/lessons/logic/lesson_provider.dart';
 import 'package:faseeh_kids/services/audio_manager.dart';
 import 'package:faseeh_kids/services/audio_registry.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 class LongVowelsActivityScreen extends ConsumerWidget {
   const LongVowelsActivityScreen({super.key});
@@ -21,9 +22,9 @@ class LongVowelsActivityScreen extends ConsumerWidget {
     final isTablet = size.width > 600;
 
     final vowels = [
-      {'label': 'المد بالألف', 'char': '${letter.letter}َا', 'color': const Color(0xFFE53935)},
-      {'label': 'المد بالواو', 'char': '${letter.letter}ُو', 'color': const Color(0xFF1E88E5)},
-      {'label': 'المد بالياء', 'char': '${letter.letter}ِي', 'color': const Color(0xFF43A047)},
+      {'label': 'المد بالألف', 'char': '${letter.letter}َا', 'color': AppSemanticColors.redAccent},
+      {'label': 'المد بالواو', 'char': '${letter.letter}ُو', 'color': AppSemanticColors.brightBlue},
+      {'label': 'المد بالياء', 'char': '${letter.letter}ِي', 'color': AppSemanticColors.leafGreen},
     ];
 
     return Column(

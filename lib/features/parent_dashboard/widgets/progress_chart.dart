@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 class ProgressChart extends StatefulWidget {
   final List<double> weeklyMinutes; // Length 7, Sat-Fri
@@ -59,7 +60,7 @@ class _ProgressChartState extends State<ProgressChart> {
                   width: 24,
                   height: 120 * heightFactor,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFB45309),
+                    color: AppSemanticColors.amberDeep,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ).animate().scaleY(

@@ -5,6 +5,7 @@ import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/services/daily_usage_tracker.dart';
 import 'package:faseeh_kids/features/parent_dashboard/logic/parent_provider.dart';
 import 'package:faseeh_kids/services/audio_manager.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// Wraps the application router to actively count foreground learning time
 /// and display a calm break screen once the parent-configured daily limit ends.
@@ -195,16 +196,16 @@ class _DailyBreakOverlay extends StatelessWidget {
                       height: 112,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: const Color(0xFFFFD700).withValues(alpha: 0.16),
+                        color: AppSemanticColors.goldStar.withValues(alpha: 0.16),
                         border: Border.all(
-                          color: const Color(0xFFFFD700),
+                          color: AppSemanticColors.goldStar,
                           width: 3,
                         ),
                       ),
                       child: const Icon(
                         Icons.bedtime_rounded,
                         size: 62,
-                        color: Color(0xFFFFD700),
+                        color: AppSemanticColors.goldStar,
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -237,7 +238,7 @@ class _DailyBreakOverlay extends StatelessWidget {
                       child: ElevatedButton.icon(
                         onPressed: onOpenParentGate,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFFFD700),
+                          backgroundColor: AppSemanticColors.goldStar,
                           foregroundColor: Colors.black,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),

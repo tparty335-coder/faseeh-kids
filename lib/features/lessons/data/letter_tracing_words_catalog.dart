@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:faseeh_kids/features/lessons/data/all_letter_manifests.dart';
 import 'package:faseeh_kids/features/lessons/data/letter_unit_manifest.dart';
 import 'package:faseeh_kids/features/lessons/data/verified_illustration_crop_rects.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// كلمة مصوّرة ناطقة مرافقة لبطاقة تتبّع الحرف (مقصوصة بدقة على خلفية بيضاء ناصعة)
 class TracingWordIllustration {
@@ -138,8 +139,8 @@ class LetterTracingWordsCatalog {
 
   /// ألوان الإطار الخارجي الزاهية المتطابقة مع بطاقات Kiwii المرجعية
   static const Map<String, Color> _kiwiiOutlineColors = {
-    'أ': Color(0xFFE53935), // أحمر ناصع (مثل ا.jpg)
-    'ب': Color(0xFFF59E0B), // برتقالي مشرق (مثل ب.jpg)
+    'أ': AppSemanticColors.redAccent, // أحمر ناصع (مثل ا.jpg)
+    'ب': AppSemanticColors.goldenAmber, // برتقالي مشرق (مثل ب.jpg)
     'ت': Color(0xFF10B981), // أخضر زمردي
     'ث': Color(0xFF7C3AED), // بنفسجي زاهٍ
     'ج': Color(0xFF0EA5E9), // أزرق سماوي
@@ -156,14 +157,14 @@ class LetterTracingWordsCatalog {
     'ط': Color(0xFF0D9488), // أخضر بترولي
     'ظ': Color(0xFF4F46E5), // نيلي زاهٍ
     'ع': Color(0xFFDB2777), // وردي توتي
-    'غ': Color(0xFF16A34A), // أخضر عشبي
+    'غ': AppSemanticColors.emeraldBright, // أخضر عشبي
     'ف': Color(0xFF2563EB), // أزرق ساطع
     'ق': Color(0xFF9333EA), // بنفسجي عميق
     'ك': Color(0xFFDC2626), // أحمر ياقوتي
     'ل': Color(0xFFD97706), // كهرماني ذهبي
     'م': Color(0xFF9333EA), // بنفسجي زاهٍ (مثل م.jpg)
     'ن': Color(0xFF0284C7), // أزرق ناصع (مثل ن.jpg)
-    'ه': Color(0xFFE53935), // أحمر صريح (مثل ه.jpg)
+    'ه': AppSemanticColors.redAccent, // أحمر صريح (مثل ه.jpg)
     'و': Color(0xFF059669), // أخضر غابة
     'ي': Color(0xFF0284C7), // أزرق بحري
   };
@@ -423,7 +424,7 @@ class LetterTracingWordsCatalog {
     return TracingLetterProfile(
       letterChar: letter,
       definiteTitle: _definiteTitles[letter] ?? 'حَرْفُ ($letter)',
-      accentColor: _kiwiiOutlineColors[letter] ?? const Color(0xFFE53935),
+      accentColor: _kiwiiOutlineColors[letter] ?? AppSemanticColors.redAccent,
       introAudioPath: introAudio,
       positions: positions,
       words: words,
