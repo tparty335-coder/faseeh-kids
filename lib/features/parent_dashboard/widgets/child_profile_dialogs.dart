@@ -6,6 +6,7 @@ import 'package:faseeh_kids/core/l10n/parent_strings.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/services/child_profiles_service.dart';
 import 'package:faseeh_kids/core/services/daily_usage_tracker.dart';
+import 'package:faseeh_kids/core/services/parent_auth_service.dart';
 import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/core/utils/constants.dart';
@@ -225,6 +226,8 @@ class ChildProfileDialogs {
     );
 
     if (confirmed != true) return;
+
+    await ParentAuthNotifier.deleteRemoteAccountAndBackup();
 
     try {
       for (final boxName in [

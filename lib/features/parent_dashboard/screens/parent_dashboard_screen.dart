@@ -15,6 +15,7 @@ import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
 import 'package:faseeh_kids/shared/widgets/legal_info_dialog.dart';
 import '../widgets/child_profile_dialogs.dart';
 import '../widgets/parent_assessment_card.dart';
+import '../widgets/parent_cloud_account_card.dart';
 import '../widgets/parent_settings_card.dart';
 
 class ParentDashboardScreen extends ConsumerWidget {
@@ -315,6 +316,7 @@ class ParentDashboardScreen extends ConsumerWidget {
                           ),
                         ),
                         const SizedBox(height: 12),
+                        const ParentCloudAccountCard(),
                         Row(
                           children: [
                             Expanded(

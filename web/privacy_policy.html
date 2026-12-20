@@ -103,33 +103,46 @@
   </p>
 
   <div class="highlight">
-    تطبيق <strong>فصيح كيدز</strong> مصمَّم لتعليم الأطفال من عمر ٣ إلى ١٠ سنوات الحروف العربية
-    والقراءة والكتابة في بيئة آمنة تماماً، دون أي إعلانات أو تتبع.
+    تطبيق <strong>فصيح الصغار</strong> مصمَّم لتعليم الأطفال من عمر ٣ إلى ١٠ سنوات الحروف العربية
+    والقراءة والكتابة في بيئة آمنة تماماً، دون أي إعلانات أو معرّفات إعلانية.
   </div>
 
   <!-- 1 -->
   <h2>١. البيانات التي نجمعها</h2>
-  <p>لا يجمع التطبيق أي بيانات شخصية تُعرِّف بهوية الطفل. جميع البيانات تُخزَّن <strong>محلياً على الجهاز فقط</strong> وتشمل:</p>
+  <p>لا نجمع بيانات شخصية من الأطفال. تُخزَّن بيانات التعلم <strong>محلياً على الجهاز</strong>، ولا تُنسخ سحابياً إلا اختيارياً عند تسجيل دخول ولي الأمر خلف بوابة الآباء:</p>
   <ul>
-    <li>الاسم الرمزي للطفل الذي يدخله ولي الأمر (يُخزَّن محلياً فقط)</li>
+    <li>الاسم الرمزي للطفل الذي يدخله ولي الأمر (حتى ٥ أطفال)</li>
     <li>الفئة العمرية للطفل</li>
-    <li>تقدّم التعلم (الحروف المُتقنة، النجوم المكتسبة)</li>
-    <li>إعدادات التطبيق (الصوت، الوضع)</li>
+    <li>تقدّم التعلم (الحروف المُتقنة، النجوم، جدولة المراجعة)</li>
+    <li>إعدادات التطبيق (الصوت، الوضع الليلي، اللغة)</li>
+    <li><strong>اختيارياً:</strong> البريد الإلكتروني لولي الأمر فقط عند تفعيل النسخ الاحتياطي السحابي</li>
   </ul>
-  <p>لا يتم رفع بيانات تعلم الطفل إلى خوادمنا الخاصة. تُعالَج فقط بيانات الاشتراك المجهولة والتقارير التقنية كما هو موضح في البندين ٢ و٣ أدناه.</p>
+  <p>تُعالَج الخدمات التقنية والاشتراكات الموضحة في البنود ٢ و٣ و٤ أدناه وفق الحد الأدنى الضروري فقط.</p>
 
   <!-- 2 -->
-  <h2>٢. Firebase Crashlytics</h2>
+  <h2>٢. Firebase Crashlytics &amp; Firebase Analytics (وضع حماية الأطفال)</h2>
   <p>
-    يستخدم التطبيق <strong>Firebase Crashlytics</strong> لرصد الأعطال التقنية فقط —
-    تقارير مجهولة الهوية تُساعد في تحسين استقرار التطبيق.
-    لا تحتوي هذه التقارير على أي معرِّفات شخصية أو بيانات خاصة بالطفل.
+    يستخدم التطبيق <strong>Firebase Crashlytics</strong> لرصد الأعطال التقنية،
+    و<strong>Firebase Analytics</strong> لقياس أحداث استخدام مجمّعة ومجهولة الهوية (مثل إتمام درس أو شاشة الدفع)
+    لتحسين جودة المنهج التعليمي فقط. تم صراحةً <strong>حذف صلاحية معرّف الإعلانات (<code>AD_ID</code>)</strong>
+    وتعطيل <code>SSAID</code> وتخزين الإعلانات وإشارات التخصيص الإعلاني بالكامل.
+    لا تحتوي هذه التقارير على اسم الطفل أو صوته أو أي معرّف شخصي.
     يخضع هذا الاستخدام لـ
     <a href="https://policies.google.com/privacy" target="_blank">سياسة خصوصية Google</a>.
   </p>
 
   <!-- 3 -->
-  <h2>٣. إدارة الاشتراكات — RevenueCat &amp; Google Play</h2>
+  <h2>٣. الحساب السحابي الاختياري لولي الأمر — Firebase Auth &amp; Cloud Firestore</h2>
+  <p>
+    خلف <strong>بوابة الآباء فقط</strong>، يمكن لولي الأمر اختيارياً إنشاء حساب باستخدام بريده الإلكتروني عبر
+    <strong>Firebase Authentication</strong> لحفظ نسخة احتياطية من تقدّم أبنائه واستعادتها على جهاز آخر عبر
+    <strong>Cloud Firestore</strong>. تُقيَّد قواعد الوصول بحيث لا يمكن قراءة أو كتابة أو حذف النسخة
+    إلا من الحساب المالك لها (<code>parent_backups/{uid}</code>)، وتُحذف النسخة وحساب ولي الأمر نهائياً عند
+    اختيار «حذف جميع البيانات» من لوحة الآباء.
+  </p>
+
+  <!-- 4 -->
+  <h2>٤. إدارة الاشتراكات — RevenueCat &amp; Google Play</h2>
   <p>
     لإدارة الاشتراكات واستعادة المشتريات، يستخدم التطبيق خدمة
     <strong>RevenueCat (<code>purchases_flutter</code>)</strong> المرتبطة بنظام الدفع الرسمي في
@@ -144,54 +157,55 @@
     <a href="https://www.revenuecat.com/privacy" target="_blank">سياسة خصوصية RevenueCat</a>.
   </p>
 
-  <!-- 4 -->
-  <h2>٤. صلاحيات الجهاز</h2>
+  <!-- 5 -->
+  <h2>٥. صلاحيات الجهاز</h2>
   <ul>
     <li>🔊 <strong>الصوت:</strong> لتشغيل أصوات الحروف والأناشيد التعليمية — لا تسجيل.</li>
-    <li>🌐 <strong>الإنترنت:</strong> لتقارير الأعطال عبر Crashlytics والتحقق من حالة الاشتراك وإدارة المشتريات عبر RevenueCat / Google Play فقط.</li>
+    <li>🌐 <strong>الإنترنت:</strong> لتقارير الأعطال عبر Crashlytics، وإحصاءات الاستخدام المجهولة دون معرّفات إعلانية عبر Firebase Analytics، والمزامنة السحابية الاختيارية لولي الأمر عبر Firebase Auth / Cloud Firestore، والتحقق من الاشتراكات عبر RevenueCat / Google Play.</li>
   </ul>
-  <p>التطبيق <strong>لا يطلب</strong> إذن الميكروفون أو الكاميرا أو الموقع الجغرافي.</p>
+  <p>التطبيق <strong>لا يطلب</strong> إذن الميكروفون أو الكاميرا أو الموقع الجغرافي أو معرّف الإعلانات (<code>AD_ID</code>).</p>
 
-  <!-- 5 -->
-  <h2>٥. خصوصية الأطفال — COPPA &amp; Google Play Families</h2>
+  <!-- 6 -->
+  <h2>٦. خصوصية الأطفال — COPPA &amp; Google Play Families</h2>
   <div class="highlight">
     <span class="badge">✅ COPPA Compliant</span>
     <span class="badge">✅ Google Play Families</span>
     <span class="badge">✅ لا إعلانات</span>
-    <span class="badge">✅ لا تتبع</span>
-    <span class="badge">✅ لا مشاركة مع أطراف ثالثة</span>
+    <span class="badge">✅ بدون AD_ID</span>
+    <span class="badge">✅ لا بيع أو مشاركة إعلانية</span>
   </div>
   <ul>
     <li>لا نجمع بيانات شخصية من الأطفال دون موافقة ولي الأمر.</li>
     <li>لا يحتوي التطبيق على إعلانات من أي نوع.</li>
-    <li>لا يتم مشاركة أي بيانات مع أطراف ثالثة لأغراض تجارية.</li>
+    <li>لا يتم مشاركة أي بيانات مع أطراف ثالثة لأغراض تجارية أو إعلانية.</li>
     <li>لا يوجد تتبع سلوكي أو SDK إعلانية (Google AdMob, Facebook, إلخ).</li>
   </ul>
 
-  <!-- 6 -->
-  <h2>٦. بوابة الآباء (Parent Gate)</h2>
-  <p>
-    جميع إعدادات الاشتراك وشاشات الإعدادات الأبوية واستعادة المشتريات محمية خلف
-    <strong>بوابة الآباء الحسابية</strong> لمنع الأطفال من إجراء أي تغييرات دون إشراف ولي الأمر.
-  </p>
-
   <!-- 7 -->
-  <h2>٧. الاحتفاظ بالبيانات وحذفها</h2>
+  <h2>٧. بوابة الآباء (Parent Gate)</h2>
   <p>
-    جميع البيانات مُخزَّنة على الجهاز فقط. يمكن حذفها في أي وقت عبر:
-    <strong>لوحة تحكم الآباء ← حذف الحساب</strong> داخل التطبيق،
-    أو عبر: <strong>إعدادات الجهاز ← التطبيقات ← فصيح كيدز ← مسح البيانات</strong>.
+    جميع إعدادات الاشتراك والحساب السحابي الاختياري وشاشات الإعدادات الأبوية واستعادة المشتريات محمية خلف
+    <strong>بوابة الآباء</strong> لمنع الأطفال من إجراء أي تغييرات دون إشراف ولي الأمر.
   </p>
 
   <!-- 8 -->
-  <h2>٨. التغييرات على هذه السياسة</h2>
+  <h2>٨. الاحتفاظ بالبيانات وحذفها</h2>
+  <p>
+    تُحفظ البيانات محلياً على الجهاز (وإذا فعّل ولي الأمر الحساب السحابي، تُحفظ نسخة احتياطية مشفّرة أثناء النقل
+    داخل Cloud Firestore لحسابه فقط). يمكن حذف جميع البيانات المحلية والنسخة السحابية وحساب ولي الأمر في أي وقت عبر:
+    <strong>لوحة تحكم الآباء ← حذف جميع البيانات</strong> داخل التطبيق،
+    أو عبر التواصل معنا على البريد أدناه.
+  </p>
+
+  <!-- 9 -->
+  <h2>٩. التغييرات على هذه السياسة</h2>
   <p>
     في حال تحديث هذه السياسة، سيتم إعلام المستخدمين عبر تحديث التطبيق.
     تاريخ آخر تعديل مذكور أعلى الصفحة.
   </p>
 
-  <!-- 9 -->
-  <h2>٩. التواصل معنا</h2>
+  <!-- 10 -->
+  <h2>١٠. التواصل معنا</h2>
   <p>
     لأي استفسار متعلق بالخصوصية، تواصل معنا عبر:<br />
     📧 <strong>lingobanana0@gmail.com</strong>
@@ -207,14 +221,14 @@
       We are fully committed to protecting children's privacy:
     </p>
     <ul>
-      <li>All learning data (child nickname, age group, learning progress) is stored <strong>locally on device only</strong> — never uploaded to our servers.</li>
-      <li>We use <strong>Firebase Crashlytics</strong> for anonymous crash reporting only — no personal child data is included.</li>
+      <li>Learning data (child nickname, age group, learning progress) is stored <strong>locally on device</strong> and is only synced to the cloud if a parent optionally signs in behind the Parental Gate.</li>
+      <li>We use <strong>Firebase Crashlytics</strong> for anonymous crash reporting and <strong>Firebase Analytics</strong> in strict Families-safe mode (aggregated funnel events only, with <code>AD_ID</code> permission removed and <code>SSAID</code>, ad storage, ad user data, and ad personalization signals explicitly disabled).</li>
+      <li>We optionally use <strong>Firebase Authentication</strong> (parent email only) and <strong>Cloud Firestore</strong> for parent-owned family backups scoped strictly to <code>parent_backups/{uid}</code>. Parents can delete both their cloud backup and auth account in-app at any time via <em>Parent Dashboard → Reset all data</em>.</li>
       <li>We use <strong>RevenueCat (<code>purchases_flutter</code>)</strong> strictly to validate subscriptions and restore purchases via Google Play using an anonymous app user ID and purchase tokens — never for ads, behavioral profiling, or data resale.</li>
-      <li>No microphone, camera, or location permissions are requested.</li>
-      <li>No third-party ads, analytics SDKs, or behavioral tracking of any kind.</li>
-      <li>All subscription and parental settings are protected behind an adult-level <strong>Parental Gate</strong>.</li>
+      <li>No microphone, camera, location, or advertising ID permissions are requested.</li>
+      <li>No third-party ads or behavioral tracking/advertising SDKs of any kind.</li>
+      <li>All subscription, cloud account, and parental settings are protected behind an adult-level <strong>Parental Gate</strong>.</li>
       <li>Fully compliant with <strong>COPPA</strong> and <strong>Google Play Families Policy</strong>.</li>
-      <li>To delete all app data: use <em>Parent Dashboard → Delete Account</em> inside the app, or clear app data from device settings.</li>
       <li>Contact: <strong>lingobanana0@gmail.com</strong></li>
     </ul>
   </div>

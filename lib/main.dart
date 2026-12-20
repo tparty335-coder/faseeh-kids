@@ -1,15 +1,20 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:faseeh_kids/firebase_options.dart';
 import 'package:faseeh_kids/core/theme/app_theme.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
+import 'package:faseeh_kids/core/services/analytics_service.dart';
 import 'package:faseeh_kids/core/services/asset_pack_service.dart';
+import 'package:faseeh_kids/core/services/parent_auth_service.dart';
 import 'package:faseeh_kids/core/storage/hive_init.dart';
+import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
 import 'package:faseeh_kids/features/parent_dashboard/logic/parent_provider.dart';
 import 'package:faseeh_kids/services/revenue_cat_service.dart';
 import 'package:faseeh_kids/shared/widgets/daily_limit_gate.dart';
@@ -47,6 +52,33 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
+  // ──── Families-Safe Firebase Analytics (zero AD_ID / zero ad personalization) ────
+  try {
+    final analytics = FirebaseAnalytics.instance;
+    await analytics.setConsent(
+      adStorageConsentGranted: false,
+      adUserDataConsentGranted: false,
+      adPersonalizationSignalsConsentGranted: false,
+      analyticsStorageConsentGranted: true,
+    );
+    await analytics.setAnalyticsCollectionEnabled(!kDebugMode);
+    if (!kDebugMode) {
+      AnalyticsService.externalSink = (eventName, params) {
+        unawaited(
+          analytics.logEvent(
+            name: eventName,
+            parameters: params.isEmpty ? null : params,
+          ),
+        );
+      };
+    }
+  } catch (e, stack) {
+    AppErrorReporter.reportNonFatal(e, stack, reason: 'analytics_init');
+  }
+
+  // ──── Optional Parent Cloud Sync Bootstrap (no-op when signed out) ────
+  await ParentAuthNotifier.bootstrapOnStartup();
 
   // ──── RevenueCat Initialization ────
   await RevenueCatService.instance.init();

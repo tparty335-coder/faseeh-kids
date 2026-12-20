@@ -403,6 +403,99 @@ class ParentStrings {
           'Practice 1 minute today to start your streak!',
           'Pratiquez 1 minute aujourd’hui pour lancer la série !',
         );
+
+  // Parent Cloud Account (Firebase Auth + Firestore)
+  String get cloudTitle => _pick(
+        'الحساب السحابي لولي الأمر',
+        'Parent Cloud Account',
+        'Compte cloud parental',
+      );
+  String get cloudOfflineSubtitle => _pick(
+        'يعمل محلياً فقط حالياً. سجّل دخولك اختيارياً لحفظ تقدّم أبنائك بين الأجهزة.',
+        'Local-only mode. Optionally sign in to sync siblings’ progress across devices.',
+        'Mode local uniquement. Connectez-vous pour synchroniser entre appareils.',
+      );
+  String cloudSignedInAs(String email) => _pick(
+        'متصل بحساب: $email',
+        'Signed in as: $email',
+        'Connecté : $email',
+      );
+  String cloudPendingCount(int n) => _pick(
+        'تعديلات بانتظار المزامنة: $n',
+        'Pending changes: $n',
+        'Modifications en attente : $n',
+      );
+  String get cloudSignInBtn => _pick(
+        'تسجيل الدخول / إنشاء حساب',
+        'Sign in / Create account',
+        'Connexion / Créer un compte',
+      );
+  String get cloudSyncNowBtn => _pick('مزامنة الآن', 'Sync now', 'Synchroniser');
+  String get cloudRestoreBtn => _pick('استعادة سحابية', 'Cloud restore', 'Restaurer');
+  String get cloudSignOutBtn => _pick('تسجيل الخروج', 'Sign out', 'Déconnexion');
+  String get cloudEmailLabel => _pick('البريد الإلكتروني لولي الأمر', 'Parent email', 'E-mail parental');
+  String get cloudPasswordLabel => _pick('كلمة المرور (6+ أحرف)', 'Password (6+ chars)', 'Mot de passe (6+)');
+  String get cloudParentOnlyNote => _pick(
+        'بريد ولي الأمر فقط لحفظ النسخة الاحتياطية — لا يُستخدم للطفل أو للإعلانات.',
+        'Parent email only for cloud backup — never used for the child or ads.',
+        'E-mail parental uniquement pour la sauvegarde — sans publicité.',
+      );
+  String get cloudTabSignIn => _pick('دخول', 'Sign in', 'Connexion');
+  String get cloudTabRegister => _pick('حساب جديد', 'Register', 'Inscription');
+  String get cloudForgotPw => _pick('نسيت كلمة المرور؟', 'Forgot password?', 'Mot de passe oublié ?');
+  String get cloudResetSent => _pick(
+        'تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك.',
+        'Password reset link sent to your email.',
+        'Lien de réinitialisation envoyé.',
+      );
+  String get cloudSyncedSnack => _pick(
+        'تمت المزامنة السحابية بنجاح.',
+        'Cloud sync completed.',
+        'Synchronisation réussie.',
+      );
+  String get cloudSyncFailSnack => _pick(
+        'تعذرت المزامنة حالياً. تحقق من الاتصال أو إعداد Firebase.',
+        'Sync failed. Check connection or Firebase setup.',
+        'Échec de synchronisation. Vérifiez la connexion.',
+      );
+  String get cloudInvalidEmail => _pick(
+        'أدخل بريداً إلكترونياً صحيحاً.',
+        'Enter a valid email address.',
+        'Entrez une adresse e-mail valide.',
+      );
+  String get cloudShortPassword => _pick(
+        'كلمة المرور يجب أن تكون 6 أحرف على الأقل.',
+        'Password must be at least 6 characters.',
+        '6 caractères minimum.',
+      );
+  String cloudAuthError(String code) {
+    switch (code) {
+      case 'invalid-credential':
+      case 'wrong-password':
+      case 'user-not-found':
+        return _pick('بيانات الدخول غير صحيحة.', 'Invalid email or password.', 'Identifiants invalides.');
+      case 'email-already-in-use':
+        return _pick('هذا البريد مسجل مسبقاً.', 'This email is already registered.', 'Cet e-mail existe déjà.');
+      case 'network-request-failed':
+        return _pick('لا يوجد اتصال بالإنترنت.', 'No internet connection.', 'Pas de connexion internet.');
+      case 'operation-not-allowed':
+        return _pick(
+          'يجب تفعيل تسجيل الدخول بالبريد من لوحة Firebase أولاً.',
+          'Enable Email/Password sign-in in Firebase Console first.',
+          'Activez Email/Mot de passe dans Firebase Console.',
+        );
+      case 'requires-recent-login':
+        return _pick(
+          'أعد تسجيل الدخول قبل حذف الحساب السحابي.',
+          'Sign in again before deleting the cloud account.',
+          'Reconnectez-vous avant de supprimer le compte.',
+        );
+      case 'no-backup':
+        return _pick('لا توجد نسخة سحابية محفوظة بعد.', 'No cloud backup found yet.', 'Aucune sauvegarde cloud.');
+      default:
+        return _pick('حدث خطأ أثناء المصادقة ($code).', 'Authentication error ($code).', 'Erreur ($code).');
+    }
+  }
 }
 
 final parentStringsProvider = Provider<ParentStrings>((ref) {
