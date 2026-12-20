@@ -32,6 +32,14 @@ void main() {
       manifest,
       contains('com.google.android.gms.permission.AD_ID'),
     );
+    expect(
+      manifest,
+      contains('android.permission.ACCESS_ADSERVICES_ATTRIBUTION'),
+    );
+    expect(
+      manifest,
+      contains('android.permission.ACCESS_ADSERVICES_AD_ID'),
+    );
     expect(manifest, contains('tools:node="remove"'));
     expect(manifest, contains('google_analytics_adid_collection_enabled'));
     expect(manifest, contains('google_analytics_ssaid_collection_enabled'));
