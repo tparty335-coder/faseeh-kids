@@ -151,7 +151,7 @@ class _WordsSequenceWidgetState extends State<WordsSequenceWidget> {
       'word': 'بَقَرَة',
       'haraka': 'الْفَتْحَة (بَ)',
       'harakaChar': 'َ',
-      'color': Color(0xFFD32F2F),
+      'color': AppSemanticColors.crimsonAlert,
       'image': 'baa_words.webp',
       'audio': 'audio/games/fishing/ba52.mp3',
       'emoji': '🐄',

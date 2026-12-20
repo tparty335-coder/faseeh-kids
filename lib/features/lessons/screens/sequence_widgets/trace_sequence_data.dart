@@ -32,7 +32,7 @@ List<Map<String, dynamic>> getTraceStepsForLetter(String letter) {
         'imageFile': 'assets/images/lessons/thaa/sounds/thalab.webp',
         'audio': 'audio/letters/core/thaa_pos_start.mp3',
         'wordAudio': 'audio/games/fishing/thaa_thalab.mp3',
-        'color': const Color(0xFF7B1FA2),
+        'color': AppSemanticColors.plumPurple,
       },
       {
         'title': 'الثَّاءُ فِي وَسَطِ الْكَلِمَةِ',
@@ -622,7 +622,7 @@ List<Map<String, dynamic>> getTraceStepsForLetter(String letter) {
         'imageFile': 'assets/images/lessons/seen/seen_trace_end.webp',
         'audio': 'audio/lessons/seen/final/seen_trace_end.mp3',
         'wordAudio': 'audio/lessons/seen/final/seen_word_p1_4.mp3',
-        'color': const Color(0xFF1B5E20),
+        'color': AppSemanticColors.pineGreen,
       },
     ];
   }
@@ -707,7 +707,7 @@ List<Map<String, dynamic>> getTraceStepsForLetter(String letter) {
         'imageFile': 'assets/images/lessons/raa/raa_trace_isolated.webp',
         'audio': 'audio/lessons/raa/final/raa_trace_isolated.mp3',
         'wordAudio': 'audio/lessons/raa/final/raa_word_p1_1.mp3',
-        'color': const Color(0xFFC2185B),
+        'color': AppSemanticColors.berryPink,
       },
       {
         'title': 'الرَّاءُ فِي أَوَّلِ الْكَلِمَةِ',

@@ -54,7 +54,7 @@ extension _AssessmentSessionReportView on _AssessmentSessionScreenState {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             gradient: const LinearGradient(
-                              colors: [Color(0xFFFFD166), Color(0xFFFF9F1C)],
+                              colors: [AppSemanticColors.marigold, AppSemanticColors.apricot],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                             ),
@@ -131,7 +131,7 @@ extension _AssessmentSessionReportView on _AssessmentSessionScreenState {
                                 vertical: 6,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFFFBEB),
+                                color: AppSemanticColors.creamAmber,
                                 borderRadius: BorderRadius.circular(999),
                                 border: Border.all(
                                   color: AppSemanticColors.goldenAmber,
@@ -356,7 +356,7 @@ extension _AssessmentSessionReportView on _AssessmentSessionScreenState {
                   if (res.weakLetters.isNotEmpty || mastery.needsRemedial) ...[
                     Juicy3DButton(
                       onPressed: () => _launchAutoRemedial(res),
-                      color: const Color(0xFFF97316),
+                      color: AppSemanticColors.orangeVivid,
                       lipColor: AppSemanticColors.orangeDeep,
                       radius: 20,
                       lipDepth: 5,

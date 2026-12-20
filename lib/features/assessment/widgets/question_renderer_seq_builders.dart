@@ -41,7 +41,7 @@ extension _QuestionRendererSeqBuilders on _InteractiveQuestionBodyState {
                   width: imgSize,
                   height: imgSize,
                   borderRadius: 20,
-                  borderColor: const Color(0xFFFDE68A),
+                  borderColor: AppSemanticColors.butterTint,
                 ),
                 const SizedBox(height: 16),
               ],
@@ -73,10 +73,10 @@ extension _QuestionRendererSeqBuilders on _InteractiveQuestionBodyState {
                         color: _solved
                             ? PlayfulPalette.emerald
                             : (_sequenceWrongFlash
-                                ? const Color(0xFFFEE2E2)
+                                ? AppSemanticColors.roseTint
                                 : (filled
                                     ? q.accentColor.withValues(alpha: 0.14)
-                                    : const Color(0xFFF8FAFC))),
+                                    : AppSemanticColors.slateSurface)),
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
                           color: _solved
@@ -102,7 +102,7 @@ extension _QuestionRendererSeqBuilders on _InteractiveQuestionBodyState {
                                 ? Colors.white
                                 : (filled
                                     ? PlayfulPalette.ink
-                                    : const Color(0xFF94A3B8)),
+                                    : AppSemanticColors.slateHint),
                           ),
                         ),
                       ),
@@ -153,7 +153,7 @@ extension _QuestionRendererSeqBuilders on _InteractiveQuestionBodyState {
                     vertical: 12,
                   ),
                   decoration: BoxDecoration(
-                    color: used ? const Color(0xFFE2E8F0) : Colors.white,
+                    color: used ? AppSemanticColors.slateDivider : Colors.white,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
                       color: used ? AppSemanticColors.slateBorder : blockColor,
@@ -221,7 +221,7 @@ extension _QuestionRendererSeqBuilders on _InteractiveQuestionBodyState {
                   width: isCompact ? 92 : (isWide ? 156 : 120),
                   height: isCompact ? 92 : (isWide ? 156 : 120),
                   borderRadius: 20,
-                  borderColor: const Color(0xFFFDE68A),
+                  borderColor: AppSemanticColors.butterTint,
                 ),
                 const SizedBox(height: 14),
               ],
@@ -311,7 +311,7 @@ extension _QuestionRendererSeqBuilders on _InteractiveQuestionBodyState {
                   width: isCompact ? 96 : (isWide ? 168 : 124),
                   height: isCompact ? 96 : (isWide ? 168 : 124),
                   borderRadius: 20,
-                  borderColor: const Color(0xFFFDE68A),
+                  borderColor: AppSemanticColors.butterTint,
                 ),
                 const SizedBox(height: 16),
               ],
@@ -332,7 +332,7 @@ extension _QuestionRendererSeqBuilders on _InteractiveQuestionBodyState {
                           ? (_solved
                               ? const Color(0xFFDCFCE7)
                               : const Color(0xFFFEF3C7))
-                          : const Color(0xFFF8FAFC),
+                          : AppSemanticColors.slateSurface,
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
                         color: isBlank

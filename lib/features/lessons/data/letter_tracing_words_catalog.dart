@@ -141,16 +141,16 @@ class LetterTracingWordsCatalog {
   static const Map<String, Color> _kiwiiOutlineColors = {
     'أ': AppSemanticColors.redAccent, // أحمر ناصع (مثل ا.jpg)
     'ب': AppSemanticColors.goldenAmber, // برتقالي مشرق (مثل ب.jpg)
-    'ت': Color(0xFF10B981), // أخضر زمردي
+    'ت': AppSemanticColors.emeraldAccent, // أخضر زمردي
     'ث': Color(0xFF7C3AED), // بنفسجي زاهٍ
     'ج': Color(0xFF0EA5E9), // أزرق سماوي
     'ح': Color(0xFFEC4899), // وردي فوشيا
     'خ': Color(0xFF0891B2), // فيروزي عميق
     'د': Color(0xFF65A30D), // أخضر تفاحي (مثل د.jpg)
-    'ذ': Color(0xFFF97316), // برتقالي دافئ
-    'ر': Color(0xFF2563EB), // أزرق ملكي
+    'ذ': AppSemanticColors.orangeVivid, // برتقالي دافئ
+    'ر': AppSemanticColors.royalBlue, // أزرق ملكي
     'ز': Color(0xFFD946EF), // أرجواني مشرق
-    'س': Color(0xFF0284C7), // أزرق سماوي (مثل س.jpg)
+    'س': AppSemanticColors.skyAction, // أزرق سماوي (مثل س.jpg)
     'ش': Color(0xFFE11D48), // قرمزي حيوي
     'ص': Color(0xFF84CC16), // أخضر ليموني (مثل ص.jpg)
     'ض': Color(0xFFEA580C), // برتقالي قاني
@@ -158,15 +158,15 @@ class LetterTracingWordsCatalog {
     'ظ': Color(0xFF4F46E5), // نيلي زاهٍ
     'ع': Color(0xFFDB2777), // وردي توتي
     'غ': AppSemanticColors.emeraldBright, // أخضر عشبي
-    'ف': Color(0xFF2563EB), // أزرق ساطع
+    'ف': AppSemanticColors.royalBlue, // أزرق ساطع
     'ق': Color(0xFF9333EA), // بنفسجي عميق
-    'ك': Color(0xFFDC2626), // أحمر ياقوتي
-    'ل': Color(0xFFD97706), // كهرماني ذهبي
+    'ك': AppSemanticColors.redSolid, // أحمر ياقوتي
+    'ل': AppSemanticColors.amberMedium, // كهرماني ذهبي
     'م': Color(0xFF9333EA), // بنفسجي زاهٍ (مثل م.jpg)
-    'ن': Color(0xFF0284C7), // أزرق ناصع (مثل ن.jpg)
+    'ن': AppSemanticColors.skyAction, // أزرق ناصع (مثل ن.jpg)
     'ه': AppSemanticColors.redAccent, // أحمر صريح (مثل ه.jpg)
-    'و': Color(0xFF059669), // أخضر غابة
-    'ي': Color(0xFF0284C7), // أزرق بحري
+    'و': AppSemanticColors.emeraldDeep, // أخضر غابة
+    'ي': AppSemanticColors.skyAction, // أزرق بحري
   };
 
   /// مستطيل القص النظيف المحسوب بدقة البكسل والمُحقَّق بصرياً لكل صورة على حدة (يمنع قصّ الرأس أو الأطراف نهائياً)

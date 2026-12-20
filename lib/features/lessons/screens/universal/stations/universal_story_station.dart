@@ -193,7 +193,7 @@ class _UniversalStoryStationState extends State<UniversalStoryStation> {
                   colors: [
                     Color(0xFFFFFDE7),
                     Color(0xFFF1F8E9),
-                    Color(0xFFE8F5E9),
+                    AppSemanticColors.mintTint,
                   ],
                 ),
               ),

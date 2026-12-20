@@ -45,7 +45,7 @@ class _AssessmentHubScreenState extends ConsumerState<AssessmentHubScreen> {
   Color get _activeTabAccent {
     switch (_selectedTab) {
       case 1:
-        return const Color(0xFFF97316);
+        return AppSemanticColors.orangeVivid;
       case 2:
         return PlayfulPalette.grape;
       default:
@@ -238,7 +238,7 @@ class _AssessmentHubScreenState extends ConsumerState<AssessmentHubScreen> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: const LinearGradient(
-                      colors: [Color(0xFFFFD166), Color(0xFFFF9F1C)],
+                      colors: [AppSemanticColors.marigold, AppSemanticColors.apricot],
                     ),
                     boxShadow: [
                       BoxShadow(
@@ -280,7 +280,7 @@ class _AssessmentHubScreenState extends ConsumerState<AssessmentHubScreen> {
                       vertical: isTablet ? 7 : 5,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFFBEB),
+                      color: AppSemanticColors.creamAmber,
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
                         color: AppSemanticColors.goldenAmber,
@@ -288,7 +288,7 @@ class _AssessmentHubScreenState extends ConsumerState<AssessmentHubScreen> {
                       ),
                       boxShadow: const [
                         BoxShadow(
-                          color: Color(0xFFD97706),
+                          color: AppSemanticColors.amberMedium,
                           offset: Offset(0, 3),
                           blurRadius: 0,
                         ),
@@ -299,7 +299,7 @@ class _AssessmentHubScreenState extends ConsumerState<AssessmentHubScreen> {
                       children: [
                         const Icon(
                           Icons.emoji_events_rounded,
-                          color: Color(0xFFD97706),
+                          color: AppSemanticColors.amberMedium,
                           size: 18,
                         ),
                         const SizedBox(width: 4),
@@ -331,7 +331,7 @@ class _AssessmentHubScreenState extends ConsumerState<AssessmentHubScreen> {
   Widget _buildSegmentedTabs(BuildContext context, bool isCompact) {
     final tabs = const [
       (0, 'الْوَحَدَاتُ', Icons.verified_rounded, PlayfulPalette.ocean),
-      (1, 'التَّقْوِيَةُ', Icons.healing_rounded, Color(0xFFF97316)),
+      (1, 'التَّقْوِيَةُ', Icons.healing_rounded, AppSemanticColors.orangeVivid),
       (2, 'لَانِهَائِيٌّ', Icons.all_inclusive_rounded, PlayfulPalette.grape),
     ];
 

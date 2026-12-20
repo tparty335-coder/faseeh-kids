@@ -33,7 +33,7 @@ class UnifiedKiwiiWritingStation extends StatefulWidget {
 }
 
 class _UnifiedKiwiiWritingStationState extends State<UnifiedKiwiiWritingStation> {
-  static const Color _navyTitle = Color(0xFF1B2A4A);
+  static const Color _navyTitle = AppSemanticColors.navyInk;
 
   late TracingLetterProfile _profile;
   int _selectedPosIndex = 0;
@@ -142,7 +142,7 @@ class _UnifiedKiwiiWritingStationState extends State<UnifiedKiwiiWritingStation>
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Container(
-        color: const Color(0xFFF8FAFC),
+        color: AppSemanticColors.slateSurface,
         child: Column(
           children: [
             Expanded(
@@ -265,7 +265,7 @@ class _UnifiedKiwiiWritingStationState extends State<UnifiedKiwiiWritingStation>
         Tooltip(
           message: 'شرح الكتابة',
           child: Material(
-            color: const Color(0xFFF1F5F9),
+            color: AppSemanticColors.slateChipBg,
             borderRadius: BorderRadius.circular(14),
             child: InkWell(
               borderRadius: BorderRadius.circular(14),
@@ -299,7 +299,7 @@ class _UnifiedKiwiiWritingStationState extends State<UnifiedKiwiiWritingStation>
         child: Material(
           color: selected
               ? accent.withValues(alpha: 0.13)
-              : (done ? const Color(0xFFECFDF5) : const Color(0xFFF8FAFC)),
+              : (done ? AppSemanticColors.emeraldTint : AppSemanticColors.slateSurface),
           borderRadius: BorderRadius.circular(14),
           child: InkWell(
             borderRadius: BorderRadius.circular(14),
@@ -311,7 +311,7 @@ class _UnifiedKiwiiWritingStationState extends State<UnifiedKiwiiWritingStation>
                 border: Border.all(
                   color: selected
                       ? accent
-                      : (done ? const Color(0xFF10B981) : const Color(0xFFE2E8F0)),
+                      : (done ? AppSemanticColors.emeraldAccent : AppSemanticColors.slateDivider),
                   width: selected ? 2.0 : 1.2,
                 ),
               ),
@@ -358,7 +358,7 @@ class _UnifiedKiwiiWritingStationState extends State<UnifiedKiwiiWritingStation>
                       const Icon(
                         Icons.check_circle_rounded,
                         size: 16,
-                        color: Color(0xFF10B981),
+                        color: AppSemanticColors.emeraldAccent,
                       ),
                     ],
                   ],

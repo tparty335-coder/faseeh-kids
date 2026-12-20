@@ -124,7 +124,7 @@ extension _AssessmentSessionActiveView on _AssessmentSessionScreenState {
                   vertical: isCompact ? 6 : 8,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFFBEB),
+                  color: AppSemanticColors.creamAmber,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: AppSemanticColors.goldenAmber,
@@ -132,7 +132,7 @@ extension _AssessmentSessionActiveView on _AssessmentSessionScreenState {
                   ),
                   boxShadow: const [
                     BoxShadow(
-                      color: Color(0xFFD97706),
+                      color: AppSemanticColors.amberMedium,
                       offset: Offset(0, 3),
                       blurRadius: 0,
                     ),
@@ -171,7 +171,7 @@ extension _AssessmentSessionActiveView on _AssessmentSessionScreenState {
                 isTablet: isTablet,
                 fillColor: const Color(0xFFFFF8DC),
                 borderColor: AppSemanticColors.goldenAmber,
-                lipColor: const Color(0xFFD97706),
+                lipColor: AppSemanticColors.amberMedium,
                 foregroundColor: const Color(0xFF78350F),
                 tooltip: 'الرَّئِيسِيَّةُ',
                 onPressed: () => FaseehNavigation.goHome(context),
@@ -270,8 +270,8 @@ extension _AssessmentSessionActiveView on _AssessmentSessionScreenState {
                                 },
                                 color: _showScaffoldHint
                                     ? PlayfulPalette.sunny
-                                    : const Color(0xFFFFFBEB),
-                                lipColor: const Color(0xFFD97706),
+                                    : AppSemanticColors.creamAmber,
+                                lipColor: AppSemanticColors.amberMedium,
                                 foregroundColor: _showScaffoldHint
                                     ? Colors.white
                                     : AppSemanticColors.amberDeep,
@@ -314,9 +314,9 @@ extension _AssessmentSessionActiveView on _AssessmentSessionScreenState {
                         if (_showScaffoldHint && q.scaffoldHintAr != null) ...[
                           const SizedBox(height: 10),
                           Juicy3DCard(
-                            color: const Color(0xFFFFFBEB),
+                            color: AppSemanticColors.creamAmber,
                             borderColor: AppSemanticColors.goldenAmber,
-                            lipColor: const Color(0xFFD97706),
+                            lipColor: AppSemanticColors.amberMedium,
                             radius: 18,
                             lipDepth: 3.5,
                             padding: const EdgeInsets.symmetric(
@@ -327,7 +327,7 @@ extension _AssessmentSessionActiveView on _AssessmentSessionScreenState {
                               children: [
                                 const Icon(
                                   Icons.tips_and_updates_rounded,
-                                  color: Color(0xFFD97706),
+                                  color: AppSemanticColors.amberMedium,
                                   size: 22,
                                 ),
                                 const SizedBox(width: 10),
@@ -393,7 +393,7 @@ extension _AssessmentSessionActiveView on _AssessmentSessionScreenState {
                     isCompact ? 12 : 16,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFECFDF5),
+                    color: AppSemanticColors.emeraldTint,
                     borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(28),
                     ),

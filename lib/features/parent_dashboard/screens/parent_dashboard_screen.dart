@@ -479,7 +479,7 @@ class ParentDashboardScreen extends ConsumerWidget {
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: AppSemanticColors.slateTitle,
                                   side: const BorderSide(
-                                    color: Color(0xFF64748B),
+                                    color: AppSemanticColors.slateTextMuted,
                                     width: 1.5,
                                   ),
                                 ),
@@ -497,7 +497,7 @@ class ParentDashboardScreen extends ConsumerWidget {
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: AppSemanticColors.slateTitle,
                                   side: const BorderSide(
-                                    color: Color(0xFF64748B),
+                                    color: AppSemanticColors.slateTextMuted,
                                     width: 1.5,
                                   ),
                                 ),

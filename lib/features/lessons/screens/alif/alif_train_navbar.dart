@@ -22,12 +22,12 @@ class AlifTrainNavBar extends StatelessWidget {
     {
       'title': 'قصة الحرف',
       'icon': Icons.menu_book_rounded,
-      'color': Color(0xFF8D6E63),
+      'color': AppSemanticColors.cocoaBrown,
     },
     {
       'title': 'أصوات الحرف',
       'icon': Icons.volume_up_rounded,
-      'color': Color(0xFF7B1FA2),
+      'color': AppSemanticColors.plumPurple,
     },
     {
       'title': 'الألف الممدودة',
@@ -42,7 +42,7 @@ class AlifTrainNavBar extends StatelessWidget {
     {
       'title': 'كلمات الحرف',
       'icon': Icons.abc_rounded,
-      'color': Color(0xFFC62828),
+      'color': AppSemanticColors.rubyDark,
     },
     {
       'title': 'ألعاب',

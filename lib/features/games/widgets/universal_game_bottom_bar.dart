@@ -86,10 +86,10 @@ class UniversalGameBottomBar extends StatelessWidget {
                     iconLeading: true,
                     enabled: true,
                     gradientColors: const [
-                      Color(0xFF1B5E20),
+                      AppSemanticColors.pineGreen,
                       AppSemanticColors.forestGreen,
                     ],
-                    backgroundColor: const Color(0xFF1B5E20),
+                    backgroundColor: AppSemanticColors.pineGreen,
                     compact: compact,
                     onTap: () {
                       HapticFeedback.lightImpact();
@@ -141,7 +141,7 @@ class UniversalGameBottomBar extends StatelessWidget {
                   icon: Icons.arrow_forward_rounded,
                   iconLeading: false,
                   enabled: true,
-                  backgroundColor: const Color(0xFFC62828),
+                  backgroundColor: AppSemanticColors.rubyDark,
                   compact: compact,
                   onTap: () {
                     HapticFeedback.lightImpact();

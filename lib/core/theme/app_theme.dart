@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_design_tokens.dart';
 import 'app_semantic_colors.dart';
 
 /// Faseeh Kids Theme Configuration
@@ -48,9 +49,9 @@ class AppTheme {
           backgroundColor: AppSemanticColors.amberDeep,
           foregroundColor: Colors.white,
           elevation: 4,
-          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+          padding: AppSpacing.button,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: AppRadii.lgAll,
           ),
         ),
       ),
@@ -58,7 +59,7 @@ class AppTheme {
         color: AppColors.surfaceDay,
         elevation: 2,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: AppRadii.xlAll,
         ),
       ),
       dividerTheme: const DividerThemeData(
@@ -111,9 +112,9 @@ class AppTheme {
           backgroundColor: AppColors.primaryNight,
           foregroundColor: Colors.white,
           elevation: 4,
-          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+          padding: AppSpacing.button,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: AppRadii.lgAll,
           ),
         ),
       ),
@@ -121,7 +122,7 @@ class AppTheme {
         color: AppColors.surfaceNight,
         elevation: 2,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: AppRadii.xlAll,
         ),
       ),
       dividerTheme: const DividerThemeData(

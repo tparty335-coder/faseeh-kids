@@ -49,7 +49,7 @@ class ToyBlockChoiceTileState extends State<ToyBlockChoiceTile> {
       lip = PlayfulPalette.emeraldDeep;
       fg = Colors.white;
     } else if (widget.isSelectedWrong) {
-      bg = const Color(0xFFFEE2E2);
+      bg = AppSemanticColors.roseTint;
       border = PlayfulPalette.coral;
       lip = PlayfulPalette.coralDeep;
       fg = AppSemanticColors.redDeep;
@@ -144,7 +144,7 @@ class ToyBlockChoiceTileState extends State<ToyBlockChoiceTile> {
                         fontWeight: FontWeight.w800,
                         color: widget.isSelectedCorrect
                             ? Colors.white.withValues(alpha: 0.94)
-                            : const Color(0xFF64748B),
+                            : AppSemanticColors.slateTextMuted,
                       ),
                     ),
                   ),
@@ -157,7 +157,7 @@ class ToyBlockChoiceTileState extends State<ToyBlockChoiceTile> {
                 left: 2,
                 child: Icon(
                   Icons.star_rounded,
-                  color: Color(0xFFFDE047),
+                  color: AppSemanticColors.brightYellow,
                   size: 22,
                 ),
               ),
@@ -215,7 +215,7 @@ class PositionChoiceTileState extends State<PositionChoiceTile> {
       fg = Colors.white;
       activeSlotColor = Colors.white;
     } else if (widget.isSelectedWrong) {
-      bg = const Color(0xFFFEE2E2);
+      bg = AppSemanticColors.roseTint;
       border = PlayfulPalette.coral;
       lip = PlayfulPalette.coralDeep;
       fg = AppSemanticColors.redDeep;

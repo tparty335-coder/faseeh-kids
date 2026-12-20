@@ -102,12 +102,12 @@ class _UniversalLetterHubScreenState
 
   static const List<LetterHubStationMeta> _stations = [
     LetterHubStationMeta(0, 'الْأَهْدَافُ', Icons.flag_rounded, AppSemanticColors.pumpkinOrange),
-    LetterHubStationMeta(1, 'الْقِصَّةُ', Icons.auto_stories_rounded, Color(0xFF7B1FA2)),
+    LetterHubStationMeta(1, 'الْقِصَّةُ', Icons.auto_stories_rounded, AppSemanticColors.plumPurple),
     LetterHubStationMeta(2, 'الْأَصْوَاتُ', Icons.record_voice_over_rounded, AppSemanticColors.burntOrange),
     LetterHubStationMeta(3, 'الْمُدُودُ', Icons.text_fields_rounded, AppSemanticColors.blueDeep),
     LetterHubStationMeta(4, 'الْكِتَابَةُ', Icons.edit_rounded, AppSemanticColors.cyanDeep),
     LetterHubStationMeta(5, 'الْكَلِمَاتُ', Icons.menu_book_rounded, AppSemanticColors.forestGreen),
-    LetterHubStationMeta(6, 'الْأَلْعَابُ', Icons.sports_esports_rounded, Color(0xFFC2185B)),
+    LetterHubStationMeta(6, 'الْأَلْعَابُ', Icons.sports_esports_rounded, AppSemanticColors.berryPink),
   ];
 
   static String _safeDecode(String input) {
@@ -397,7 +397,7 @@ class _UniversalLetterHubScreenState
                           height: isTablet ? 320 : 210,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: const Color(0xFFFFB300).withValues(alpha: 0.09),
+                            color: AppSemanticColors.goldWarm.withValues(alpha: 0.09),
                           ),
                         ),
                       ),

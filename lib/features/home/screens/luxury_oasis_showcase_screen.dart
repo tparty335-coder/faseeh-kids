@@ -284,7 +284,7 @@ class _LuxuryOasisShowcaseScreenState
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             gradient: const RadialGradient(
-                              colors: [Color(0xFFFFF176), Color(0xFFFFB300), AppSemanticColors.tangerine],
+                              colors: [Color(0xFFFFF176), AppSemanticColors.goldWarm, AppSemanticColors.tangerine],
                             ),
                             boxShadow: [
                               BoxShadow(

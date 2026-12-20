@@ -67,7 +67,7 @@ extension _UniversalMaddShowcaseView on _ManifestMaddViewState {
                           fontFamily: 'NotoNaskhArabic',
                           fontSize: 28,
                           fontWeight: FontWeight.w900,
-                          color: Color(0xFF94A3B8),
+                          color: AppSemanticColors.slateHint,
                         ),
                       ),
                     ),
@@ -75,7 +75,7 @@ extension _UniversalMaddShowcaseView on _ManifestMaddViewState {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1F5F9),
+                        color: AppSemanticColors.slateChipBg,
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(color: AppSemanticColors.slateBorder, width: 1.5),
                       ),
@@ -97,7 +97,7 @@ extension _UniversalMaddShowcaseView on _ManifestMaddViewState {
                               fontFamily: 'NotoNaskhArabic',
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF64748B),
+                              color: AppSemanticColors.slateTextMuted,
                             ),
                           ),
                         ],
@@ -111,7 +111,7 @@ extension _UniversalMaddShowcaseView on _ManifestMaddViewState {
                           fontFamily: 'NotoNaskhArabic',
                           fontSize: 28,
                           fontWeight: FontWeight.w900,
-                          color: Color(0xFF94A3B8),
+                          color: AppSemanticColors.slateHint,
                         ),
                       ),
                     ),
@@ -205,7 +205,7 @@ extension _UniversalMaddShowcaseView on _ManifestMaddViewState {
     return Material(
       color: emphasized
           ? (highlighted ? color : color.withValues(alpha: 0.14))
-          : (highlighted ? color.withValues(alpha: 0.18) : const Color(0xFFF8FAFC)),
+          : (highlighted ? color.withValues(alpha: 0.18) : AppSemanticColors.slateSurface),
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
@@ -253,7 +253,7 @@ extension _UniversalMaddShowcaseView on _ManifestMaddViewState {
                   fontWeight: FontWeight.w800,
                   color: emphasized && highlighted
                       ? Colors.white.withValues(alpha: 0.92)
-                      : const Color(0xFF64748B),
+                      : AppSemanticColors.slateTextMuted,
                 ),
               ),
             ],
@@ -336,9 +336,9 @@ extension _UniversalMaddShowcaseView on _ManifestMaddViewState {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: AppSemanticColors.slateSurface,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: AppSemanticColors.slateDivider),
             ),
             child: Text(
               item.explanation!,
@@ -441,7 +441,7 @@ extension _UniversalMaddShowcaseView on _ManifestMaddViewState {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: const BoxDecoration(
           color: Colors.white,
-          border: Border(top: BorderSide(color: Color(0xFFE2E8F0))),
+          border: Border(top: BorderSide(color: AppSemanticColors.slateDivider)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -450,7 +450,7 @@ extension _UniversalMaddShowcaseView on _ManifestMaddViewState {
               child: ElevatedButton(
                 onPressed: _goPreviousStep,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFF1F5F9),
+                  backgroundColor: AppSemanticColors.slateChipBg,
                   foregroundColor: AppColors.textPrimaryDay,
                   elevation: 0,
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),

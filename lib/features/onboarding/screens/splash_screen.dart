@@ -84,7 +84,7 @@ class _SplashScreenState extends State<SplashScreen> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: const Color(0xFFFDE047),
+                          color: AppSemanticColors.brightYellow,
                           width: 4,
                         ),
                         boxShadow: [
@@ -136,7 +136,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFFFFFBEB),
+                    color: AppSemanticColors.creamAmber,
                   ),
                 )
                     .animate()
@@ -149,7 +149,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   width: 40,
                   height: 40,
                   child: CircularProgressIndicator(
-                    color: Color(0xFFFDE047),
+                    color: AppSemanticColors.brightYellow,
                     strokeWidth: 3.5,
                   ),
                 )

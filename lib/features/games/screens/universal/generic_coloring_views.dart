@@ -65,7 +65,7 @@ extension _GenericColoringViews on _GenericColoringGameState {
                                     fontSize: (ch * 0.38).clamp(18.0, 42.0),
                                     fontWeight: FontWeight.w900,
                                     height: 1.25,
-                                    color: const Color(0xFF1B2A4A),
+                                    color: AppSemanticColors.navyInk,
                                   ),
                                 ),
                               ),

@@ -20,7 +20,7 @@ extension _UnifiedKiwiiWritingViews on _UnifiedKiwiiWritingStationState {
             child: Material(
               color: isSelected
                   ? accent
-                  : (isDone ? const Color(0xFFECFDF5) : Colors.white),
+                  : (isDone ? AppSemanticColors.emeraldTint : Colors.white),
               borderRadius: BorderRadius.circular(18),
               elevation: isSelected ? 3 : 0,
               shadowColor: accent.withValues(alpha: 0.35),
@@ -35,8 +35,8 @@ extension _UnifiedKiwiiWritingViews on _UnifiedKiwiiWritingStationState {
                       color: isSelected
                           ? accent
                           : (isDone
-                              ? const Color(0xFF10B981)
-                              : const Color(0xFFE2E8F0)),
+                              ? AppSemanticColors.emeraldAccent
+                              : AppSemanticColors.slateDivider),
                       width: isSelected ? 2.0 : 1.4,
                     ),
                   ),
@@ -65,7 +65,7 @@ extension _UnifiedKiwiiWritingViews on _UnifiedKiwiiWritingStationState {
                               Icon(
                                 Icons.check_circle_rounded,
                                 size: 14,
-                                color: isSelected ? Colors.white : const Color(0xFF10B981),
+                                color: isSelected ? Colors.white : AppSemanticColors.emeraldAccent,
                               ),
                             ],
                           ],
@@ -168,7 +168,7 @@ extension _UnifiedKiwiiWritingViews on _UnifiedKiwiiWritingStationState {
           onComplete: () => _onPositionCompleted(activePos),
         ),
         const SizedBox(height: 14),
-        const Divider(height: 1, color: Color(0xFFF1F5F9)),
+        const Divider(height: 1, color: AppSemanticColors.slateChipBg),
         const SizedBox(height: 12),
         Row(
           children: List.generate(words.length, (i) {
@@ -269,7 +269,7 @@ extension _UnifiedKiwiiWritingViews on _UnifiedKiwiiWritingStationState {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: const BoxDecoration(
           color: Colors.white,
-          border: Border(top: BorderSide(color: Color(0xFFE2E8F0))),
+          border: Border(top: BorderSide(color: AppSemanticColors.slateDivider)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -281,7 +281,7 @@ extension _UnifiedKiwiiWritingViews on _UnifiedKiwiiWritingStationState {
                   widget.onPrevious();
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFF1F5F9),
+                  backgroundColor: AppSemanticColors.slateChipBg,
                   foregroundColor: AppColors.textPrimaryDay,
                   elevation: 0,
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),

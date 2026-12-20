@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 class HighlightedMaddWord extends StatelessWidget {
   final String word;
@@ -25,7 +26,7 @@ class HighlightedMaddWord extends StatelessWidget {
       fontFamily: 'NotoNaskhArabic',
       fontSize: fontSize,
       fontWeight: FontWeight.w900,
-      color: const Color(0xFF1B2A4A),
+      color: AppSemanticColors.navyInk,
       height: 1.2,
     );
 
@@ -159,7 +160,7 @@ class MaddIllustrationState extends State<MaddIllustration> {
         widget.imagePath,
         fit: BoxFit.contain,
         errorBuilder: (_, __, ___) => const Center(
-          child: Icon(Icons.image_outlined, size: 42, color: Color(0xFF94A3B8)),
+          child: Icon(Icons.image_outlined, size: 42, color: AppSemanticColors.slateHint),
         ),
       );
     }

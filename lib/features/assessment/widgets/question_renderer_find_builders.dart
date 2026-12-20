@@ -241,7 +241,7 @@ extension _QuestionRendererFindBuilders on _InteractiveQuestionBodyState {
                             shape: BoxShape.circle,
                             color: i < found
                                 ? PlayfulPalette.emerald
-                                : const Color(0xFFF1F5F9),
+                                : AppSemanticColors.slateChipBg,
                             border: Border.all(
                               color: i < found
                                   ? PlayfulPalette.emeraldDeep
@@ -420,7 +420,7 @@ extension _QuestionRendererFindBuilders on _InteractiveQuestionBodyState {
             child: Juicy3DCard(
               color: isCorrectSelected
                   ? const Color(0xFFDCFCE7)
-                  : (isWrong ? const Color(0xFFFEE2E2) : Colors.white),
+                  : (isWrong ? AppSemanticColors.roseTint : Colors.white),
               borderColor: isCorrectSelected
                   ? PlayfulPalette.emerald
                   : (isWrong ? PlayfulPalette.coral : cardAccent.withValues(alpha: 0.6)),

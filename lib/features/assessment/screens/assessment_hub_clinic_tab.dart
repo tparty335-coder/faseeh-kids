@@ -12,7 +12,7 @@ extension _AssessmentHubClinicTab on _AssessmentHubScreenState {
     final isCompact = context.isUltraCompact || context.isSmallPhone;
     final isTablet = context.isTablet;
     final accent = prescription.hasDiagnosedWeaknesses
-        ? const Color(0xFFF97316)
+        ? AppSemanticColors.orangeVivid
         : PlayfulPalette.emerald;
 
     return Column(
@@ -22,7 +22,7 @@ extension _AssessmentHubClinicTab on _AssessmentHubScreenState {
         Juicy3DCard(
           color: prescription.hasDiagnosedWeaknesses
               ? const Color(0xFFFFF7ED)
-              : const Color(0xFFECFDF5),
+              : AppSemanticColors.emeraldTint,
           borderColor: accent,
           lipColor: PlayfulPalette.darken(accent, 0.16),
           radius: 26,
@@ -41,7 +41,7 @@ extension _AssessmentHubClinicTab on _AssessmentHubScreenState {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: const LinearGradient(
-                        colors: [Color(0xFFFFD166), Color(0xFFFF9F1C)],
+                        colors: [AppSemanticColors.marigold, AppSemanticColors.apricot],
                       ),
                       boxShadow: [
                         BoxShadow(
@@ -126,7 +126,7 @@ extension _AssessmentHubClinicTab on _AssessmentHubScreenState {
                     domains: prescription.weakDomains,
                     titleAr: 'جَلْسَتُكَ الْعِلَاجِيَّةُ الْمُخَصَّصَةُ',
                   ),
-                  color: const Color(0xFFF97316),
+                  color: AppSemanticColors.orangeVivid,
                   lipColor: AppSemanticColors.orangeDeep,
                   radius: 18,
                   lipDepth: 5,
@@ -290,7 +290,7 @@ extension _AssessmentHubClinicTab on _AssessmentHubScreenState {
                         fontFamily: 'NotoNaskhArabic',
                         fontSize: context.scaledFont(12, min: 10.5, max: 14.5),
                         fontWeight: FontWeight.w600,
-                        color: const Color(0xFF64748B),
+                        color: AppSemanticColors.slateTextMuted,
                       ),
                     ),
                   ],

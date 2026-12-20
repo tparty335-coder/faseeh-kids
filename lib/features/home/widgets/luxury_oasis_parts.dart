@@ -47,7 +47,7 @@ class LuxuryOasisNode extends StatelessWidget {
                     gradient: RadialGradient(
                       colors: isUnlocked
                           ? [
-                              const Color(0xFF00E5FF),
+                              AppSemanticColors.cyanGlow,
                               const Color(0xFF0091EA),
                               const Color(0xFF01579B),
                               const Color(0xFF002244),
@@ -59,7 +59,7 @@ class LuxuryOasisNode extends StatelessWidget {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: (isUnlocked ? const Color(0xFF00E5FF) : Colors.blueGrey)
+                        color: (isUnlocked ? AppSemanticColors.cyanGlow : Colors.blueGrey)
                             .withValues(alpha: isCurrent ? 0.6 : 0.3),
                         blurRadius: glow + 10,
                         spreadRadius: isCurrent ? 3 : 0,
@@ -301,9 +301,9 @@ class LuxuryGoldenPathPainter extends CustomPainter {
     final streamPaint = Paint()
       ..shader = const LinearGradient(
         colors: [
-          Color(0xFF00E5FF),
+          AppSemanticColors.cyanGlow,
           Color(0xFF00B0FF),
-          Color(0xFF00E5FF),
+          AppSemanticColors.cyanGlow,
         ],
       ).createShader(Offset.zero & size)
       ..style = PaintingStyle.stroke

@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 
 /// يعرض الرسم الكرتوني المقصوص بدقة عالية على خلفية بيضاء نقية (0 KB حجم إضافي)
 /// ويستجيب بسلاسة لكل أحجام الشاشات دون تشويه أو قصّ زائد
@@ -20,7 +21,7 @@ class CroppedIllustrationBox extends StatefulWidget {
     this.width,
     this.height,
     this.borderRadius = 18,
-    this.borderColor = const Color(0xFFE2E8F0),
+    this.borderColor = AppSemanticColors.slateDivider,
     this.borderWidth = 1.5,
   });
 

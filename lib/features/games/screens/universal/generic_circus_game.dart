@@ -288,7 +288,7 @@ class _GenericCircusGameState extends State<GenericCircusGame> {
                       isBadgeCorrect = true;
                     } else if (_tapped == i) {
                       fill = (z.isCorrect ? Colors.green : Colors.red).withValues(alpha: 0.24);
-                      ring = z.isCorrect ? AppSemanticColors.emeraldBright : const Color(0xFFDC2626);
+                      ring = z.isCorrect ? AppSemanticColors.emeraldBright : AppSemanticColors.redSolid;
                       isBadgeCorrect = z.isCorrect;
                     }
 

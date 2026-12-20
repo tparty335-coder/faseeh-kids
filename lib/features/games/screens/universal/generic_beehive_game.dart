@@ -307,7 +307,7 @@ class _GenericBeehiveGameState extends State<GenericBeehiveGame> {
                         isBadgeCorrect = true;
                       } else if (_tapped == i) {
                         fill = (cell.isCorrect ? Colors.green : Colors.red).withValues(alpha: 0.24);
-                        ring = cell.isCorrect ? AppSemanticColors.emeraldBright : const Color(0xFFDC2626);
+                        ring = cell.isCorrect ? AppSemanticColors.emeraldBright : AppSemanticColors.redSolid;
                         isBadgeCorrect = cell.isCorrect;
                       }
 

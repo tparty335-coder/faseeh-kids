@@ -139,12 +139,12 @@ class UniversalTrainNavBar extends StatelessWidget {
 
   static const List<Color> _stationColors = [
     AppSemanticColors.pumpkinOrange,
-    Color(0xFF7B1FA2),
+    AppSemanticColors.plumPurple,
     AppSemanticColors.burntOrange,
     AppSemanticColors.blueDeep,
     AppSemanticColors.cyanDeep,
     AppSemanticColors.forestGreen,
-    Color(0xFFC2185B),
+    AppSemanticColors.berryPink,
   ];
 
   @override

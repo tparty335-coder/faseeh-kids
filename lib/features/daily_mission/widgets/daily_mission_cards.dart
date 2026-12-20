@@ -60,7 +60,7 @@ class DailyMissionHeroProgressCard extends StatelessWidget {
                           strokeWidth: isShortLandscape ? 5.5 : (isTablet ? 8 : 7),
                           backgroundColor: Colors.white.withValues(alpha: 0.22),
                           valueColor: const AlwaysStoppedAnimation<Color>(
-                            Color(0xFFFDE047),
+                            AppSemanticColors.brightYellow,
                           ),
                         ),
                       ),
@@ -120,7 +120,7 @@ class DailyMissionHeroProgressCard extends StatelessWidget {
                                 : (plan.streakDays > 1
                                     ? '${plan.streakDays} أيام متواصلة'
                                     : 'ابدأ سلسلتك اليوم'),
-                            iconColor: const Color(0xFFFDE047),
+                            iconColor: AppSemanticColors.brightYellow,
                           ),
                           DailyMissionMetaChip(
                             icon: Icons.schedule_rounded,
@@ -150,7 +150,7 @@ class DailyMissionHeroProgressCard extends StatelessWidget {
                       : (plan.streakDays > 1
                           ? '${plan.streakDays} أيام متواصلة'
                           : 'ابدأ سلسلتك اليوم'),
-                  iconColor: const Color(0xFFFDE047),
+                  iconColor: AppSemanticColors.brightYellow,
                 ),
                 DailyMissionMetaChip(
                   icon: Icons.schedule_rounded,
@@ -412,7 +412,7 @@ class DailyMissionAllDoneBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFECFDF5),
+        color: AppSemanticColors.emeraldTint,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppSemanticColors.greenDeep, width: 2),
       ),

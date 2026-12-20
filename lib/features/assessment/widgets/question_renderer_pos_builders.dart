@@ -256,10 +256,10 @@ extension _QuestionRendererPosBuilders on _InteractiveQuestionBodyState {
                   Container(
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFFBEB),
+                      color: AppSemanticColors.creamAmber,
                       borderRadius: BorderRadius.circular(24),
                       border: Border.all(
-                        color: const Color(0xFFFDE68A),
+                        color: AppSemanticColors.butterTint,
                         width: 2,
                       ),
                     ),
@@ -313,7 +313,7 @@ extension _QuestionRendererPosBuilders on _InteractiveQuestionBodyState {
                           fontFamily: 'NotoNaskhArabic',
                           fontSize: context.scaledFont(13.5, min: 11.5, max: 16),
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF64748B),
+                          color: AppSemanticColors.slateTextMuted,
                         ),
                       ),
                     ],

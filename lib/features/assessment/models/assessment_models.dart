@@ -85,7 +85,7 @@ extension SkillDomainMeta on SkillDomain {
   Color get color {
     switch (this) {
       case SkillDomain.visualRecognition:
-        return const Color(0xFF0284C7);
+        return AppSemanticColors.skyAction;
       case SkillDomain.similarLetters:
         return const Color(0xFF7C3AED);
       case SkillDomain.letterPositions:
@@ -280,13 +280,13 @@ extension MasteryLevelMeta on MasteryLevel {
       case MasteryLevel.mastered:
         return AppSemanticColors.greenDeep;
       case MasteryLevel.proficient:
-        return const Color(0xFF0284C7);
+        return AppSemanticColors.skyAction;
       case MasteryLevel.developing:
-        return const Color(0xFFD97706);
+        return AppSemanticColors.amberMedium;
       case MasteryLevel.needsSupport:
         return const Color(0xFFEA580C);
       case MasteryLevel.intensiveSupport:
-        return const Color(0xFFDC2626);
+        return AppSemanticColors.redSolid;
     }
   }
 
@@ -364,7 +364,7 @@ class GeneratedQuestion {
     this.correctText,
     this.tracingPosition,
     this.isScaffolded = false,
-    this.accentColor = const Color(0xFF0284C7),
+    this.accentColor = AppSemanticColors.skyAction,
   });
 }
 

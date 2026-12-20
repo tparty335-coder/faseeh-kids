@@ -439,7 +439,7 @@ class _OasisMapScreenState extends ConsumerState<OasisMapScreen> {
                                     dailyMission.isAllDone
                                         ? Icons.check_circle_rounded
                                         : Icons.bolt_rounded,
-                                    color: const Color(0xFFFDE047),
+                                    color: AppSemanticColors.brightYellow,
                                     size: isCompact ? 18 : 20,
                                   ),
                                   const SizedBox(width: 6),

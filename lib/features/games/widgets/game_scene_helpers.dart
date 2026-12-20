@@ -28,7 +28,7 @@ class GameRoundScoreBadge extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
           decoration: BoxDecoration(
-            color: const Color(0xFF1E293B).withValues(alpha: 0.90),
+            color: AppSemanticColors.slateDark.withValues(alpha: 0.90),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
               color: Colors.white.withValues(alpha: 0.20),

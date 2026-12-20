@@ -26,7 +26,7 @@ extension FalconMoodAsset on FalconMood {
 class PlayfulPalette {
   PlayfulPalette._();
 
-  static const Color ink = Color(0xFF1E293B);
+  static const Color ink = AppSemanticColors.slateDark;
   static const Color skyTop = Color(0xFFE0F4FF);
   static const Color skyMid = Color(0xFFFFFBF2);
   static const Color sandBottom = Color(0xFFFFF0D4);
@@ -56,7 +56,7 @@ class PlayfulPalette {
     const colors = [
       Color(0xFF0EA5E9), // سماوي
       Color(0xFF8B5CF6), // بنفسجي
-      Color(0xFFF97316), // برتقالي مشرق
+      AppSemanticColors.orangeVivid, // برتقالي مشرق
       Color(0xFFEC4899), // وردي حيوي
       Color(0xFF14B8A6), // فيروزي
       Color(0xFFEAB308), // ذهبي
@@ -158,7 +158,7 @@ class _StorybookSceneryPainter extends CustomPainter {
       ..close();
     canvas.drawPath(
       backDune,
-      Paint()..color = const Color(0xFFFDE68A).withValues(alpha: 0.42),
+      Paint()..color = AppSemanticColors.butterTint.withValues(alpha: 0.42),
     );
 
     final frontDune = Path()
@@ -225,7 +225,7 @@ class Juicy3DCard extends StatelessWidget {
     super.key,
     required this.child,
     this.color = Colors.white,
-    this.borderColor = const Color(0xFFE2E8F0),
+    this.borderColor = AppSemanticColors.slateDivider,
     this.lipColor,
     this.radius = 26,
     this.lipDepth = 5,
@@ -297,7 +297,7 @@ class _Juicy3DButtonState extends State<Juicy3DButton> {
     final fill = enabled ? widget.color : AppSemanticColors.slateBorder;
     final lip = enabled
         ? (widget.lipColor ?? PlayfulPalette.darken(widget.color, 0.16))
-        : const Color(0xFF94A3B8);
+        : AppSemanticColors.slateHint;
 
     return GestureDetector(
       onTapDown: enabled ? (_) => setState(() => _pressed = true) : null,
@@ -382,7 +382,7 @@ class FalconCompanionBubble extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: const LinearGradient(
-              colors: [Color(0xFFFFD166), Color(0xFFFF9F1C)],
+              colors: [AppSemanticColors.marigold, AppSemanticColors.apricot],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -506,7 +506,7 @@ class CandyProgressBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: const Color(0xFFE2E8F0), width: 1.6),
+        border: Border.all(color: AppSemanticColors.slateDivider, width: 1.6),
       ),
       padding: const EdgeInsets.all(2),
       child: LayoutBuilder(

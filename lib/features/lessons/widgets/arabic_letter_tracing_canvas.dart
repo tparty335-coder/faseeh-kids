@@ -10,6 +10,7 @@ import 'tracing_canvas_painter.dart';
 import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 export 'tracing_stroke_data.dart';
 export 'tracing_canvas_painter.dart';
+part 'arabic_letter_tracing_gestures.dart';
 
 /// يحجز حلبة اللمس فوراً للوحة التتبع عند اللمس داخلها حتى لا يسرق SingleChildScrollView
 /// السحبات الرأسية الصاعدة أو الهابطة (مثل عصا الألف المتصلة ـأ واللام والكاف) على الهواتف.
@@ -63,6 +64,7 @@ class ArabicLetterTracingCanvas extends StatefulWidget {
 
 class _ArabicLetterTracingCanvasState extends State<ArabicLetterTracingCanvas>
     with SingleTickerProviderStateMixin {
+  void _applyState(VoidCallback fn) => setState(fn);
   late List<LetterStroke> _strokes;
   int _currentStrokeIndex = 0;
   final List<List<Offset>> _completedStrokePaths = [];
@@ -83,6 +85,19 @@ class _ArabicLetterTracingCanvasState extends State<ArabicLetterTracingCanvas>
   late AnimationController _pulseController;
 
   String get _starsStorageKey => 'trace_stars_${widget.letterChar}_${widget.position}';
+
+  static String _letterBadge(String letter) {
+    const letters = [
+      'أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص',
+      'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'هـ', 'و', 'ي'
+    ];
+    const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    final normalizedLetter = letter == 'ه' ? 'هـ' : letter;
+    final idx = letters.indexOf(normalizedLetter);
+    final num = idx >= 0 ? idx + 1 : 1;
+    final arabicNum = num.toString().split('').map((d) => arabicDigits[int.parse(d)]).join();
+    return '$arabicNum / ٢٨';
+  }
 
   void _loadSavedStars() {
     try {
@@ -169,235 +184,6 @@ class _ArabicLetterTracingCanvasState extends State<ArabicLetterTracingCanvas>
     });
   }
 
-  bool _tryStartStrokeAt(Offset touchPos, Size canvasSize, {required bool fromChain}) {
-    if (_isAllCompleted || _currentStrokeIndex >= _strokes.length) return false;
-    final stroke = _strokes[_currentStrokeIndex];
-    final guidePx = stroke.pathPoints
-        .map((p) => Offset(p.dx * canvasSize.width, p.dy * canvasSize.height))
-        .toList();
-    if (guidePx.isEmpty) return false;
-
-    final startPx = guidePx.first;
-    final distToStart = (touchPos - startPx).distance;
-
-    if (stroke.isTapOnly) {
-      if (fromChain) return false;
-      if (distToStart <= 68.0) {
-        _completeCurrentStroke([startPx], fromDrag: false);
-        return true;
-      }
-      _triggerWrongStartShake();
-      return false;
-    }
-
-    // دائرة التسامح لبداية النقطة (65px للأطفال)؛ في التسلسل المتواصل نطلب قرباً مباشراً من نقطة البداية
-    bool isNearStart = distToStart <= (fromChain ? 55.0 : 65.0);
-    if (!fromChain && !isNearStart && guidePx.length > 1) {
-      if ((touchPos - guidePx[1]).distance <= 60.0) {
-        isNearStart = true;
-      }
-    }
-
-    if (isNearStart) {
-      setState(() {
-        _isDrawing = true;
-        _isWrongStartShake = false;
-        _canChainFromSamePointer = false;
-        _strokeStartedByChain = fromChain;
-        _currentDragDistance = 0.0;
-        _lastPointerPos = touchPos;
-        _currentDrawingPoints.clear();
-        _currentDrawingPoints.add(startPx);
-        _coveredGuideIndices
-          ..clear()
-          ..add(0);
-        _highestReachedPointIndex = 0;
-      });
-      return true;
-    }
-
-    if (!fromChain) {
-      _triggerWrongStartShake();
-    }
-    return false;
-  }
-
-  void _triggerWrongStartShake() {
-    setState(() {
-      _mistakeCount++;
-      _isWrongStartShake = true;
-    });
-    Future.delayed(const Duration(milliseconds: 500), () {
-      if (mounted) setState(() => _isWrongStartShake = false);
-    });
-  }
-
-  void _onCanvasPointerDown(PointerDownEvent event, Size canvasSize) {
-    if (_activePointerId != null) return;
-    _activePointerId = event.pointer;
-    _canChainFromSamePointer = false;
-    _tryStartStrokeAt(event.localPosition, canvasSize, fromChain: false);
-  }
-
-  void _onCanvasPointerMove(PointerMoveEvent event, Size canvasSize) {
-    if (event.pointer != _activePointerId) return;
-    if (_isAllCompleted || _currentStrokeIndex >= _strokes.length) {
-      _canChainFromSamePointer = false;
-      return;
-    }
-
-    final touchPos = event.localPosition;
-
-    // إذا أنهى الطفل المقطع المتصل (مثل خط الاتصال ١ ← ٢) وواصل السحب مباشرة صعوداً من ٢ دون رفع إصبعه
-    if (!_isDrawing && _canChainFromSamePointer) {
-      if (!_tryStartStrokeAt(touchPos, canvasSize, fromChain: true)) {
-        return;
-      }
-    }
-    if (!_isDrawing) return;
-
-    final stroke = _strokes[_currentStrokeIndex];
-    final guidePx = stroke.pathPoints
-        .map((p) => Offset(p.dx * canvasSize.width, p.dy * canvasSize.height))
-        .toList();
-    if (guidePx.isEmpty) return;
-
-    if (_lastPointerPos != null) {
-      _currentDragDistance += (touchPos - _lastPointerPos!).distance;
-    }
-    _lastPointerPos = touchPos;
-
-    for (int i = 0; i < guidePx.length; i++) {
-      final target = guidePx[i];
-      if ((touchPos - target).distance <= 65.0) {
-        _coveredGuideIndices.add(i);
-        if (i > _highestReachedPointIndex) {
-          _highestReachedPointIndex = i;
-        }
-      }
-    }
-
-    setState(() {
-      _currentDrawingPoints.add(touchPos);
-    });
-
-    final distToEnd = (touchPos - guidePx.last).distance;
-    final minLoopPoints = guidePx.length >= 10 ? (guidePx.length * 0.45).floor() : 1;
-    final passedEnough = _coveredGuideIndices.length >= minLoopPoints;
-    if (passedEnough && (_highestReachedPointIndex >= guidePx.length - 1 || distToEnd <= 55.0)) {
-      _completeCurrentStroke(guidePx, fromDrag: true);
-    }
-  }
-
-  void _onCanvasPointerUp(PointerUpEvent event, Size canvasSize) {
-    if (event.pointer != _activePointerId) return;
-    _activePointerId = null;
-    _canChainFromSamePointer = false;
-    _lastPointerPos = null;
-
-    if (!_isDrawing || _currentStrokeIndex >= _strokes.length) return;
-
-    final stroke = _strokes[_currentStrokeIndex];
-    final guidePx = stroke.pathPoints
-        .map((p) => Offset(p.dx * canvasSize.width, p.dy * canvasSize.height))
-        .toList();
-
-    if (guidePx.isEmpty) return;
-
-    final double adaptiveThreshold = guidePx.length <= 3 ? 0.65 : 0.55;
-    final double coverage = _coveredGuideIndices.length / guidePx.length;
-
-    if (coverage >= adaptiveThreshold ||
-        _highestReachedPointIndex >= (guidePx.length / 2).floor() ||
-        guidePx.length <= 2) {
-      _completeCurrentStroke(guidePx, fromDrag: true);
-    } else {
-      // لم يكمل المقطع بشكل كافٍ -> إعادة المحاولة دون احتساب خطأ على مجرد لمس عابر عند الوصل
-      final countMistake = !(_strokeStartedByChain && _currentDragDistance < 16.0);
-      setState(() {
-        if (countMistake) _mistakeCount++;
-        _currentDrawingPoints.clear();
-        _coveredGuideIndices.clear();
-        _highestReachedPointIndex = 0;
-        _isDrawing = false;
-        _strokeStartedByChain = false;
-        _currentDragDistance = 0.0;
-      });
-    }
-  }
-
-  void _onCanvasPointerCancel(PointerCancelEvent event) {
-    if (event.pointer != _activePointerId) return;
-    _activePointerId = null;
-    _canChainFromSamePointer = false;
-    _lastPointerPos = null;
-    if (!_isDrawing) return;
-    setState(() {
-      _currentDrawingPoints.clear();
-      _coveredGuideIndices.clear();
-      _highestReachedPointIndex = 0;
-      _isDrawing = false;
-      _strokeStartedByChain = false;
-      _currentDragDistance = 0.0;
-    });
-  }
-
-  void _completeCurrentStroke(List<Offset> guidePx, {bool fromDrag = false}) {
-    setState(() {
-      _completedStrokePaths.add(List.from(guidePx));
-      _currentDrawingPoints.clear();
-      _coveredGuideIndices.clear();
-      _highestReachedPointIndex = 0;
-      _isDrawing = false;
-      _strokeStartedByChain = false;
-      _currentDragDistance = 0.0;
-      _currentStrokeIndex++;
-      _canChainFromSamePointer = fromDrag && _activePointerId != null && _currentStrokeIndex < _strokes.length;
-
-      if (_currentStrokeIndex >= _strokes.length) {
-        _isAllCompleted = true;
-        _earnedStars = _mistakeCount <= 1 ? 3 : (_mistakeCount <= 3 ? 2 : 1);
-        _saveStars(_earnedStars);
-        final encIdx = (_earnedStars % 3) + 1;
-        AudioService.instance.playSequenceAndWait(
-          [
-            const AudioClipSpec(
-              'audio/sfx/celebration.mp3',
-              channel: AudioChannel.sfx,
-            ),
-            AudioClipSpec(
-              'audio/common/encourage_$encIdx.mp3',
-              channel: AudioChannel.voice,
-            ),
-          ],
-          interruptCurrent: true,
-        );
-        if (widget.onComplete != null) {
-          widget.onComplete!();
-        }
-      } else {
-        AudioService.instance.playAsset(
-          'audio/sfx/correct.mp3',
-          channel: AudioChannel.sfx,
-          interruptCurrent: false,
-        );
-      }
-    });
-  }
-
-  static String _letterBadge(String letter) {
-    const letters = [
-      'أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص',
-      'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'هـ', 'و', 'ي'
-    ];
-    const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-    final normalizedLetter = letter == 'ه' ? 'هـ' : letter;
-    final idx = letters.indexOf(normalizedLetter);
-    final num = idx >= 0 ? idx + 1 : 1;
-    final arabicNum = num.toString().split('').map((d) => arabicDigits[int.parse(d)]).join();
-    return '$arabicNum / ٢٨';
-  }
-
   @override
   Widget build(BuildContext context) {
     final stroke = _currentStrokeIndex < _strokes.length
@@ -464,7 +250,7 @@ class _ArabicLetterTracingCanvasState extends State<ArabicLetterTracingCanvas>
                       children: List.generate(3, (i) {
                         return Icon(
                           i < _earnedStars ? Icons.star_rounded : Icons.star_outline_rounded,
-                          color: const Color(0xFFFFB300),
+                          color: AppSemanticColors.goldWarm,
                           size: 20,
                         );
                       }),
@@ -628,7 +414,7 @@ class _ArabicLetterTracingCanvasState extends State<ArabicLetterTracingCanvas>
                           fontWeight: FontWeight.bold,
                           color: _isAllCompleted
                               ? AppSemanticColors.greenDeep
-                              : (_isWrongStartShake ? Colors.red.shade700 : const Color(0xFF1B2A4A)),
+                              : (_isWrongStartShake ? Colors.red.shade700 : AppSemanticColors.navyInk),
                         ),
                       ),
                     ),

@@ -382,7 +382,7 @@ extension _UniversalMaddIntroView on _ManifestMaddViewState {
                   fontFamily: 'NotoNaskhArabic',
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF64748B),
+                  color: AppSemanticColors.slateTextMuted,
                 ),
               ),
               const SizedBox(height: 10),

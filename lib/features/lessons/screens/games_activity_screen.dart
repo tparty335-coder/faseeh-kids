@@ -82,7 +82,7 @@ class _GamesActivityScreenState extends ConsumerState<GamesActivityScreen> {
       emoji: '🎪',
       title: 'السيرك',
       subtitle: 'اضغط على الصورة التي بها حرف (أ)',
-      gradient: [Color(0xFFC62828), Color(0xFFEF9A9A)],
+      gradient: [AppSemanticColors.rubyDark, Color(0xFFEF9A9A)],
     ),
     _GameCard(
       type: _GameType.words,

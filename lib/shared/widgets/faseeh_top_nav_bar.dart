@@ -170,14 +170,14 @@ class FaseehTopNavBar extends StatelessWidget {
             compact: isCompact,
             isTablet: isTablet,
             fillColor: onColoredBackground
-                ? const Color(0xFFFDE047)
+                ? AppSemanticColors.brightYellow
                 : const Color(0xFFFFF8DC),
             borderColor: onColoredBackground
                 ? const Color(0xFFFACC15)
                 : AppSemanticColors.goldenAmber,
             lipColor: onColoredBackground
                 ? const Color(0xFFCA8A04)
-                : const Color(0xFFD97706),
+                : AppSemanticColors.amberMedium,
             foregroundColor: const Color(0xFF78350F),
             tooltip: homeLabel,
             onPressed: onHome ?? () => FaseehNavigation.goHome(context),
@@ -223,7 +223,7 @@ class FaseehTopNavBar extends StatelessWidget {
     if (titleAr == null || titleAr!.isEmpty) {
       return const SizedBox.shrink();
     }
-    final textColor = onColoredBackground ? Colors.white : const Color(0xFF1E293B);
+    final textColor = onColoredBackground ? Colors.white : AppSemanticColors.slateDark;
     final subColor = onColoredBackground
         ? Colors.white.withValues(alpha: 0.90)
         : AppSemanticColors.slateMuted;

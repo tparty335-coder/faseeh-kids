@@ -67,7 +67,7 @@ class _ManifestMaddViewState extends State<_ManifestMaddView> {
   Timer? _indicatorTimer;
   final Set<int> _visitedTabs = {0};
 
-  static const Color _navy = Color(0xFF1B2A4A);
+  static const Color _navy = AppSemanticColors.navyInk;
   static const Color _introColor = Color(0xFF6D28D9);
   static const String _maddDefAudio = 'audio/lessons/baa/sounds/baa_madd_def.mp3';
   static const String _maddTypesAudio = 'audio/lessons/taa/madd/taa_madd_types.mp3';
@@ -83,9 +83,9 @@ class _ManifestMaddViewState extends State<_ManifestMaddView> {
   static const List<String> _maddShortVowelNames = ['فَتْحَةٌ', 'ضَمَّةٌ', 'كَسْرَةٌ'];
   static const List<String> _maddShortAudioSuffix = ['fatha', 'damma', 'kasra'];
   static const List<Color> _maddColors = [
-    Color(0xFFDC2626),
-    Color(0xFF2563EB),
-    Color(0xFF059669),
+    AppSemanticColors.redSolid,
+    AppSemanticColors.royalBlue,
+    AppSemanticColors.emeraldDeep,
   ];
 
   static const Map<String, String> _shortAudioKey = {
@@ -251,7 +251,7 @@ class _ManifestMaddViewState extends State<_ManifestMaddView> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Container(
-        color: const Color(0xFFF8FAFC),
+        color: AppSemanticColors.slateSurface,
         child: Column(
           children: [
             Expanded(

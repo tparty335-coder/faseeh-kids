@@ -371,7 +371,7 @@ extension _UniversalStoryOverlays on _UniversalStoryStationState {
                 Color bg = Colors.white;
                 Color border = Colors.grey.shade300;
                 if ((isSelected && isCorrect) || (_interactionCompleted && isCorrect)) {
-                  bg = const Color(0xFFE8F5E9);
+                  bg = AppSemanticColors.mintTint;
                   border = AppSemanticColors.meadowGreen;
                 } else if (isSelected && !isCorrect) {
                   bg = const Color(0xFFFFEBEE);
@@ -419,7 +419,7 @@ extension _UniversalStoryOverlays on _UniversalStoryStationState {
                                         fontWeight: FontWeight.w900,
                                         color: isSelected && !isCorrect
                                             ? Colors.red.shade800
-                                            : const Color(0xFF1E293B),
+                                            : AppSemanticColors.slateDark,
                                       ),
                                     ),
                                   ],

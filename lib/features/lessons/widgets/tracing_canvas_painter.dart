@@ -18,9 +18,9 @@ class ArabicLetterTracingPainter extends CustomPainter {
   final bool isAllCompleted;
   final Color outlineColor;
 
-  static const Color _navyGuide = Color(0xFF1B2A4A);
+  static const Color _navyGuide = AppSemanticColors.navyInk;
   static const Color _goldStart = Color(0xFFFBBF24);
-  static const Color _goldBorder = Color(0xFFD97706);
+  static const Color _goldBorder = AppSemanticColors.amberMedium;
 
   ArabicLetterTracingPainter({
     required this.strokes,
@@ -179,7 +179,7 @@ class ArabicLetterTracingPainter extends CustomPainter {
       // رسم تلوين الطفل داخل القناع بـ BlendMode.srcIn
       canvas.saveLayer(layerBounds, Paint()..blendMode = BlendMode.srcIn);
       final fillColor = isAllCompleted
-          ? const Color(0xFF10B981).withValues(alpha: 0.85)
+          ? AppSemanticColors.emeraldAccent.withValues(alpha: 0.85)
           : outlineColor.withValues(alpha: 0.34);
 
       for (int i = 0; i < completedStrokePaths.length && i < strokes.length; i++) {
@@ -302,7 +302,7 @@ class ArabicLetterTracingPainter extends CustomPainter {
         canvas.drawCircle(
           startPx,
           r,
-          Paint()..color = isCurrent ? _goldStart : const Color(0xFFFDE047),
+          Paint()..color = isCurrent ? _goldStart : AppSemanticColors.brightYellow,
         );
         if (isCurrent) {
           canvas.drawCircle(

@@ -59,7 +59,7 @@ class _AvatarSelectionScreenState extends State<AvatarSelectionScreen> {
       fallbackEmoji: '🐪',
       label: 'جَمَل',
       title: 'الصبور',
-      gradient: [Color(0xFFD4A574), Color(0xFF8D6E63)],
+      gradient: [Color(0xFFD4A574), AppSemanticColors.cocoaBrown],
       auraColor: Color(0xFFD4A574),
     ),
     _AvatarOption(

@@ -682,7 +682,7 @@ class ArabicQuestionEngine {
         label: 'أَوَّلُ الْكَلِمَةِ',
         sublabel: '0', // رمز الموضع البصري (أول الكلمة يميناً) بدون كشف شكل الحرف!
         isCorrect: pos == 'start',
-        accentColor: const Color(0xFF0284C7),
+        accentColor: AppSemanticColors.skyAction,
       ),
       QuestionChoice(
         id: 'pos_middle',
@@ -765,7 +765,7 @@ class ArabicQuestionEngine {
         sublabel: 'فَتْحَةٌ',
         audioPath: spec.fathaAudioPath,
         isCorrect: chosen == 'fatha',
-        accentColor: const Color(0xFFDC2626),
+        accentColor: AppSemanticColors.redSolid,
       ),
       QuestionChoice(
         id: 'h_damma',
@@ -773,7 +773,7 @@ class ArabicQuestionEngine {
         sublabel: 'ضَمَّةٌ',
         audioPath: spec.dammaAudioPath,
         isCorrect: chosen == 'damma',
-        accentColor: const Color(0xFF2563EB),
+        accentColor: AppSemanticColors.royalBlue,
       ),
       QuestionChoice(
         id: 'h_kasra',
@@ -781,7 +781,7 @@ class ArabicQuestionEngine {
         sublabel: 'كَسْرَةٌ',
         audioPath: spec.kasraAudioPath,
         isCorrect: chosen == 'kasra',
-        accentColor: const Color(0xFF059669),
+        accentColor: AppSemanticColors.emeraldDeep,
       ),
     ];
 

@@ -54,7 +54,7 @@ extension _AssessmentHubInfiniteTab on _AssessmentHubScreenState {
         _buildFilterSection(
           context,
           stepNum: '٢',
-          accent: const Color(0xFFF97316),
+          accent: AppSemanticColors.orangeVivid,
           title: 'اخْتَرْ حَرْفًا مُحَدَّدًا (اخْتِيَارِيٌّ):',
           child: Wrap(
             spacing: isCompact ? 6 : 8,
@@ -88,7 +88,7 @@ extension _AssessmentHubInfiniteTab on _AssessmentHubScreenState {
                     decoration: BoxDecoration(
                       color: selected
                           ? PlayfulPalette.ocean
-                          : const Color(0xFFF8FAFC),
+                          : AppSemanticColors.slateSurface,
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
                         color: selected
@@ -281,7 +281,7 @@ extension _AssessmentHubInfiniteTab on _AssessmentHubScreenState {
         duration: const Duration(milliseconds: 160),
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
         decoration: BoxDecoration(
-          color: selected ? color : const Color(0xFFF8FAFC),
+          color: selected ? color : AppSemanticColors.slateSurface,
           borderRadius: BorderRadius.circular(15),
           border: Border.all(
             color: selected

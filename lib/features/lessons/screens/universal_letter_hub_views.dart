@@ -54,7 +54,7 @@ extension _UniversalLetterHubViews on _UniversalLetterHubScreenState {
                   shape: BoxShape.circle,
                   color: const Color(0xFFFFF8E1),
                   border: Border.all(
-                    color: const Color(0xFFFFB300),
+                    color: AppSemanticColors.goldWarm,
                     width: 2.5,
                   ),
                   boxShadow: const [
@@ -236,7 +236,7 @@ extension _UniversalLetterHubViews on _UniversalLetterHubScreenState {
                     color: const Color(0xFFFFF8E1),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: const Color(0xFFFFB300).withValues(alpha: 0.6),
+                      color: AppSemanticColors.goldWarm.withValues(alpha: 0.6),
                     ),
                   ),
                   child: Text(

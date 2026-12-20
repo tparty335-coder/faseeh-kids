@@ -11,6 +11,7 @@ import 'package:faseeh_kids/features/games/widgets/universal_game_bottom_bar.dar
 import 'package:faseeh_kids/features/games/widgets/word_coloring_canvas.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/core/widgets/faseeh_asset_image.dart';
+import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 part 'generic_coloring_views.dart';
 
 /// لعبة التلوين الموحّدة — تُغذَّى بالكامل من LetterUnitManifest
@@ -37,7 +38,7 @@ class _GenericColoringGameState extends State<GenericColoringGame> {
     Color(0xFFDC15C3),
     Color(0xFFFDD835),
     Color(0xFFFB8C00),
-    Color(0xFFC2185B),
+    AppSemanticColors.berryPink,
     Color(0xFF00ACC1),
   ];
 

@@ -454,7 +454,7 @@ class _BaaWordsStationState extends State<BaaWordsStation> {
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: active
-                              ? const Color(0xFFC2185B)
+                              ? AppSemanticColors.berryPink
                               : Colors.pink.shade200,
                           width: 2,
                         ),
@@ -466,7 +466,7 @@ class _BaaWordsStationState extends State<BaaWordsStation> {
                             fontFamily: 'NotoNaskhArabic',
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            color: active ? Colors.white : const Color(0xFFC2185B),
+                            color: active ? Colors.white : AppSemanticColors.berryPink,
                           ),
                         ),
                       ),
