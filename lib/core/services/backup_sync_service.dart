@@ -37,6 +37,28 @@ class BackupSyncService {
   /// Optional future cloud adapter (null in offline-only mode).
   static CloudSyncAdapter? cloudAdapter;
 
+  /// Pre-restore safety snapshot captured immediately before clearing local boxes.
+  /// Allows instant one-tap Undo after a cloud restore and automatic rollback on failure.
+  static String? lastPreRestoreSnapshot;
+
+  /// Validates format and FNV-1a checksum without mutating local Hive boxes.
+  static bool isBackupValid(String raw) {
+    try {
+      final wrapper = jsonDecode(raw.trim());
+      if (wrapper is! Map<String, dynamic>) return false;
+      final payloadStr = wrapper['payload'];
+      final expectedSum = wrapper['checksum'];
+      if (payloadStr is! String || expectedSum is! String) return false;
+      if (checksumHex(payloadStr) != expectedSum) return false;
+      final payload = jsonDecode(payloadStr);
+      return payload is Map<String, dynamic> &&
+          payload['app'] == 'com.faseeh.kids' &&
+          payload['boxes'] is Map;
+    } on FormatException {
+      return false;
+    }
+  }
+
   /// Deterministic FNV-1a 32-bit hex digest for corruption detection.
   static String checksumHex(String input) {
     int hash = 0x811c9dc5;
@@ -79,8 +101,12 @@ class BackupSyncService {
     });
   }
 
-  /// Validates checksum & schema, then restores all family Hive boxes atomically.
-  static Future<BackupRestoreStatus> restoreFromBackupJson(String raw) async {
+  /// Validates checksum & schema, captures a safety snapshot, then restores all
+  /// family Hive boxes with automatic rollback if any write fails midway.
+  static Future<BackupRestoreStatus> restoreFromBackupJson(
+    String raw, {
+    bool captureSafetySnapshot = true,
+  }) async {
     try {
       final wrapper = jsonDecode(raw.trim());
       if (wrapper is! Map<String, dynamic>) {
@@ -102,6 +128,58 @@ class BackupSyncService {
         return BackupRestoreStatus.invalidFormat;
       }
 
+      String? rollbackJson;
+      if (captureSafetySnapshot) {
+        rollbackJson = exportBackupJson();
+      }
+
+      final boxes = payload['boxes'] as Map;
+      try {
+        for (final name in _boxNames) {
+          final rawEntries = boxes[name];
+          if (rawEntries is! Map || !Hive.isBoxOpen(name)) continue;
+          final box = Hive.box(name);
+          await box.clear();
+          for (final entry in rawEntries.entries) {
+            await box.put(entry.key.toString(), entry.value);
+          }
+        }
+        if (captureSafetySnapshot) {
+          lastPreRestoreSnapshot = rollbackJson;
+        }
+        return BackupRestoreStatus.success;
+      } catch (e, stack) {
+        AppErrorReporter.reportNonFatal(e, stack, reason: 'backup_restore_rollback');
+        if (rollbackJson != null) {
+          await _applySnapshotRaw(rollbackJson);
+        }
+        return BackupRestoreStatus.ioError;
+      }
+    } on FormatException {
+      return BackupRestoreStatus.invalidFormat;
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'backup_restore');
+      return BackupRestoreStatus.ioError;
+    }
+  }
+
+  /// Restores the safety snapshot taken right before the latest restore.
+  static Future<BackupRestoreStatus> restoreLastSafetySnapshot() async {
+    final snap = lastPreRestoreSnapshot;
+    if (snap == null || snap.isEmpty) {
+      return BackupRestoreStatus.invalidFormat;
+    }
+    final status = await restoreFromBackupJson(snap, captureSafetySnapshot: false);
+    if (status == BackupRestoreStatus.success) {
+      lastPreRestoreSnapshot = null;
+    }
+    return status;
+  }
+
+  static Future<void> _applySnapshotRaw(String raw) async {
+    try {
+      final wrapper = jsonDecode(raw) as Map<String, dynamic>;
+      final payload = jsonDecode(wrapper['payload'] as String) as Map<String, dynamic>;
       final boxes = payload['boxes'] as Map;
       for (final name in _boxNames) {
         final rawEntries = boxes[name];
@@ -112,12 +190,8 @@ class BackupSyncService {
           await box.put(entry.key.toString(), entry.value);
         }
       }
-      return BackupRestoreStatus.success;
-    } on FormatException {
-      return BackupRestoreStatus.invalidFormat;
     } catch (e, stack) {
-      AppErrorReporter.reportNonFatal(e, stack, reason: 'backup_restore');
-      return BackupRestoreStatus.ioError;
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'backup_rollback_failed');
     }
   }
 

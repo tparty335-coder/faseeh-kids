@@ -7,6 +7,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:faseeh_kids/core/l10n/parent_strings.dart';
 import 'package:faseeh_kids/core/theme/app_colors.dart';
 import 'package:faseeh_kids/core/utils/constants.dart';
+import 'package:faseeh_kids/core/services/parent_gate_session.dart';
 import 'package:faseeh_kids/core/router/app_router.dart';
 import 'package:faseeh_kids/core/utils/responsive.dart';
 import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
@@ -132,7 +133,12 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
     
     if (input.length == answer.toString().length) {
       if (int.tryParse(input) == answer) {
-        context.go(widget.targetRoute ?? AppRouter.parentDashboard);
+        ParentGateSession.unlock();
+        final safeTarget = ParentGateSession.sanitizeTarget(
+          widget.targetRoute,
+          fallback: AppRouter.parentDashboard,
+        );
+        context.go(safeTarget);
       } else {
         _handleFailure();
       }

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:faseeh_kids/core/services/parent_gate_session.dart';
 import 'package:faseeh_kids/core/utils/age_group.dart';
 
 // ─── Onboarding Screens ───
@@ -151,11 +152,27 @@ class AppRouter {
     );
   }
 
+  /// Protected routes that always require an active [ParentGateSession].
+  static const Set<String> _gatedRoutes = {
+    parentDashboard,
+    progressReport,
+  };
+
   /// The GoRouter configuration
   static final GoRouter router = GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: splash,
     debugLogDiagnostics: kDebugMode,
+    redirect: (context, state) {
+      final loc = state.matchedLocation;
+      if (_gatedRoutes.contains(loc) && !ParentGateSession.isUnlocked) {
+        final safeTarget = Uri.encodeComponent(
+          ParentGateSession.sanitizeTarget(state.uri.toString(), fallback: parentDashboard),
+        );
+        return '$parentGate?target=$safeTarget';
+      }
+      return null;
+    },
     errorBuilder: (context, state) => const OasisMapScreen(),
     routes: [
       // ─── Onboarding Flow ───
@@ -295,7 +312,12 @@ class AppRouter {
         path: parentGate,
         name: 'parentGate',
         pageBuilder: (context, state) {
-          final targetRoute = state.extra is String ? state.extra as String : null;
+          final queryTarget = state.uri.queryParameters['target'];
+          final extraTarget = state.extra is String ? state.extra as String : null;
+          final targetRoute = ParentGateSession.sanitizeTarget(
+            queryTarget ?? extraTarget,
+            fallback: parentDashboard,
+          );
           return _slideTransition(
             state: state,
             child: ParentGateScreen(targetRoute: targetRoute),

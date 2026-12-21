@@ -492,10 +492,39 @@ class ParentStrings {
         );
       case 'no-backup':
         return _pick('لا توجد نسخة سحابية محفوظة بعد.', 'No cloud backup found yet.', 'Aucune sauvegarde cloud.');
+      case 'backup-too-large':
+        return _pick(
+          'حجم النسخة الاحتياطية تجاوز الحد المسموح (900KB).',
+          'Backup exceeds the 900KB cloud limit.',
+          'La sauvegarde dépasse la limite de 900 Ko.',
+        );
       default:
         return _pick('حدث خطأ أثناء المصادقة ($code).', 'Authentication error ($code).', 'Erreur ($code).');
     }
   }
+
+  String get cloudRestoreConfirmTitle => _pick(
+        'استبدال البيانات المحلية؟',
+        'Replace local data?',
+        'Remplacer les données locales ?',
+      );
+  String get cloudRestoreConfirmBody => _pick(
+        'سيتم استبدال جميع ملفات الأطفال والتقدّم والإعدادات على هذا الجهاز بالنسخة السحابية. سيتم حفظ لقطة تراجع مؤقتة.',
+        'All child profiles, progress, and settings on this device will be replaced by the cloud backup. A temporary undo snapshot will be saved.',
+        'Tous les profils et progrès locaux seront remplacés par la sauvegarde cloud. Une annulation temporaire sera conservée.',
+      );
+  String get cloudRestoreConfirmAction => _pick('استعادة واستبدال', 'Restore & replace', 'Restaurer');
+  String get cloudRestoreUndo => _pick('تراجع', 'Undo', 'Annuler');
+  String get cloudRestoreUndoneSnack => _pick(
+        'تم التراجع واستعادة البيانات السابقة.',
+        'Restored your previous local data.',
+        'Données précédentes restaurées.',
+      );
+  String get cloudDeleteReauthPrompt => _pick(
+        'أدخل كلمة مرور الحساب السحابي لتأكيد حذف الحساب والنسخة السحابية نهائياً:',
+        'Enter your parent account password to permanently delete the cloud account and backup:',
+        'Entrez votre mot de passe pour supprimer définitivement le compte cloud :',
+      );
 }
 
 final parentStringsProvider = Provider<ParentStrings>((ref) {

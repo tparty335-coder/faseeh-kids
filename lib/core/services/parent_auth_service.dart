@@ -1,11 +1,58 @@
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:faseeh_kids/core/services/backup_sync_service.dart';
 import 'package:faseeh_kids/core/services/firestore_cloud_sync_adapter.dart';
 import 'package:faseeh_kids/core/services/sync_queue_service.dart';
 import 'package:faseeh_kids/core/utils/app_error_reporter.dart';
+
+/// Minimal testable seam wrapping Firebase Auth + Firestore backup deletion.
+/// Allows thorough unit testing of re-auth ordering and failure handling with fakes.
+abstract class CloudAccountBackend {
+  String? get currentUid;
+  String? get currentEmail;
+  Future<void> reauthenticateWithPassword(String password);
+  Future<void> deleteBackupDoc(String uid);
+  Future<void> deleteAuthUser();
+}
+
+class _FirebaseCloudAccountBackend implements CloudAccountBackend {
+  @override
+  String? get currentUid =>
+      Firebase.apps.isEmpty ? null : FirebaseAuth.instance.currentUser?.uid;
+
+  @override
+  String? get currentEmail =>
+      Firebase.apps.isEmpty ? null : FirebaseAuth.instance.currentUser?.email;
+
+  @override
+  Future<void> reauthenticateWithPassword(String password) async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || user.email == null) {
+      throw FirebaseAuthException(code: 'user-not-found');
+    }
+    final cred = EmailAuthProvider.credential(
+      email: user.email!,
+      password: password,
+    );
+    await user.reauthenticateWithCredential(cred);
+  }
+
+  @override
+  Future<void> deleteBackupDoc(String uid) =>
+      FirestoreCloudSyncAdapter(uid: uid).deleteSnapshot();
+
+  @override
+  Future<void> deleteAuthUser() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      throw FirebaseAuthException(code: 'user-not-found');
+    }
+    await user.delete();
+  }
+}
 
 class ParentAuthState {
   final String? uid;
@@ -55,6 +102,13 @@ class ParentAuthNotifier extends Notifier<ParentAuthState> {
 
   static bool get _isFirebaseReady => Firebase.apps.isNotEmpty;
 
+  /// Test seam for verifying fail-closed deletion without live Firebase.
+  @visibleForTesting
+  static CloudAccountBackend? debugBackendOverride;
+
+  static CloudAccountBackend get _backend =>
+      debugBackendOverride ?? _FirebaseCloudAccountBackend();
+
   /// Attaches [FirestoreCloudSyncAdapter] automatically on app startup if a
   /// parent session already exists, and performs a best-effort dirty flush.
   static Future<void> bootstrapOnStartup() async {
@@ -71,23 +125,43 @@ class ParentAuthNotifier extends Notifier<ParentAuthState> {
     }
   }
 
-  /// Deletes the signed-in parent's Firestore backup and Firebase Auth account.
-  /// Safe no-op when signed out or offline; reports non-fatal errors otherwise.
-  static Future<String?> deleteRemoteAccountAndBackup() async {
-    if (!_isFirebaseReady) return null;
+  /// Safely deletes the signed-in parent's cloud backup and Firebase Auth account.
+  ///
+  /// Ordering (prevents orphaned Auth accounts or silently lost backups):
+  /// 1. If a parent is signed in, requires [currentPassword] and re-authenticates
+  ///    BEFORE deleting any Firestore document (eliminates `requires-recent-login`
+  ///    after backup removal).
+  /// 2. Deletes `parent_backups/{uid}`.
+  /// 3. Deletes the Firebase Auth user and returns `null` ONLY on full success.
+  ///    On ANY failure, returns a non-null error code so callers MUST keep local
+  ///    data intact instead of falsely showing "deleted".
+  static Future<String?> deleteRemoteAccountAndBackup({
+    String? currentPassword,
+  }) async {
+    final backend = _backend;
+    final uid = backend.currentUid;
+    if (uid == null || uid.isEmpty) return null;
+
+    if (currentPassword == null || currentPassword.isEmpty) {
+      return 'requires-recent-login';
+    }
+
     try {
-      final user = FirebaseAuth.instance.currentUser;
-      if (user == null) return null;
-      final adapter = FirestoreCloudSyncAdapter(uid: user.uid);
-      try {
-        await adapter.deleteSnapshot();
-      } catch (e, stack) {
-        AppErrorReporter.reportNonFatal(e, stack, reason: 'cloud_backup_delete');
-      }
-      await user.delete();
+      await backend.reauthenticateWithPassword(currentPassword);
+    } on FirebaseAuthException catch (e) {
+      return e.code;
+    } catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'parent_reauth_delete');
+      return 'unknown';
+    }
+
+    try {
+      await backend.deleteBackupDoc(uid);
+      await backend.deleteAuthUser();
       BackupSyncService.cloudAdapter = null;
       return null;
-    } on FirebaseAuthException catch (e) {
+    } on FirebaseAuthException catch (e, stack) {
+      AppErrorReporter.reportNonFatal(e, stack, reason: 'parent_auth_delete');
       return e.code;
     } catch (e, stack) {
       AppErrorReporter.reportNonFatal(e, stack, reason: 'parent_auth_delete');
@@ -193,13 +267,21 @@ class ParentAuthNotifier extends Notifier<ParentAuthState> {
       );
       final user = cred.user;
       if (user != null) {
-        BackupSyncService.cloudAdapter =
-            FirestoreCloudSyncAdapter(uid: user.uid);
-        await SyncQueueService.flushIfReady();
-        // Ensure initial snapshot is pushed even if no dirty scopes existed yet.
-        if (SyncQueueService.lastSyncedAtIso() == null) {
-          await FirestoreCloudSyncAdapter(uid: user.uid)
-              .pushSnapshot(BackupSyncService.exportBackupJson());
+        final adapter = FirestoreCloudSyncAdapter(uid: user.uid);
+        BackupSyncService.cloudAdapter = adapter;
+        try {
+          await SyncQueueService.flushIfReady(adapter: adapter);
+          if (SyncQueueService.lastSyncedAtIso() == null) {
+            await adapter.pushSnapshot(BackupSyncService.exportBackupJson());
+          }
+        } on StateError catch (e) {
+          state = state.copyWith(
+            uid: user.uid,
+            email: user.email,
+            isBusy: false,
+            errorCode: e.message,
+          );
+          return true;
         }
       }
       state = state.copyWith(
@@ -244,6 +326,12 @@ class ParentAuthNotifier extends Notifier<ParentAuthState> {
     try {
       final adapter = FirestoreCloudSyncAdapter(uid: state.uid!);
       BackupSyncService.cloudAdapter = adapter;
+      final payload = BackupSyncService.exportBackupJson();
+      if (FirestoreCloudSyncAdapter.measurePayloadBytes(payload) >
+          FirestoreCloudSyncAdapter.maxPayloadBytes) {
+        state = state.copyWith(isBusy: false, errorCode: 'backup-too-large');
+        return false;
+      }
       if (SyncQueueService.pendingCount > 0) {
         final ok = await SyncQueueService.flushIfReady(adapter: adapter);
         state = state.copyWith(
@@ -254,7 +342,7 @@ class ParentAuthNotifier extends Notifier<ParentAuthState> {
         );
         return ok;
       }
-      await adapter.pushSnapshot(BackupSyncService.exportBackupJson());
+      await adapter.pushSnapshot(payload);
       state = state.copyWith(
         isBusy: false,
         pendingCount: 0,
@@ -262,6 +350,9 @@ class ParentAuthNotifier extends Notifier<ParentAuthState> {
         clearError: true,
       );
       return true;
+    } on StateError catch (e) {
+      state = state.copyWith(isBusy: false, errorCode: e.message);
+      return false;
     } catch (e, stack) {
       AppErrorReporter.reportNonFatal(e, stack, reason: 'parent_sync_now');
       state = state.copyWith(isBusy: false, errorCode: 'sync-failed');
@@ -281,7 +372,10 @@ class ParentAuthNotifier extends Notifier<ParentAuthState> {
         state = state.copyWith(isBusy: false, errorCode: 'no-backup');
         return BackupRestoreStatus.invalidFormat;
       }
-      final status = await BackupSyncService.restoreFromBackupJson(payload);
+      final status = await BackupSyncService.restoreFromBackupJson(
+        payload,
+        captureSafetySnapshot: true,
+      );
       state = state.copyWith(
         isBusy: false,
         pendingCount: SyncQueueService.pendingCount,

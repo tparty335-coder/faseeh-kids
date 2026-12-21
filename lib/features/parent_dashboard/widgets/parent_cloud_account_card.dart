@@ -111,10 +111,15 @@ class ParentCloudAccountCard extends ConsumerWidget {
                       : () async {
                           final ok = await notifier.syncNow();
                           if (context.mounted) {
+                            final err = ref.read(parentAuthProvider).errorCode;
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(
-                                  ok ? s.cloudSyncedSnack : s.cloudSyncFailSnack,
+                                  ok
+                                      ? s.cloudSyncedSnack
+                                      : (err == 'backup-too-large'
+                                          ? s.cloudAuthError(err!)
+                                          : s.cloudSyncFailSnack),
                                 ),
                               ),
                             );
@@ -131,6 +136,35 @@ class ParentCloudAccountCard extends ConsumerWidget {
                   onPressed: auth.isBusy
                       ? null
                       : () async {
+                          final confirmed = await showDialog<bool>(
+                            context: context,
+                            builder: (ctx) => Directionality(
+                              textDirection: s.isRtl ? TextDirection.rtl : TextDirection.ltr,
+                              child: AlertDialog(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(18),
+                                ),
+                                title: Text(s.cloudRestoreConfirmTitle),
+                                content: Text(s.cloudRestoreConfirmBody),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () => Navigator.of(ctx).pop(false),
+                                    child: Text(s.cancel),
+                                  ),
+                                  ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: AppSemanticColors.skyDeep,
+                                      foregroundColor: Colors.white,
+                                    ),
+                                    onPressed: () => Navigator.of(ctx).pop(true),
+                                    child: Text(s.cloudRestoreConfirmAction),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                          if (confirmed != true) return;
+
                           final status = await notifier.restoreFromCloud();
                           if (status == BackupRestoreStatus.success) {
                             ref
@@ -140,6 +174,8 @@ class ParentCloudAccountCard extends ConsumerWidget {
                           }
                           if (context.mounted) {
                             final err = ref.read(parentAuthProvider).errorCode;
+                            final canUndo = status == BackupRestoreStatus.success &&
+                                BackupSyncService.lastPreRestoreSnapshot != null;
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(
@@ -149,6 +185,33 @@ class ParentCloudAccountCard extends ConsumerWidget {
                                           ? s.cloudAuthError(err)
                                           : s.backupInvalidSnack),
                                 ),
+                                action: canUndo
+                                    ? SnackBarAction(
+                                        label: s.cloudRestoreUndo,
+                                        onPressed: () async {
+                                          final undoStatus = await BackupSyncService
+                                              .restoreLastSafetySnapshot();
+                                          if (undoStatus ==
+                                              BackupRestoreStatus.success) {
+                                            ref
+                                                .read(childProfilesManagerProvider
+                                                    .notifier)
+                                                .reloadAfterFullClear();
+                                            ref.invalidate(parentLocaleProvider);
+                                            if (context.mounted) {
+                                              ScaffoldMessenger.of(context)
+                                                  .showSnackBar(
+                                                SnackBar(
+                                                  content: Text(
+                                                    s.cloudRestoreUndoneSnack,
+                                                  ),
+                                                ),
+                                              );
+                                            }
+                                          }
+                                        },
+                                      )
+                                    : null,
                               ),
                             );
                           }

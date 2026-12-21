@@ -123,9 +123,10 @@
   <h2>٢. Firebase Crashlytics &amp; Firebase Analytics (وضع حماية الأطفال)</h2>
   <p>
     يستخدم التطبيق <strong>Firebase Crashlytics</strong> لرصد الأعطال التقنية،
-    و<strong>Firebase Analytics</strong> لقياس أحداث استخدام مجمّعة ومجهولة الهوية (مثل إتمام درس أو شاشة الدفع)
+    و<strong>Firebase Analytics</strong> لقياس أحداث استخدام مجمّعة ومجهولة الهوية (باستخدام معرّف تثبيت Firebase/App Instance ID مجهول دون معرّف إعلانات)
     لتحسين جودة المنهج التعليمي فقط. تم صراحةً <strong>حذف صلاحية معرّف الإعلانات (<code>AD_ID</code>)</strong>
-    وتعطيل <code>SSAID</code> وتخزين الإعلانات وإشارات التخصيص الإعلاني بالكامل.
+    وأذونات <code>ACCESS_ADSERVICES_*</code> وتعطيل <code>SSAID</code> وتخزين الإعلانات وإشارات التخصيص الإعلاني بالكامل،
+    ولا يبدأ التجميع إلا بعد ضبط قيود الموافقة الصارمة برمجياً.
     لا تحتوي هذه التقارير على اسم الطفل أو صوته أو أي معرّف شخصي.
     يخضع هذا الاستخدام لـ
     <a href="https://policies.google.com/privacy" target="_blank">سياسة خصوصية Google</a>.
@@ -136,9 +137,10 @@
   <p>
     خلف <strong>بوابة الآباء فقط</strong>، يمكن لولي الأمر اختيارياً إنشاء حساب باستخدام بريده الإلكتروني عبر
     <strong>Firebase Authentication</strong> لحفظ نسخة احتياطية من تقدّم أبنائه واستعادتها على جهاز آخر عبر
-    <strong>Cloud Firestore</strong>. تُقيَّد قواعد الوصول بحيث لا يمكن قراءة أو كتابة أو حذف النسخة
+    <strong>Cloud Firestore</strong> (تشمل النسخة الاسم الرمزي للطفل وفئته العمرية وتقدّمه وإعداداته). تُقيَّد قواعد الوصول بحيث لا يمكن قراءة أو كتابة أو حذف النسخة
     إلا من الحساب المالك لها (<code>parent_backups/{uid}</code>)، وتُحذف النسخة وحساب ولي الأمر نهائياً عند
-    اختيار «حذف جميع البيانات» من لوحة الآباء.
+    اختيار «حذف جميع البيانات» من لوحة الآباء (بعد إعادة إدخال كلمة المرور) أو عبر
+    <a href="delete-account.html">صفحة طلب حذف الحساب</a>.
   </p>
 
   <!-- 4 -->
@@ -168,11 +170,11 @@
   <!-- 6 -->
   <h2>٦. خصوصية الأطفال — COPPA &amp; Google Play Families</h2>
   <div class="highlight">
-    <span class="badge">✅ COPPA Compliant</span>
-    <span class="badge">✅ Google Play Families</span>
-    <span class="badge">✅ لا إعلانات</span>
-    <span class="badge">✅ بدون AD_ID</span>
-    <span class="badge">✅ لا بيع أو مشاركة إعلانية</span>
+    <span class="badge">مصمَّم وفق مبادئ COPPA</span>
+    <span class="badge">Google Play Families</span>
+    <span class="badge">لا إعلانات</span>
+    <span class="badge">بدون AD_ID</span>
+    <span class="badge">لا بيع أو مشاركة إعلانية</span>
   </div>
   <ul>
     <li>لا نجمع بيانات شخصية من الأطفال دون موافقة ولي الأمر.</li>
@@ -194,6 +196,7 @@
     تُحفظ البيانات محلياً على الجهاز (وإذا فعّل ولي الأمر الحساب السحابي، تُحفظ نسخة احتياطية مشفّرة أثناء النقل
     داخل Cloud Firestore لحسابه فقط). يمكن حذف جميع البيانات المحلية والنسخة السحابية وحساب ولي الأمر في أي وقت عبر:
     <strong>لوحة تحكم الآباء ← حذف جميع البيانات</strong> داخل التطبيق،
+    أو عبر <a href="delete-account.html">صفحة طلب حذف الحساب على الويب</a>،
     أو عبر التواصل معنا على البريد أدناه.
   </p>
 
@@ -222,13 +225,13 @@
     </p>
     <ul>
       <li>Learning data (child nickname, age group, learning progress) is stored <strong>locally on device</strong> and is only synced to the cloud if a parent optionally signs in behind the Parental Gate.</li>
-      <li>We use <strong>Firebase Crashlytics</strong> for anonymous crash reporting and <strong>Firebase Analytics</strong> in strict Families-safe mode (aggregated funnel events only, with <code>AD_ID</code> permission removed and <code>SSAID</code>, ad storage, ad user data, and ad personalization signals explicitly disabled).</li>
-      <li>We optionally use <strong>Firebase Authentication</strong> (parent email only) and <strong>Cloud Firestore</strong> for parent-owned family backups scoped strictly to <code>parent_backups/{uid}</code>. Parents can delete both their cloud backup and auth account in-app at any time via <em>Parent Dashboard → Reset all data</em>.</li>
+      <li>We use <strong>Firebase Crashlytics</strong> for anonymous crash reporting and <strong>Firebase Analytics</strong> in strict Families-safe mode (aggregated funnel events using an anonymous App Instance ID only, with <code>AD_ID</code> and <code>ACCESS_ADSERVICES_*</code> permissions removed, <code>SSAID</code>/ad storage/ad user data/ad personalization disabled, and auto-collection disabled in manifest until consent flags are applied).</li>
+      <li>We optionally use <strong>Firebase Authentication</strong> (parent email only) and <strong>Cloud Firestore</strong> for parent-owned family backups (child nicknames, age groups, learning progress, settings) scoped strictly to <code>parent_backups/{uid}</code>. Parents can delete both their cloud backup and auth account in-app via <em>Parent Dashboard → Reset all data</em> (with password re-authentication) or via our <a href="delete-account.html">Account Deletion page</a>.</li>
       <li>We use <strong>RevenueCat (<code>purchases_flutter</code>)</strong> strictly to validate subscriptions and restore purchases via Google Play using an anonymous app user ID and purchase tokens — never for ads, behavioral profiling, or data resale.</li>
       <li>No microphone, camera, location, or advertising ID permissions are requested.</li>
       <li>No third-party ads or behavioral tracking/advertising SDKs of any kind.</li>
-      <li>All subscription, cloud account, and parental settings are protected behind an adult-level <strong>Parental Gate</strong>.</li>
-      <li>Fully compliant with <strong>COPPA</strong> and <strong>Google Play Families Policy</strong>.</li>
+      <li>All subscription, cloud account, and parental settings are protected behind an adult-level <strong>Parental Gate</strong> enforced at the router level.</li>
+      <li>Designed to align with <strong>COPPA</strong> principles and <strong>Google Play Families Policy</strong>.</li>
       <li>Contact: <strong>lingobanana0@gmail.com</strong></li>
     </ul>
   </div>

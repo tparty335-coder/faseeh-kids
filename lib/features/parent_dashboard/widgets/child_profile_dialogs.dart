@@ -190,44 +190,109 @@ class ChildProfileDialogs {
     WidgetRef ref,
     ParentStrings s,
   ) async {
-    final confirmed = await showDialog<bool>(
+    final isSignedIn = ref.read(parentAuthProvider).isSignedIn;
+    final pwCtrl = TextEditingController();
+    bool obscure = true;
+    String? inlineError;
+
+    final passwordResult = await showDialog<String?>(
       context: context,
-      builder: (ctx) => Directionality(
-        textDirection: s.isRtl ? TextDirection.rtl : TextDirection.ltr,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-          title: Text(
-            s.deleteDialogTitle,
-            style: const TextStyle(
-              fontFamily: 'NotoNaskhArabic',
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          content: Text(
-            s.deleteDialogBody,
-            style: const TextStyle(fontFamily: 'NotoNaskhArabic'),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(false),
-              child: Text(s.cancel),
-            ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppSemanticColors.redDeep,
-                foregroundColor: Colors.white,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setState) => Directionality(
+          textDirection: s.isRtl ? TextDirection.rtl : TextDirection.ltr,
+          child: AlertDialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            title: Text(
+              s.deleteDialogTitle,
+              style: const TextStyle(
+                fontFamily: 'NotoNaskhArabic',
+                fontWeight: FontWeight.bold,
               ),
-              onPressed: () => Navigator.of(ctx).pop(true),
-              child: Text(s.confirmDeleteAll),
             ),
-          ],
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    s.deleteDialogBody,
+                    style: const TextStyle(fontFamily: 'NotoNaskhArabic'),
+                  ),
+                  if (isSignedIn) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      s.cloudDeleteReauthPrompt,
+                      style: const TextStyle(
+                        fontFamily: 'NotoNaskhArabic',
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: pwCtrl,
+                      obscureText: obscure,
+                      decoration: InputDecoration(
+                        labelText: s.cloudPasswordLabel,
+                        errorText: inlineError,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            obscure
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                          ),
+                          onPressed: () => setState(() => obscure = !obscure),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop(null),
+                child: Text(s.cancel),
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppSemanticColors.redDeep,
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: () {
+                  if (isSignedIn && pwCtrl.text.isEmpty) {
+                    setState(() => inlineError = s.cloudShortPassword);
+                    return;
+                  }
+                  Navigator.of(ctx).pop(isSignedIn ? pwCtrl.text : '');
+                },
+                child: Text(s.confirmDeleteAll),
+              ),
+            ],
+          ),
         ),
       ),
     );
+    pwCtrl.dispose();
 
-    if (confirmed != true) return;
+    if (passwordResult == null) return;
 
-    await ParentAuthNotifier.deleteRemoteAccountAndBackup();
+    // Fail-closed: if a Firebase account is signed in, remote deletion MUST succeed
+    // (after password re-auth) before local Hive data is cleared.
+    final remoteErr = await ParentAuthNotifier.deleteRemoteAccountAndBackup(
+      currentPassword: isSignedIn ? passwordResult : null,
+    );
+    if (remoteErr != null) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(s.cloudAuthError(remoteErr))),
+        );
+      }
+      return;
+    }
 
     try {
       for (final boxName in [

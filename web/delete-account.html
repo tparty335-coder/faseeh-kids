@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حذف الحساب والبيانات — فصيح الصغار (Faseeh Kids)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: #f7fcf4;
+      color: #222;
+      line-height: 1.9;
+      padding: 0 16px;
+    }
+    header {
+      background: linear-gradient(135deg, #2e7d32, #0f766e);
+      color: #fff;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    header h1 { font-size: 1.85rem; margin-bottom: 6px; }
+    .container { max-width: 800px; margin: 0 auto; padding: 28px 20px 56px; }
+    h2 {
+      color: #2e7d32;
+      font-size: 1.18rem;
+      margin: 26px 0 10px;
+      border-right: 4px solid #0f766e;
+      padding-right: 12px;
+    }
+    p, li { font-size: 1rem; color: #333; margin-bottom: 8px; }
+    ul, ol { padding-right: 24px; }
+    .box {
+      background: #edf9ee;
+      border-right: 4px solid #2e7d32;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 16px 0;
+    }
+    .en {
+      direction: ltr;
+      text-align: left;
+    }
+    .en h2 { border-right: none; border-left: 4px solid #0f766e; padding-right: 0; padding-left: 12px; }
+    .en ul, .en ol { padding-right: 0; padding-left: 24px; }
+    a { color: #0f766e; font-weight: 600; }
+    hr { margin: 36px 0; border-color: #c8e6c9; }
+    footer { text-align: center; font-size: .85rem; color: #666; padding: 20px; border-top: 1px solid #c8e6c9; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>فصيح الصغار — Faseeh Kids</h1>
+  <p>طلب حذف الحساب والبيانات — Account &amp; Data Deletion</p>
+</header>
+
+<main class="container">
+  <div class="box">
+    توضح هذه الصفحة كيف يمكن لولي الأمر حذف حسابه السحابي الاختياري وجميع بياناته المرتبطة بتطبيق
+    <strong>فصيح الصغار (<code>com.faseeh.kids</code>)</strong> فوراً من داخل التطبيق أو عبر البريد الإلكتروني.
+  </div>
+
+  <h2>١. الحذف الفوري من داخل التطبيق (موصى به)</h2>
+  <ol>
+    <li>افتح تطبيق <strong>فصيح الصغار</strong> وأجب على <strong>بوابة الآباء</strong>.</li>
+    <li>افتح <strong>لوحة تحكم الآباء</strong> ثم اضغط <strong>حذف جميع البيانات</strong>.</li>
+    <li>إذا كان لديك حساب سحابي نشط، أدخل كلمة مرور الحساب لتأكيد الهوية.</li>
+    <li>يتم فوراً حذف: نسخة <code>Cloud Firestore</code> السحابية (<code>parent_backups/{uid}</code>)، وحساب <code>Firebase Authentication</code>، وجميع ملفات الأطفال والتقدم المحلية على الجهاز.</li>
+  </ol>
+
+  <h2>٢. طلب الحذف عبر الويب / البريد الإلكتروني</h2>
+  <p>إذا لم يعد التطبيق مثبتاً لديك أو تعذّر عليك الدخول، أرسل بريداً من <strong>نفس البريد المسجّل في الحساب</strong> إلى:</p>
+  <p>📧 <a href="mailto:lingobanana0@gmail.com?subject=Faseeh%20Kids%20Account%20Deletion">lingobanana0@gmail.com</a></p>
+  <p>بعنوان: <code>Faseeh Kids Account Deletion</code>. نُنفّذ الحذف الكامل خلال <strong>7 أيام عمل</strong> ونؤكّد لك بالبريد عند الانتهاء.</p>
+
+  <h2>٣. ما الذي يُحذف وما الذي يُحتفظ به؟</h2>
+  <ul>
+    <li><strong>يُحذف نهائياً:</strong> بريد وحساب ولي الأمر في Firebase Auth، والنسخة الاحتياطية في Firestore (أسماء الأطفال الرمزية، الأعمار، التقدّم، النجوم، الإعدادات).</li>
+    <li><strong>يبقى لدى المتجر فقط:</strong> سجلات الفواتير والمعاملات المالية تبقى محفوظة لدى Google Play / RevenueCat وفق الالتزامات الضريبية والمالية القانونية ولا تشمل بيانات تعلم الطفل.</li>
+  </ul>
+
+  <p><a href="./">← العودة إلى سياسة الخصوصية</a></p>
+
+  <hr />
+
+  <section class="en">
+    <h2>Delete Your Faseeh Kids Account &amp; Data</h2>
+    <p>Parents using <strong>Faseeh Kids (<code>com.faseeh.kids</code>)</strong> can permanently delete their optional parent cloud account and all associated data in two ways:</p>
+    <ol>
+      <li><strong>In-app (instant):</strong> Pass the Parental Gate → open <em>Parent Dashboard</em> → tap <em>Reset all data</em>. If signed in to the cloud account, enter your password to re-authenticate. Your Firestore backup (<code>parent_backups/{uid}</code>), Firebase Authentication account, and all local child profiles and progress are permanently deleted.</li>
+      <li><strong>By email (if you no longer have the app):</strong> Send a request from the registered parent email address to <a href="mailto:lingobanana0@gmail.com?subject=Faseeh%20Kids%20Account%20Deletion">lingobanana0@gmail.com</a> with the subject <code>Faseeh Kids Account Deletion</code>. We process all verified deletion requests within <strong>7 business days</strong>.</li>
+    </ol>
+    <ul>
+      <li><strong>Permanently deleted:</strong> Parent Firebase Auth account and email, plus the Firestore family backup (child nicknames, age groups, learning progress, stars, settings).</li>
+      <li><strong>Retained by store/billing provider:</strong> Purchase receipts/billing records remain with Google Play and RevenueCat as required for accounting and legal compliance.</li>
+    </ul>
+    <p><a href="./">← Back to Privacy Policy</a></p>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 Faseeh Kids (com.faseeh.kids) · lingobanana0@gmail.com
+</footer>
+</body>
+</html>

@@ -2,11 +2,19 @@ rules_version = '2';
 
 // Least-privilege Cloud Firestore rules for Faseeh Kids (com.faseeh.kids).
 // Parents sign in behind the Parent Gate; each parent can only access their own
-// checksum-verified family backup document.
+// checksum-verified family backup document with strict schema and size bounds.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /parent_backups/{uid} {
-      allow read, write, delete: if request.auth != null && request.auth.uid == uid;
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['payload', 'schemaVersion', 'updatedAt'])
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() > 0
+        && request.resource.data.payload.size() <= 950000
+        && request.resource.data.schemaVersion is int
+        && request.resource.data.schemaVersion >= 1;
     }
 
     // Default deny for all other paths.
