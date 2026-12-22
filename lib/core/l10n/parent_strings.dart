@@ -525,6 +525,28 @@ class ParentStrings {
         'Enter your parent account password to permanently delete the cloud account and backup:',
         'Entrez votre mot de passe pour supprimer définitivement le compte cloud :',
       );
+
+  // Arabic Pronunciation Coach (explicit opt-in consent)
+  String get pronunciationCoachTitle => _pick(
+        'مدرّب النطق العربي (اختياري)',
+        'Arabic Pronunciation Coach (optional)',
+        'Coach de prononciation arabe (optionnel)',
+      );
+  String get pronunciationCoachDisclosure => _pick(
+        'مُعطَّل افتراضياً. عند التفعيل يطلب إذن الميكروفون (RECORD_AUDIO) لتسجيل مقطع قصير (≤ 5 ثوانٍ) يُرسَل مشفّراً لتقييم النطق فقط ويُحذَف فوراً من الذاكرة دون أي تخزين. النطق المرجعي بشري 100%.',
+        'Off by default. When enabled, requests RECORD_AUDIO to send a short clip (≤ 5s) encrypted strictly for pronunciation scoring, then immediately discards it from memory with zero storage. Reference audio is 100% human.',
+        'Désactivé par défaut. Une fois activé, demande RECORD_AUDIO pour envoyer un court extrait (≤ 5 s) chiffré afin d’évaluer la prononciation, puis supprimé immédiatement sans stockage. Audio de référence 100 % humain.',
+      );
+  String get pronunciationCoachEnabledSnack => _pick(
+        'تم تفعيل مدرّب النطق العربي لهذا الجهاز.',
+        'Arabic Pronunciation Coach enabled on this device.',
+        'Coach de prononciation arabe activé sur cet appareil.',
+      );
+  String get pronunciationCoachDisabledSnack => _pick(
+        'تم تعطيل مدرّب النطق وإلغاء أي تسجيل مؤقت.',
+        'Arabic Pronunciation Coach disabled and temp audio cleared.',
+        'Coach de prononciation désactivé et audio temporaire supprimé.',
+      );
 }
 
 final parentStringsProvider = Provider<ParentStrings>((ref) {

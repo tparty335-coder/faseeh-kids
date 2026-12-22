@@ -15,6 +15,8 @@ import 'package:faseeh_kids/services/audio_manager.dart';
 import 'package:faseeh_kids/services/audio_registry.dart';
 import 'package:faseeh_kids/services/audio_service.dart';
 import 'package:faseeh_kids/shared/widgets/faseeh_top_nav_bar.dart';
+import 'package:faseeh_kids/core/services/pronunciation_coach_service.dart';
+import 'package:faseeh_kids/features/lessons/widgets/pronunciation_coach_sheet.dart';
 import 'package:faseeh_kids/features/lessons/screens/universal/widgets/universal_letter_hub_parts.dart';
 import 'package:faseeh_kids/core/theme/app_semantic_colors.dart';
 part 'universal_letter_hub_views.dart';
@@ -262,6 +264,18 @@ class _UniversalLetterHubScreenState
         setState(() => _activeAudioTag = null);
       }
     }
+  }
+
+  void _openPronunciationCoach(ArabicLetter letter, Color accent) {
+    HapticFeedback.selectionClick();
+    PronunciationCoachSheet.show(
+      context,
+      displayTarget: letter.letter == 'ه' ? 'هـ' : letter.letter,
+      targetText: letter.sound,
+      targetKind: PronunciationTargetKind.letter,
+      accentColor: accent,
+      onPlayHumanReference: () => _playVariant('sound'),
+    );
   }
 
   void _openLessonAt(String letterChar, int stationIndex) {

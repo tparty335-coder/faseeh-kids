@@ -1,1 +1,48 @@
-{"firestore":{"rules":"firestore.rules"},"flutter":{"platforms":{"android":{"default":{"projectId":"hoppy-english","appId":"1:128642519415:android:50bde1ea60bb4dfbf8d172","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"hoppy-english","configurations":{"android":"1:128642519415:android:50bde1ea60bb4dfbf8d172"}}}}}}
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ],
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
+    }
+  ],
+  "emulators": {
+    "firestore": {
+      "port": 8080
+    },
+    "ui": {
+      "enabled": false
+    }
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "hoppy-english",
+          "appId": "1:128642519415:android:50bde1ea60bb4dfbf8d172",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "hoppy-english",
+          "configurations": {
+            "android": "1:128642519415:android:50bde1ea60bb4dfbf8d172"
+          }
+        }
+      }
+    }
+  }
+}

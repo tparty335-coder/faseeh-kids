@@ -84,3 +84,11 @@ graphify-out/
 # Test artifacts
 screen_burn_test.png
 
+# Firebase Functions & Emulator test deps/outputs
+functions/node_modules/
+functions/lib/
+tool/firestore_rules_test/node_modules/
+firebase-debug.log*
+firestore-debug.log*
+
+

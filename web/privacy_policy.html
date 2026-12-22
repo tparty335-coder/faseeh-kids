@@ -162,10 +162,11 @@
   <!-- 5 -->
   <h2>٥. صلاحيات الجهاز</h2>
   <ul>
-    <li>🔊 <strong>الصوت:</strong> لتشغيل أصوات الحروف والأناشيد التعليمية — لا تسجيل.</li>
-    <li>🌐 <strong>الإنترنت:</strong> لتقارير الأعطال عبر Crashlytics، وإحصاءات الاستخدام المجهولة دون معرّفات إعلانية عبر Firebase Analytics، والمزامنة السحابية الاختيارية لولي الأمر عبر Firebase Auth / Cloud Firestore، والتحقق من الاشتراكات عبر RevenueCat / Google Play.</li>
+    <li>🔊 <strong>الصوت:</strong> لتشغيل أصوات الحروف والأناشيد التعليمية البشرية.</li>
+    <li>🎙️ <strong>الميكروفون (<code>RECORD_AUDIO</code> — اختياري ومُعطَّل افتراضياً):</strong> لا يُطلب إلا إذا فعّل ولي الأمر «مدرّب النطق العربي» من داخل لوحة الآباء خلف بوابة الآباء. يُسجِّل مقطعاً قصيراً (≤ 5 ثوانٍ) يُرسَل مشفّراً عبر خادم محمي بـ Firebase App Check لتقييم النطق فقط، ويُحذف فوراً من ذاكرة الجهاز والخادم دون أي حفظ أو تدريب أو استخدام لإصدار أصوات مولَّدة.</li>
+    <li>🌐 <strong>الإنترنت:</strong> لتقارير الأعطال عبر Crashlytics، وإحصاءات الاستخدام المجهولة دون معرّفات إعلانية عبر Firebase Analytics، والمزامنة السحابية الاختيارية لولي الأمر عبر Firebase Auth / Cloud Firestore، والتحقق من صحة التطبيق عبر Firebase App Check، والتقييم الصوتي الاختياري الفوري عند تفعيله، والتحقق من الاشتراكات عبر RevenueCat / Google Play.</li>
   </ul>
-  <p>التطبيق <strong>لا يطلب</strong> إذن الميكروفون أو الكاميرا أو الموقع الجغرافي أو معرّف الإعلانات (<code>AD_ID</code>).</p>
+  <p>التطبيق <strong>لا يطلب</strong> إذن الكاميرا أو الموقع الجغرافي أو معرّف الإعلانات (<code>AD_ID</code>).</p>
 
   <!-- 6 -->
   <h2>٦. خصوصية الأطفال — COPPA &amp; Google Play Families</h2>
@@ -228,7 +229,8 @@
       <li>We use <strong>Firebase Crashlytics</strong> for anonymous crash reporting and <strong>Firebase Analytics</strong> in strict Families-safe mode (aggregated funnel events using an anonymous App Instance ID only, with <code>AD_ID</code> and <code>ACCESS_ADSERVICES_*</code> permissions removed, <code>SSAID</code>/ad storage/ad user data/ad personalization disabled, and auto-collection disabled in manifest until consent flags are applied).</li>
       <li>We optionally use <strong>Firebase Authentication</strong> (parent email only) and <strong>Cloud Firestore</strong> for parent-owned family backups (child nicknames, age groups, learning progress, settings) scoped strictly to <code>parent_backups/{uid}</code>. Parents can delete both their cloud backup and auth account in-app via <em>Parent Dashboard → Reset all data</em> (with password re-authentication) or via our <a href="delete-account.html">Account Deletion page</a>.</li>
       <li>We use <strong>RevenueCat (<code>purchases_flutter</code>)</strong> strictly to validate subscriptions and restore purchases via Google Play using an anonymous app user ID and purchase tokens — never for ads, behavioral profiling, or data resale.</li>
-      <li>No microphone, camera, location, or advertising ID permissions are requested.</li>
+      <li><strong>Optional Microphone (<code>RECORD_AUDIO</code> — disabled by default):</strong> Never requested or active unless a parent explicitly opts in behind the Parental Gate for the Arabic Pronunciation Coach. Captures short clips (&le; 5 seconds), sends them encrypted over HTTPS to an App Check–protected Cloud Function strictly for real-time pronunciation scoring, and immediately discards audio from memory with zero storage or AI-generated voice playback (reference audio remains 100% human).</li>
+      <li>No camera, location, or advertising ID permissions are requested.</li>
       <li>No third-party ads or behavioral tracking/advertising SDKs of any kind.</li>
       <li>All subscription, cloud account, and parental settings are protected behind an adult-level <strong>Parental Gate</strong> enforced at the router level.</li>
       <li>Designed to align with <strong>COPPA</strong> principles and <strong>Google Play Families Policy</strong>.</li>

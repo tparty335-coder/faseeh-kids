@@ -371,6 +371,45 @@ extension _UniversalLetterHubViews on _UniversalLetterHubScreenState {
               );
             }),
           ),
+          SizedBox(height: isTablet ? 14 : 10),
+          SizedBox(
+            width: double.infinity,
+            child: Semantics(
+              button: true,
+              excludeSemantics: true,
+              label: 'جَرِّبْ نُطْقَ حَرْفِ $definiteName مَعَ مُدَرِّبِ النُّطْقِ',
+              child: OutlinedButton.icon(
+                onPressed: () => _openPronunciationCoach(letter, accentDark),
+                icon: Icon(
+                  Icons.mic_rounded,
+                  size: isTablet ? 22 : 19,
+                  color: accentDark,
+                ),
+                label: Text(
+                  'جَرِّبْ نُطْقَ الْحَرْفِ بِنَفْسِكَ',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'NotoNaskhArabic',
+                    fontSize: isTablet ? 16 : 13.5,
+                    fontWeight: FontWeight.w800,
+                    color: accentDark,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(color: accentDark, width: 1.8),
+                  backgroundColor: accentSoft,
+                  padding: EdgeInsets.symmetric(
+                    vertical: isTablet ? 12 : 9,
+                    horizontal: 14,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     ).animate().fadeIn(duration: 320.ms).slideY(begin: 0.04);
