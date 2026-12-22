@@ -1,17 +1,55 @@
+import { createHash } from 'node:crypto';
+import { getApps, initializeApp } from 'firebase-admin/app';
+import { getFirestore } from 'firebase-admin/firestore';
 import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import { defineSecret } from 'firebase-functions/params';
 import {
+  evaluateFixedWindow,
+  FixedWindowState,
   normalizeAssessmentJson,
-  SlidingWindowLimiter,
   validatePronunciationInput,
 } from './validation';
 
+if (getApps().length === 0) {
+  initializeApp();
+}
+
 const GEMINI_API_KEY = defineSecret('GEMINI_API_KEY');
 const GEMINI_MODEL = 'gemini-2.5-flash';
+const RATE_LIMIT_MAX_REQUESTS = 20;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_COLLECTION = '_rate_limits';
 
-// Volatile in-memory rate limit (20 clips / 10 minutes per caller key).
-// Zero audio or PII is ever logged or written to Storage/Firestore.
-const rateLimiter = new SlidingWindowLimiter(20, 10 * 60 * 1000);
+/**
+ * Transaction-atomic distributed rate limiter backed by Cloud Firestore.
+ * Collection `_rate_limits` is denied to all clients via `firestore.rules` default deny.
+ * Zero audio, text, or PII is ever stored — only a SHA-256 hash of callerKey + window counter.
+ */
+async function checkDistributedRateLimit(callerKey: string): Promise<boolean> {
+  const docId = createHash('sha256').update(callerKey).digest('hex');
+  const db = getFirestore();
+  const ref = db.collection(RATE_LIMIT_COLLECTION).doc(docId);
+  const nowMs = Date.now();
+
+  return db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    const prev = snap.exists ? (snap.data() as FixedWindowState) : null;
+    const { allowed, next } = evaluateFixedWindow(
+      prev,
+      nowMs,
+      RATE_LIMIT_MAX_REQUESTS,
+      RATE_LIMIT_WINDOW_MS,
+    );
+    if (allowed) {
+      tx.set(ref, {
+        windowStartMs: next.windowStartMs,
+        count: next.count,
+        expiresAtMs: next.windowStartMs + RATE_LIMIT_WINDOW_MS * 2,
+      });
+    }
+    return allowed;
+  });
+}
 
 export const assessArabicPronunciation = onCall(
   {
@@ -30,11 +68,9 @@ export const assessArabicPronunciation = onCall(
       request.rawRequest.ip ??
       'unknown';
 
-    if (!rateLimiter.allow(callerKey, Date.now())) {
-      throw new HttpsError(
-        'resource-exhausted',
-        'rate-limited',
-      );
+    const allowed = await checkDistributedRateLimit(callerKey);
+    if (!allowed) {
+      throw new HttpsError('resource-exhausted', 'rate-limited');
     }
 
     let validated;

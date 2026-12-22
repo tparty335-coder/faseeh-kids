@@ -118,6 +118,40 @@ export function normalizeAssessmentJson(rawText: string): PronunciationAssessmen
   return { score, stars, isMatch, feedbackAr, tipAr };
 }
 
+export interface FixedWindowState {
+  windowStartMs: number;
+  count: number;
+}
+
+/**
+ * Pure fixed-window counter transition used by the Firestore-backed
+ * distributed rate limiter so cold starts and multi-instance scaling cannot
+ * reset caller quotas.
+ */
+export function evaluateFixedWindow(
+  prev: FixedWindowState | null | undefined,
+  nowMs: number,
+  maxRequests: number,
+  windowMs: number,
+): { allowed: boolean; next: FixedWindowState } {
+  if (!prev || !Number.isFinite(prev.windowStartMs) || nowMs - prev.windowStartMs >= windowMs) {
+    return {
+      allowed: true,
+      next: { windowStartMs: nowMs, count: 1 },
+    };
+  }
+  if (prev.count >= maxRequests) {
+    return {
+      allowed: false,
+      next: prev,
+    };
+  }
+  return {
+    allowed: true,
+    next: { windowStartMs: prev.windowStartMs, count: prev.count + 1 },
+  };
+}
+
 export class SlidingWindowLimiter {
   private readonly hits = new Map<string, number[]>();
 

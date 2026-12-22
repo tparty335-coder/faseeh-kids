@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  evaluateFixedWindow,
   MAX_AUDIO_BYTES,
   normalizeAssessmentJson,
   SlidingWindowLimiter,
@@ -81,6 +82,24 @@ test('validatePronunciationInput rejects non-Arabic prompt-injection targets', (
       mimeType: 'audio/mp4',
     }),
   );
+});
+
+test('evaluateFixedWindow enforces distributed quota and resets after window', () => {
+  const r1 = evaluateFixedWindow(null, 1000, 2, 5000);
+  assert.equal(r1.allowed, true);
+  assert.deepEqual(r1.next, { windowStartMs: 1000, count: 1 });
+
+  const r2 = evaluateFixedWindow(r1.next, 2000, 2, 5000);
+  assert.equal(r2.allowed, true);
+  assert.deepEqual(r2.next, { windowStartMs: 1000, count: 2 });
+
+  const r3 = evaluateFixedWindow(r2.next, 3000, 2, 5000);
+  assert.equal(r3.allowed, false);
+  assert.deepEqual(r3.next, { windowStartMs: 1000, count: 2 });
+
+  const r4 = evaluateFixedWindow(r3.next, 6000, 2, 5000);
+  assert.equal(r4.allowed, true);
+  assert.deepEqual(r4.next, { windowStartMs: 6000, count: 1 });
 });
 
 test('SlidingWindowLimiter blocks bursts past cap and resets after window', () => {
