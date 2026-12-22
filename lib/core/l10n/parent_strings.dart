@@ -189,9 +189,9 @@ class ParentStrings {
     );
   }
   String get localStatsTitle => _pick(
-        'إحصاءات الاستخدام المحلية (آمنة بدون إعلانات)',
-        'Local Usage Summary (Offline & Ad-Free)',
-        'Résumé local (hors ligne, sans pub)',
+        'نشاط الجلسات منذ تفعيل القياس (بدون إعلانات)',
+        'Activity Since Tracking Enabled (Ad-Free)',
+        'Activité depuis le suivi (sans pub)',
       );
   String localStatsBody(int letters, int missions, int quizzes) => _pick(
         'حروف مكتملة: $letters • مهام يومية: $missions • اختبارات تحديد مستوى: $quizzes',
@@ -498,6 +498,12 @@ class ParentStrings {
           'Backup exceeds the 900KB cloud limit.',
           'La sauvegarde dépasse la limite de 900 Ko.',
         );
+      case 'partial-delete-auth-failed':
+        return _pick(
+          'تم حذف النسخة السحابية لكن تعذّر حذف حساب الدخول بسبب الشبكة. أعد المحاولة لإكمال الحذف.',
+          'Cloud backup was deleted, but removing the login account failed due to a network issue. Please retry to finish.',
+          'La sauvegarde cloud a été supprimée, mais le compte de connexion reste actif (erreur réseau). Réessayez.',
+        );
       default:
         return _pick('حدث خطأ أثناء المصادقة ($code).', 'Authentication error ($code).', 'Erreur ($code).');
     }
@@ -533,9 +539,9 @@ class ParentStrings {
         'Coach de prononciation arabe (optionnel)',
       );
   String get pronunciationCoachDisclosure => _pick(
-        'مُعطَّل افتراضياً. عند التفعيل يطلب إذن الميكروفون (RECORD_AUDIO) لتسجيل مقطع قصير (≤ 5 ثوانٍ) يُرسَل مشفّراً لتقييم النطق فقط ويُحذَف فوراً من الذاكرة دون أي تخزين. النطق المرجعي بشري 100%.',
-        'Off by default. When enabled, requests RECORD_AUDIO to send a short clip (≤ 5s) encrypted strictly for pronunciation scoring, then immediately discards it from memory with zero storage. Reference audio is 100% human.',
-        'Désactivé par défaut. Une fois activé, demande RECORD_AUDIO pour envoyer un court extrait (≤ 5 s) chiffré afin d’évaluer la prononciation, puis supprimé immédiatement sans stockage. Audio de référence 100 % humain.',
+        'مُعطَّل افتراضياً. عند التفعيل يطلب إذن الميكروفون (RECORD_AUDIO) لتسجيل مقطع قصير (≤ 5 ثوانٍ) يُرسَل مشفّراً لتقييم النطق فقط ويُحذَف فوراً دون أي تخزين. النطق المرجعي بشري 100%. (التقييم السحابي يتطلب تفعيل الخادم).',
+        'Off by default. When enabled, requests RECORD_AUDIO to send a short clip (≤ 5s) encrypted strictly for pronunciation scoring, then immediately discards it with zero storage. Reference audio is 100% human. (Cloud scoring requires server activation).',
+        'Désactivé par défaut. Une fois activé, demande RECORD_AUDIO pour envoyer un court extrait (≤ 5 s) chiffré afin d’évaluer la prononciation, puis supprimé immédiatement sans stockage. Audio de référence 100 % humain. (Nécessite l’activation du serveur).',
       );
   String get pronunciationCoachEnabledSnack => _pick(
         'تم تفعيل مدرّب النطق العربي لهذا الجهاز.',

@@ -19,6 +19,9 @@ export interface PronunciationAssessmentResult {
 export const MIN_AUDIO_BYTES = 400;
 export const MAX_AUDIO_BYTES = 262144; // 256 KiB cap (~5s AAC mono 32kbps is ~20 KiB)
 export const MAX_TARGET_TEXT_LEN = 32;
+// Restrict pronunciation targets strictly to Arabic letters, harakat, and spaces
+// to prevent arbitrary prompt injection through the paid Gemini proxy.
+const ALLOWED_ARABIC_TARGET_RE = /^[\u0600-\u06FF\s]{1,32}$/;
 
 const ALLOWED_MIME_TYPES = new Set([
   'audio/mp4',
@@ -38,7 +41,11 @@ export function validatePronunciationInput(raw: unknown): ValidatedPronunciation
   const data = raw as Record<string, unknown>;
 
   const targetText = typeof data.targetText === 'string' ? data.targetText.trim() : '';
-  if (targetText.length === 0 || targetText.length > MAX_TARGET_TEXT_LEN) {
+  if (
+    targetText.length === 0 ||
+    targetText.length > MAX_TARGET_TEXT_LEN ||
+    !ALLOWED_ARABIC_TARGET_RE.test(targetText)
+  ) {
     throw new Error('invalid-argument:target-text');
   }
 

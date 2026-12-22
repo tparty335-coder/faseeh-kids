@@ -156,6 +156,7 @@ class AppRouter {
   static const Set<String> _gatedRoutes = {
     parentDashboard,
     progressReport,
+    paywall,
   };
 
   /// The GoRouter configuration

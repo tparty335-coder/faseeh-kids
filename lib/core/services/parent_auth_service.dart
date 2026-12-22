@@ -155,17 +155,19 @@ class ParentAuthNotifier extends Notifier<ParentAuthState> {
       return 'unknown';
     }
 
+    bool backupDeleted = false;
     try {
       await backend.deleteBackupDoc(uid);
+      backupDeleted = true;
       await backend.deleteAuthUser();
       BackupSyncService.cloudAdapter = null;
       return null;
     } on FirebaseAuthException catch (e, stack) {
       AppErrorReporter.reportNonFatal(e, stack, reason: 'parent_auth_delete');
-      return e.code;
+      return backupDeleted ? 'partial-delete-auth-failed' : e.code;
     } catch (e, stack) {
       AppErrorReporter.reportNonFatal(e, stack, reason: 'parent_auth_delete');
-      return 'unknown';
+      return backupDeleted ? 'partial-delete-auth-failed' : 'unknown';
     }
   }
 

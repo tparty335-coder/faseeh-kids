@@ -17,12 +17,6 @@
     @com.hive.HiveField *;
 }
 
-# just_audio and audio_service
--keep class com.google.android.exoplayer2.** { *; }
--dontwarn com.google.android.exoplayer2.**
--keep class com.ryanheise.** { *; }
--dontwarn com.ryanheise.**
-
 # audioplayers
 -keep class xyz.luan.audioplayers.** { *; }
 -dontwarn xyz.luan.audioplayers.**

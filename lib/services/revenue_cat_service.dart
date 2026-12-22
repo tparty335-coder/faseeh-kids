@@ -54,8 +54,9 @@ class RevenueCatService {
   static const String yearlyId   = 'faseeh_yearly';
   static const String lifetimeId = 'faseeh_lifetime';
 
-  // ─── Free tier: first 5 letters always free ───
+  // ─── Free tier: first 5 letters always free; all 28 open during growth phase ───
   static const int freeLetterCount = 5;
+  static const bool allLettersFreeDuringGrowth = true;
 
   bool _isInitialized = false;
   bool _isPremium = false;
@@ -167,9 +168,10 @@ class RevenueCatService {
   }
 
   // ─── Check if a specific letter index is accessible ───
-  /// Letters 0-4 (first 5) are always free.
-  /// Letters 5-27 require premium.
+  /// Letters 0-4 (first 5) are permanently free; during the growth phase all 28
+  /// letters remain open free to match Terms of Use and product policy.
   bool isLetterAccessible(int letterIndex) {
+    if (allLettersFreeDuringGrowth) return true;
     if (letterIndex < freeLetterCount) return true;
     return _isPremium;
   }

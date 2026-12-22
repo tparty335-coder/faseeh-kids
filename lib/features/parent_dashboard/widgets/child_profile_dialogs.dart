@@ -303,6 +303,7 @@ class ChildProfileDialogs {
         AppConstants.streakDataBox,
         AppConstants.storyProgressBox,
         AppConstants.parentSettingsBox,
+        AppConstants.syncQueueBox,
       ]) {
         if (Hive.isBoxOpen(boxName)) {
           await Hive.box(boxName).clear();

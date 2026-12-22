@@ -154,7 +154,7 @@ void main() {
       expect(find.text('Back'), findsOneWidget);
       expect(find.text('Home'), findsOneWidget);
       expect(find.textContaining('Start Unit 1 quiz'), findsOneWidget);
-      expect(find.text('Local Usage Summary (Offline & Ad-Free)'), findsOneWidget);
+      expect(find.text('Activity Since Tracking Enabled (Ad-Free)'), findsOneWidget);
       expect(find.text('رُجُوعٌ'), findsNothing);
       expect(find.text('الرَّئِيسِيَّةُ'), findsNothing);
       expect(tester.takeException(), isNull);

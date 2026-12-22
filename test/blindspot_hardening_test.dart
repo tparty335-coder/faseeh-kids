@@ -8,6 +8,7 @@ import 'package:faseeh_kids/core/services/firestore_cloud_sync_adapter.dart';
 import 'package:faseeh_kids/core/services/parent_auth_service.dart';
 import 'package:faseeh_kids/core/services/parent_gate_session.dart';
 import 'package:faseeh_kids/core/utils/constants.dart';
+import 'package:faseeh_kids/services/revenue_cat_service.dart';
 
 class _FakeCloudAccountBackend implements CloudAccountBackend {
   final String? uid;
@@ -144,13 +145,13 @@ void main() {
       expect(fake.calls, ['reauth:bad']);
     });
 
-    test('propagates user.delete failure so callers keep local data intact', () async {
+    test('reports partial-delete-auth-failed so callers keep local data intact', () async {
       final fake = _FakeCloudAccountBackend(uid: 'u1', email: 'p@test.com')
         ..deleteUserError = FirebaseAuthException(code: 'network-request-failed');
       ParentAuthNotifier.debugBackendOverride = fake;
       expect(
         await ParentAuthNotifier.deleteRemoteAccountAndBackup(currentPassword: 'secret'),
-        'network-request-failed',
+        'partial-delete-auth-failed',
       );
       expect(fake.calls, ['reauth:secret', 'deleteDoc:u1', 'deleteUser']);
     });
@@ -228,6 +229,27 @@ void main() {
       expect(delPage, contains('lingobanana0@gmail.com'));
       final policy = File('web/privacy_policy.html').readAsStringSync();
       expect(policy, contains('delete-account.html'));
+    });
+
+    test('all 28 letters remain free during growth phase matching Terms of Use', () {
+      for (var i = 0; i < 28; i++) {
+        expect(RevenueCatService.instance.isLetterAccessible(i), isTrue);
+      }
+    });
+
+    test('AndroidManifest, Info.plist, router, and Cloud Function enforce surgical P0 contracts', () {
+      final manifest =
+          File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
+      expect(manifest, contains('android.hardware.microphone'));
+      expect(manifest, contains('android:required="false"'));
+      expect(manifest, contains('android:allowBackup="false"'));
+      final plist = File('ios/Runner/Info.plist').readAsStringSync();
+      expect(plist, contains('NSMicrophoneUsageDescription'));
+      final fn = File('functions/src/index.ts').readAsStringSync();
+      expect(fn, contains('thinkingBudget: 0'));
+      expect(fn, contains('AbortController'));
+      final router = File('lib/core/router/app_router.dart').readAsStringSync();
+      expect(router, contains('paywall,'));
     });
   });
 }

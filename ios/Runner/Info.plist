@@ -57,5 +57,7 @@
 	<false/>
 	<key>GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS</key>
 	<false/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>يُستخدم الميكروفون اختيارياً فقط بعد موافقة ولي الأمر لمدرّب النطق العربي (مقاطع قصيرة ≤ 5 ثوانٍ تُحذَف فوراً دون تخزين). Optional, parent-approved Arabic pronunciation scoring only; short clips are discarded immediately and never stored.</string>
 </dict>
 </plist>

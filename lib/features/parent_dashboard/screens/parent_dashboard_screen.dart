@@ -418,25 +418,6 @@ class ParentDashboardScreen extends ConsumerWidget {
                             minimumSize: const Size(double.infinity, 50),
                           ),
                         ),
-                        const SizedBox(height: 12),
-                        OutlinedButton.icon(
-                          onPressed: () => ChildProfileDialogs.showProfileDialog(
-                            context,
-                            ref,
-                            s: s,
-                            editing: activeProfile,
-                          ),
-                          icon: const Icon(Icons.edit_rounded),
-                          label: Text(s.editChild),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: AppSemanticColors.amberDark,
-                            side: const BorderSide(
-                              color: AppSemanticColors.amberDark,
-                              width: 1.5,
-                            ),
-                            minimumSize: const Size(double.infinity, 50),
-                          ),
-                        ),
                         if (profiles.length > 1) ...[
                           const SizedBox(height: 12),
                           OutlinedButton.icon(

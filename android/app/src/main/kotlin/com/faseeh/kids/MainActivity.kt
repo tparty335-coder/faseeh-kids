@@ -19,10 +19,12 @@ class MainActivity : FlutterActivity() {
     private val recorderChannelName = "com.faseeh.kids/pronunciation_recorder"
     private val audioPermissionRequestCode = 4401
 
+    private val recorderLock = Any()
     private var pendingPermissionResult: MethodChannel.Result? = null
     private var mediaRecorder: MediaRecorder? = null
     private var recordingFile: File? = null
     private var recordingStartMs: Long = 0L
+    private var maxDurationReached: Boolean = false
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -95,48 +97,72 @@ class MainActivity : FlutterActivity() {
                             return@setMethodCallHandler
                         }
                         try {
-                            releaseAndDeleteRecording()
-                            val outFile = File(cacheDir, "pronunciation_clip.m4a")
-                            val recorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                                MediaRecorder(this)
-                            } else {
-                                @Suppress("DEPRECATION")
-                                MediaRecorder()
-                            }
-                            recorder.setAudioSource(MediaRecorder.AudioSource.MIC)
-                            recorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
-                            recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-                            recorder.setAudioSamplingRate(16000)
-                            recorder.setAudioChannels(1)
-                            recorder.setAudioEncodingBitRate(32000)
-                            recorder.setMaxDuration(5000)
-                            recorder.setOutputFile(outFile.absolutePath)
-                            recorder.prepare()
-                            recorder.start()
+                            synchronized(recorderLock) {
+                                releaseAndDeleteRecordingLocked()
+                                val outFile = File.createTempFile("pronounce_", ".m4a", cacheDir)
+                                val recorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                                    MediaRecorder(this)
+                                } else {
+                                    @Suppress("DEPRECATION")
+                                    MediaRecorder()
+                                }
+                                maxDurationReached = false
+                                recorder.setAudioSource(MediaRecorder.AudioSource.MIC)
+                                recorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+                                recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+                                recorder.setAudioSamplingRate(16000)
+                                recorder.setAudioChannels(1)
+                                recorder.setAudioEncodingBitRate(32000)
+                                recorder.setMaxDuration(5000)
+                                recorder.setOnInfoListener { _, what, _ ->
+                                    if (what == MediaRecorder.MEDIA_RECORDER_INFO_MAX_DURATION_REACHED) {
+                                        synchronized(recorderLock) {
+                                            maxDurationReached = true
+                                        }
+                                    }
+                                }
+                                recorder.setOutputFile(outFile.absolutePath)
+                                recorder.prepare()
+                                recorder.start()
 
-                            mediaRecorder = recorder
-                            recordingFile = outFile
-                            recordingStartMs = System.currentTimeMillis()
+                                mediaRecorder = recorder
+                                recordingFile = outFile
+                                recordingStartMs = System.currentTimeMillis()
+                            }
                             result.success(true)
                         } catch (e: Exception) {
-                            releaseAndDeleteRecording()
+                            synchronized(recorderLock) {
+                                releaseAndDeleteRecordingLocked()
+                            }
                             result.error("record_start_failed", e.message, null)
                         }
                     }
                     "getAmplitude" -> {
-                        val amp = try {
-                            (mediaRecorder?.maxAmplitude ?: 0).toDouble() / 32767.0
-                        } catch (_: Exception) {
-                            0.0
+                        val amp = synchronized(recorderLock) {
+                            if (maxDurationReached) {
+                                0.0
+                            } else {
+                                try {
+                                    (mediaRecorder?.maxAmplitude ?: 0).toDouble() / 32767.0
+                                } catch (_: Exception) {
+                                    0.0
+                                }
+                            }
                         }
                         result.success(amp.coerceIn(0.0, 1.0))
                     }
                     "stopRecording" -> {
-                        val recorder = mediaRecorder
-                        val file = recordingFile
-                        val elapsed = (System.currentTimeMillis() - recordingStartMs).coerceAtLeast(0L)
-                        mediaRecorder = null
-                        recordingFile = null
+                        val recorder: MediaRecorder?
+                        val file: File?
+                        val elapsed: Long
+                        synchronized(recorderLock) {
+                            recorder = mediaRecorder
+                            file = recordingFile
+                            elapsed = (System.currentTimeMillis() - recordingStartMs).coerceAtLeast(0L)
+                            mediaRecorder = null
+                            recordingFile = null
+                            maxDurationReached = false
+                        }
                         try {
                             recorder?.apply {
                                 try {
@@ -166,7 +192,9 @@ class MainActivity : FlutterActivity() {
                         }
                     }
                     "cancelAndCleanup" -> {
-                        releaseAndDeleteRecording()
+                        synchronized(recorderLock) {
+                            releaseAndDeleteRecordingLocked()
+                        }
                         result.success(null)
                     }
                     else -> result.notImplemented()
@@ -189,12 +217,18 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onPause() {
-        releaseAndDeleteRecording()
+        synchronized(recorderLock) {
+            releaseAndDeleteRecordingLocked()
+        }
         super.onPause()
     }
 
     override fun onDestroy() {
-        releaseAndDeleteRecording()
+        pendingPermissionResult?.success(false)
+        pendingPermissionResult = null
+        synchronized(recorderLock) {
+            releaseAndDeleteRecordingLocked()
+        }
         super.onDestroy()
     }
 
@@ -204,11 +238,12 @@ class MainActivity : FlutterActivity() {
             Manifest.permission.RECORD_AUDIO
         ) == PackageManager.PERMISSION_GRANTED
 
-    private fun releaseAndDeleteRecording() {
+    private fun releaseAndDeleteRecordingLocked() {
         val recorder = mediaRecorder
         val file = recordingFile
         mediaRecorder = null
         recordingFile = null
+        maxDurationReached = false
         try {
             recorder?.apply {
                 try {
