@@ -148,6 +148,9 @@ class ParentCloudAccountCard extends ConsumerWidget {
                                 content: Text(s.cloudRestoreConfirmBody),
                                 actions: [
                                   TextButton(
+                                    style: TextButton.styleFrom(
+                                      foregroundColor: AppSemanticColors.slateTitle,
+                                    ),
                                     onPressed: () => Navigator.of(ctx).pop(false),
                                     child: Text(s.cancel),
                                   ),
@@ -266,6 +269,20 @@ class ParentCloudAccountCard extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SegmentedButton<bool>(
+                    style: ButtonStyle(
+                      backgroundColor: WidgetStateProperty.resolveWith((states) {
+                        if (states.contains(WidgetState.selected)) {
+                          return AppSemanticColors.tealDeep;
+                        }
+                        return Colors.white;
+                      }),
+                      foregroundColor: WidgetStateProperty.resolveWith((states) {
+                        if (states.contains(WidgetState.selected)) {
+                          return Colors.white;
+                        }
+                        return AppSemanticColors.slateTitle;
+                      }),
+                    ),
                     segments: [
                       ButtonSegment<bool>(value: false, label: Text(s.cloudTabSignIn)),
                       ButtonSegment<bool>(value: true, label: Text(s.cloudTabRegister)),
@@ -328,6 +345,9 @@ class ParentCloudAccountCard extends ConsumerWidget {
                     Align(
                       alignment: AlignmentDirectional.centerStart,
                       child: TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: AppSemanticColors.tealDeep,
+                        ),
                         onPressed: () async {
                           final email = emailCtrl.text.trim();
                           if (!email.contains('@')) {
@@ -357,6 +377,9 @@ class ParentCloudAccountCard extends ConsumerWidget {
             ),
             actions: [
               TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: AppSemanticColors.slateTitle,
+                ),
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(s.cancel),
               ),
