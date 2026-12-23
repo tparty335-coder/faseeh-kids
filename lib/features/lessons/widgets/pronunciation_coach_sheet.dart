@@ -150,7 +150,7 @@ class _PronunciationCoachSheetState
       case PronunciationStatus.offline:
         return 'تَحَقَّقْ مِنَ الِاتِّصَالِ بِالْإِنْتَرْنِتِ ثُمَّ حَاوِلْ مَرَّةً أُخْرَى.';
       case PronunciationStatus.serviceUnavailable:
-        return 'مُدَرِّبُ النُّطْقِ الذَّكِيُّ جَاهِزٌ وَسَيُفَعَّلُ قَرِيباً عَلَى الْخَادِمِ. يُمْكِنُكَ الِاسْتِمَاعُ لِلنُّطْقِ الْبَشَرِيِّ الْآنَ!';
+        return 'تَعَذَّرَ الْوُصُولُ لِمُدَرِّبِ النُّطْقِ الذَّكِيِّ حَالِيّاً. يُمْكِنُكَ الِاسْتِمَاعُ لِلنُّطْقِ الْبَشَرِيِّ الْآنَ!';
       case PronunciationStatus.rateLimited:
         return 'أَحْسَنْتَ التَّدْرِيبَ! اِسْتَرِحْ قَلِيلاً ثُمَّ عُدْ بَعْدَ دَقَائِقَ.';
       case PronunciationStatus.error:

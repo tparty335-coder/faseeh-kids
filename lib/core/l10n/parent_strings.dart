@@ -539,9 +539,9 @@ class ParentStrings {
         'Coach de prononciation arabe (optionnel)',
       );
   String get pronunciationCoachDisclosure => _pick(
-        'مُعطَّل افتراضياً. عند التفعيل يطلب إذن الميكروفون (RECORD_AUDIO) لتسجيل مقطع قصير (≤ 5 ثوانٍ) يُرسَل مشفّراً لتقييم النطق فقط ويُحذَف فوراً دون أي تخزين. النطق المرجعي بشري 100%. (التقييم السحابي يتطلب تفعيل الخادم).',
-        'Off by default. When enabled, requests RECORD_AUDIO to send a short clip (≤ 5s) encrypted strictly for pronunciation scoring, then immediately discards it with zero storage. Reference audio is 100% human. (Cloud scoring requires server activation).',
-        'Désactivé par défaut. Une fois activé, demande RECORD_AUDIO pour envoyer un court extrait (≤ 5 s) chiffré afin d’évaluer la prononciation, puis supprimé immédiatement sans stockage. Audio de référence 100 % humain. (Nécessite l’activation du serveur).',
+        'مُعطَّل افتراضياً. عند التفعيل يطلب إذن الميكروفون (RECORD_AUDIO) لتسجيل مقطع قصير (≤ 5 ثوانٍ) يُرسَل مشفّراً لتقييم النطق فقط ويُحذَف فوراً دون أي تخزين. النطق المرجعي بشري 100%.',
+        'Off by default. When enabled, requests RECORD_AUDIO to send a short clip (≤ 5s) encrypted strictly for pronunciation scoring, then immediately discards it with zero storage. Reference audio is 100% human.',
+        'Désactivé par défaut. Une fois activé, demande RECORD_AUDIO pour envoyer un court extrait (≤ 5 s) chiffré afin d’évaluer la prononciation, puis supprimé immédiatement sans stockage. Audio de référence 100 % humain.',
       );
   String get pronunciationCoachEnabledSnack => _pick(
         'تم تفعيل مدرّب النطق العربي لهذا الجهاز.',
